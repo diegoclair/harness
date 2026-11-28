@@ -210,6 +210,9 @@ moves a decision *earlier*, where it costs a message instead of a rewrite.
 - **A sibling session on the other artifacts gets the contract, not the code.** Hand it over with
   `SendMessage`, and use `ListAgents` to find the live id when a socket goes stale. The screens are
   theirs; the backend and the contract between you stay yours.
+- **An agent cannot wait inside a run.** A brief that says "wait for my word" ends the run with the work
+  undone; give each dispatch work it can finish now, and send the next step by message when its
+  dependency lands.
 - **One agent per context, for the whole delivery.** The agent that did the recon of an area is the one
   that writes its spec, builds it, takes the corrections, the re-review fixes and the next task in that
   area — all by `SendMessage`. A fresh agent pays the whole recon again, and that recon is the token cost
@@ -386,6 +389,9 @@ the whole context, so a long session makes *each* step expensive — not only th
   state in a scratch worktree (`git worktree add --detach`, `git diff --cached --binary | git apply
   --index`) before `git commit`, and commit by explicit paths when only your delivery is authorised —
   never `-a`, `-u` or `-A`. A file whose hunks mix two deliveries is the human's to split, not yours.
+  List the delivery's files from `git diff HEAD --name-status` plus the untracked files, never by
+  parsing `git status`: a deletion the human already staged drops out of a status parse and the commit
+  leaves the old file behind.
 - **Commit and push only with explicit authorization for that delivery**, in so many words. A broad
   "take the decisions from here" delegates design, never shipping.
 - **Push is not deploy.** Say "in production" only when the commit's deploy status reads success — a health

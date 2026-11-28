@@ -180,6 +180,10 @@ report which already-staged files you changed**, because the version they review
   its refusal codes — and they are never edited after: the refactor runs behind them, and their outputs
   come out identical. A pinned output that has to change means the step is no longer a refactor: stop and
   bring it to the lead. One subject per delivery, in steps small enough that a red points at one move.
+- **A move or a rename is not done until nothing names the old place.** Grep the old package path and
+  every renamed symbol across code, docs, the gate's baseline and any guard test that keys on a symbol or
+  a path, and run those guards whole, not only your own pins: a guard keyed by name passes the step and
+  fails the commit.
 - **A seam is where correct pieces break together.** A field missing from a struct literal compiles, vets
   and passes per-package tests; a gate can block the very action that starts a flow. **When you wire a
   dependency, add a registration, or change who may do what, prove it across the seam** — the composition
