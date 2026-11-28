@@ -82,7 +82,9 @@ flag. For every path that retries (a queue, a pass, a redelivered consumer), lis
 one attempt: a retry that repeats a call whose answer an earlier attempt already holds is REJECT — each
 repeated call is one more way the retry fails after the thing it waited for came back. For every error
 the path touches: an error turned into a zero value, an empty result or a warning-then-continue is
-REJECT, unless it is the owner's declared not-found.
+REJECT, unless it is the owner's declared not-found. On a screen, the same holds for a read the user's
+input sets off: drawing the previous answer while the new one is in flight, with no busy state on what it
+decides and the act that sends those values still enabled, is REJECT.
 
 **I4 — dependency direction, vendor shape and names.** Run the project's layer greps (concrete infrastructure
 imported inside the domain; a vendor's word in shared code) and paste their output. A vendor's shape leaks
