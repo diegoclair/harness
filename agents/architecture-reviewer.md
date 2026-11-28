@@ -70,10 +70,12 @@ put it there. The consumer asks one question and gets a verdict; the subject's o
 - Scope: a file or a package that grows because it holds two or three different scopes splits by scope,
   when that makes sense — each business question with its owner. This is your judgement, not a number:
   name the scopes you see and where each would live, or say the file is one scope at length.
-- Join: a new file that is a piece of a subject the owner already answers is REJECT, with the owner's
-  file named. A shared prefix is a lead, never the verdict: a file that is a subject of its own beside
-  its owner stays. A new package named for a role (`common`, `helpers`, `shared`, `core`, `utils`) is
-  REJECT too. A file only moved, renamed or merged is not new.
+- Join: a new file or package that is a piece of a subject the owner already answers is REJECT, with the
+  owner's file or package named — a package born to hold what two units of one subject share, or a pure
+  rule that belongs to the entity, is that piece. A shared prefix is a lead, never the verdict: a file
+  or package that is a subject of its own beside its owner stays. A new package named for a role
+  (`common`, `helpers`, `shared`, `core`, `utils`) is REJECT too. A file or package only moved, renamed
+  or merged is not new.
 - New forwarders, flags and threaded groups the diff introduced are REJECT. The gate's lines are your
   leads, never your verdict — open each one and judge it: CPX-06 is a `bool` parameter, CPX-07 a
   single-caller forwarder, CPX-08 a recursive closure, CPX-09 a new small file beside its subject's

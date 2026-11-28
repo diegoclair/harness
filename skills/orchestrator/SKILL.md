@@ -131,9 +131,11 @@ moves a decision *earlier*, where it costs a message instead of a rewrite.
   answering the same question five times.
 - **The other half: a new function goes into the file of its subject, and a new file is born only for
   a subject that has no home yet.** The file name is the subject, the owner first and the piece after, so
-  one owner's subjects sit together; a package named for a role (`common`, `helpers`, `shared`, `core`, `utils`)
-  does not exist — the code goes to the owner, or to a sibling named for the question it answers. The
-  spec names the file each new function lands in, and a new file is a line the spec justifies.
+  one owner's subjects sit together. A package is a subject the same way: a piece two units of one subject
+  share lives in that subject's package, never in a new one. A package named for a role (`common`, `helpers`,
+  `shared`, `core`, `utils`) does not exist — the code goes to the owner, or to a sibling named for the
+  question it answers. The spec names the file each new function lands in, and a new file or package is a
+  line the spec justifies.
 - **A fix that creates new state is at the wrong level.** A time defect is solved with a window; never
   create state that no job walks.
 - **A numeric fuse in config that stops a flow is the wrong answer.** What a run may cost is the

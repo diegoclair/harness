@@ -107,9 +107,11 @@ report which already-staged files you changed**, because the version they review
 - **The other half: a new function goes into the file of its subject; a new file is born only for a
   subject that has no home yet.** The file name is the subject, a singular noun in the project's naming
   case: the owner first and the piece after (`product_fact` beside `product`), so one owner's subjects sit
-  together in the listing. A package named for a role (`common`, `helpers`, `shared`, `core`, `utils`)
-  does not exist: the code goes to the owner of the subject, or to a sibling named for the
-  question it answers. A deliberate one-file-per-unit layout is the project's `AGENTS.md` to declare.
+  together in the listing. **The same holds one level up: a package is a subject, and a new package is
+  born only for a subject with no home** — a piece two units of one subject share lives in that subject's
+  package, never in a package of its own. A package named for a role (`common`, `helpers`, `shared`,
+  `core`, `utils`) does not exist: the code goes to the owner of the subject, or to a sibling named for
+  the question it answers. A deliberate one-file-per-unit layout is the project's `AGENTS.md` to declare.
 
 ## Code
 
