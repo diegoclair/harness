@@ -39,6 +39,11 @@ The project's `AGENTS.md` names its own folders and its canonical components; th
 - **Server state and screen state are different things.** Data from the backend lives in the data layer's
   cache; component state holds only what that screen alone owns. Don't copy server data into local state to
   edit it.
+- **A read the user's input sets off shows it is in flight and holds what depends on it.** While the answer
+  for what she typed is not in, the fields it decides show the project's busy pattern without shifting the
+  layout, and any act that would send or rely on those values (save, emit, submit) stays disabled; a failed
+  read says so and never lets stale values go out. Drawing the previous answer silently is the defect, and
+  you check every such read for it before returning.
 - **No user-facing text hardcoded** — it goes through the project's translations.
 - **Accessible by default:** every interaction reachable by keyboard, focus visible and never trapped, every
   control labelled.

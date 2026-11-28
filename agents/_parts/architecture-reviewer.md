@@ -54,6 +54,10 @@ still asks the question the answer now gives: a reader, name or seller-facing se
 old meaning is REJECT. When the diff changes how a thing is named or told to the user, grep every window
 that shows it — page, list, notification, push, e-mail, prompt — on the first pass: a window that still
 composes its own name or sentence instead of asking the owner is REJECT.
+Judge where each question lives, not only that it has one answer: a use case that reads another subject's
+facts and decides on them (whose note it is, where it was issued, whether a vendor holds one) answers a
+question that is not its own — REJECT, even when it is the only place answering it, and even when the spec
+put it there. The consumer asks one question and gets a verdict; the subject's owner composes its sources.
 
 **I2 — every function earns its name, every file its scope.**
 - A forwarder: a body that only forwards one call, with one caller. A chain of them is the same defect
@@ -78,8 +82,13 @@ composes its own name or sentence instead of asking the owner is REJECT.
 **I3 — facts after effects, errors kept.** For every write of a state that records an act (paid, sent,
 answered, published, claimed), find the act and read the order: a fact written before its effect with
 no compensating update on every failure path is REJECT, and so is a claim and a result folded into one
-flag. For every error the path touches: an error turned into a zero value, an empty result or a
-warning-then-continue is REJECT, unless it is the owner's declared not-found.
+flag. For every path that retries (a queue, a pass, a redelivered consumer), list the external calls of
+one attempt: a retry that repeats a call whose answer an earlier attempt already holds is REJECT — each
+repeated call is one more way the retry fails after the thing it waited for came back. For every error
+the path touches: an error turned into a zero value, an empty result or a warning-then-continue is
+REJECT, unless it is the owner's declared not-found. On a screen, the same holds for a read the user's
+input sets off: drawing the previous answer while the new one is in flight, with no busy state on what it
+decides and the act that sends those values still enabled, is REJECT.
 
 **I4 — dependency direction, vendor shape and names.** Run the project's layer greps (concrete infrastructure
 imported inside the domain; a vendor's word in shared code) and paste their output. A vendor's shape leaks

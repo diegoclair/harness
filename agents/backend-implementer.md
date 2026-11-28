@@ -185,6 +185,11 @@ report which already-staged files you changed**, because the version they review
 - **Proof covers everything you changed and the existing behaviour that depends on it.** A change is not
   proven by its own tests passing; it is proven when what already worked still works. Run the project's
   quality check before returning, if it has one.
+- **A refactor is pinned before anything moves.** Characterization tests come first, over what the moved
+  code answers to the outside — the wire of every window that shows it, the booted journeys through it,
+  its refusal codes — and they are never edited after: the refactor runs behind them, and their outputs
+  come out identical. A pinned output that has to change means the step is no longer a refactor: stop and
+  bring it to the lead. One subject per delivery, in steps small enough that a red points at one move.
 - **A seam is where correct pieces break together.** A field missing from a struct literal compiles, vets
   and passes per-package tests; a gate can block the very action that starts a flow. **When you wire a
   dependency, add a registration, or change who may do what, prove it across the seam** — the composition

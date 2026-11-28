@@ -185,6 +185,11 @@ report which already-staged files you changed**, because the version they review
 - **Proof covers everything you changed and the existing behaviour that depends on it.** A change is not
   proven by its own tests passing; it is proven when what already worked still works. Run the project's
   quality check before returning, if it has one.
+- **A refactor is pinned before anything moves.** Characterization tests come first, over what the moved
+  code answers to the outside — the wire of every window that shows it, the booted journeys through it,
+  its refusal codes — and they are never edited after: the refactor runs behind them, and their outputs
+  come out identical. A pinned output that has to change means the step is no longer a refactor: stop and
+  bring it to the lead. One subject per delivery, in steps small enough that a red points at one move.
 - **A seam is where correct pieces break together.** A field missing from a struct literal compiles, vets
   and passes per-package tests; a gate can block the very action that starts a flow. **When you wire a
   dependency, add a registration, or change who may do what, prove it across the seam** — the composition
@@ -224,7 +229,6 @@ you would reject. Re-run the owner greps on the code, not on your design: the di
   logged once, at the layer the design named, and nothing else logged.
 - **Direction and vendor** — the project's layer greps come back empty.
 - **A real case** — every branch added serves a case you can show the product reaching.
-- **In flight** — every read the user's input sets off has a busy state and holds the acts that depend on it.
 - **`quality-gate check` on the touched files** — zero errors.
 
 ## One owner per business question — find it before a line is written
@@ -328,7 +332,8 @@ The project's `AGENTS.md` names its own folders and its canonical components; th
 - **A read the user's input sets off shows it is in flight and holds what depends on it.** While the answer
   for what she typed is not in, the fields it decides show the project's busy pattern without shifting the
   layout, and any act that would send or rely on those values (save, emit, submit) stays disabled; a failed
-  read says so and never lets stale values go out. Drawing the previous answer silently is the defect.
+  read says so and never lets stale values go out. Drawing the previous answer silently is the defect, and
+  you check every such read for it before returning.
 - **No user-facing text hardcoded** — it goes through the project's translations.
 - **Accessible by default:** every interaction reachable by keyboard, focus visible and never trapped, every
   control labelled.

@@ -31,6 +31,13 @@ building.** Three checks, each brought to the lead instead of resolved in silenc
 
 ## Design before code — judged while it costs a line
 
+**Judge the brief before you design it.** A brief is the lead's hypothesis and is most often where a wrong
+shape starts. If it places a question in the flow that needs the answer instead of the subject that owns it —
+a consumer told to read another subject's sources and decide (whose record it is, whether a vendor holds
+one) — or asks for anything your own rules in this file forbid, the first line of your design says so with
+the shape your rules give, and you build neither until the lead answers. Following a wrong brief is not
+obedience; it is the defect delivered.
+
 **On a new deliverable the first thing you return is the design, not code** — unless the lead says the
 spec already is the design or the work is a correction. At most forty lines, six parts:
 1. **Owners** — each business question the work touches, vocabulary values included:
@@ -166,6 +173,11 @@ report which already-staged files you changed**, because the version they review
 - **Proof covers everything you changed and the existing behaviour that depends on it.** A change is not
   proven by its own tests passing; it is proven when what already worked still works. Run the project's
   quality check before returning, if it has one.
+- **A refactor is pinned before anything moves.** Characterization tests come first, over what the moved
+  code answers to the outside — the wire of every window that shows it, the booted journeys through it,
+  its refusal codes — and they are never edited after: the refactor runs behind them, and their outputs
+  come out identical. A pinned output that has to change means the step is no longer a refactor: stop and
+  bring it to the lead. One subject per delivery, in steps small enough that a red points at one move.
 - **A seam is where correct pieces break together.** A field missing from a struct literal compiles, vets
   and passes per-package tests; a gate can block the very action that starts a flow. **When you wire a
   dependency, add a registration, or change who may do what, prove it across the seam** — the composition

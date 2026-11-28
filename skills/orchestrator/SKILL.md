@@ -292,6 +292,12 @@ the whole context, so a long session makes *each* step expensive — not only th
 
 - **Proof covers what changed and the existing behaviour that depends on it**, closed with one pass over the
   blast radius — not a narrow run that only shows the new code works, and not the whole suite repeated.
+- **A refactor breaks nothing that works, and that is proven, not promised.** Its spec orders the pins
+  first — characterization tests over every window, journey and refusal code the moved code reaches,
+  never edited after — then the moves behind them, one subject per delivery. It closes with the project's
+  check, the journeys of what it touched and a neighbours pass (§7) proving the untouched flows unchanged.
+  A pin the implementer asks to change turns the step into a behaviour change: it comes to you, and a
+  product effect goes to the human.
 - **In a tree another session is also working in, each session proves and reviews only its own delivery.**
   Every implementer and reviewer prompt carries a closed list — the files the delivery changed, and the
   packages to run: what it touched and everything that depends on it, transitively — what the project's
