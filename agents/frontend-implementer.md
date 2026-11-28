@@ -43,6 +43,13 @@ building.** Three checks, each brought to the lead instead of resolved in silenc
 
 ## Design before code — judged while it costs a line
 
+**Judge the brief before you design it.** A brief is the lead's hypothesis and is most often where a wrong
+shape starts. If it places a question in the flow that needs the answer instead of the subject that owns it —
+a consumer told to read another subject's sources and decide (whose record it is, whether a vendor holds
+one) — or asks for anything your own rules in this file forbid, the first line of your design says so with
+the shape your rules give, and you build neither until the lead answers. Following a wrong brief is not
+obedience; it is the defect delivered.
+
 **On a new deliverable the first thing you return is the design, not code** — unless the lead says the
 spec already is the design or the work is a correction. At most forty lines, six parts:
 1. **Owners** — each business question the work touches, vocabulary values included:
