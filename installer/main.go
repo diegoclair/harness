@@ -327,6 +327,13 @@ func installAll(selected []Artifact, f installFlags, stdout, stderr io.Writer) i
 	if code := rejectFlagMismatch(selected, root, f, stderr); code != exitOK {
 		return code
 	}
+	// A downloaded tree was assembled by whichever installer version committed it, not necessarily this one.
+	if f.from != "" {
+		if err := rejectDriftedAgents(selected, root); err != nil {
+			fmt.Fprintf(stderr, "%v\nnothing was installed\n", err)
+			return exitErr
+		}
+	}
 
 	opts := installOptions{Repo: f.repo, Version: f.version, Ref: tree.describe(), Out: stdout}
 
