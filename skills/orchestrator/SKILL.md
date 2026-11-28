@@ -114,6 +114,10 @@ moves a decision *earlier*, where it costs a message instead of a rewrite.
   the domain. A question with no owner gets one in the spec, where the project puts rules of its kind; a
   rule the database must apply is a named SQL fragment beside its entity method, never an inline copy.
   The implementer's owner search refutes the table cheaply; the architecture reviewer judges against it.
+  **The owning symbol lives in the subject the question is about, never in the flow that needs the
+  answer**: "is there a note for this delivery" belongs to the note's owner, not to the label that asks.
+  Before writing a brief, phrase each fix as "consumer asks owner X: question → verdict"; a brief that tells
+  a consumer to read another subject's sources and decide plants the scattered rule the review then approves.
   **The table has a row for every vocabulary the delivery adds values to** — metric keys, kinds, statuses,
   a vendor's values mapped into ours — naming the constants that already exist; a spec that maps a
   vendor's values and lists no vocabulary row is not approved.
