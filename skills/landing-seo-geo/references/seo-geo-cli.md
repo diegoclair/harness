@@ -16,7 +16,7 @@ line was wrong, 10 `update --check` found a newer release.
 | `queries [--engine E] [--days N] [--page URL] [--contains TEXT] [--limit N]` | Google, Bing |
 | `sitemap submit <sitemap-url> [--engine E]` | Google, Bing |
 | `sites [--engine E]` | Google, Bing |
-| `speed <url> [--strategy mobile\|desktop]` | PageSpeed Insights |
+| `speed <url> [--strategy mobile\|desktop] [--details]` | PageSpeed Insights |
 | `update [--check]` | GitHub releases |
 
 ## setup
@@ -48,7 +48,8 @@ whose only content is the key:
   environment variable when that is set.
 - At run time each of `SEO_GEO_SITE`, `BING_WEBMASTER_API_KEY`, `INDEXNOW_KEY`,
   `GOOGLE_APPLICATION_CREDENTIALS` and `PAGESPEED_API_KEY` overrides the file. A malformed line in the
-  file is an error naming its line number.
+  file is an error naming its line number. A value may be wrapped in one pair of matching quotes, as
+  in a `.env` file, in the file and in the environment alike.
 - The IndexNow key is public by design (engines fetch it from the site); no other key is ever printed.
 
 ```bash
@@ -223,23 +224,55 @@ seo-geo speed https://example.com/ --strategy mobile
 ```
 
 ```
-kind	name	value	detail
-score	performance	71
-score	seo	100
-score	accessibility	90
-score	best-practices	96
+kind	name	value	detail	category
+score	performance	95		performance
+score	seo	100		seo
+score	accessibility	93		accessibility
+score	best-practices	100		best-practices
 field	LCP	2300ms	FAST, url data
 field	INP	180ms	FAST, url data
 field	CLS	0.05	FAST, url data
-opportunity	Reduce unused JavaScript	450ms	Est savings of 120 KiB
+opportunity	Render-blocking requests	500ms	Est savings of 480 ms
+audit	forced-reflow-insight		Forced reflow	performance
+audit	render-blocking-insight	Est savings of 480 ms	Render-blocking requests	performance
+audit	image-delivery-insight	Est savings of 529 KiB	Improve image delivery	performance
+audit	speed-index	5.5 s	Speed Index	performance
+audit	aria-prohibited-attr		Elements use prohibited ARIA attributes	accessibility
+audit	color-contrast		Background and foreground colors do not have a sufficient contrast ratio.	accessibility
 ```
 
 - `score` rows are Lighthouse lab scores, 0 to 100 (`n/a` when Lighthouse could not compute one).
 - `field` rows are the 75th percentile of real Chrome users (Chrome UX Report) for the three Core
   Web Vitals, as PageSpeed embeds them; `origin data` means the URL had too little traffic and the
   whole origin is shown. `field none` means Chrome has too little traffic for both.
-- `opportunity` rows are up to five failing performance audits with the largest estimated saving.
+- `opportunity` rows are up to five failing performance audits with the largest estimated saving in
+  milliseconds; an audit that only saves bytes shows up in the `audit` rows.
+- `audit` rows are every audit of the four categories scored below 0.9, the threshold PageSpeed
+  shows as failed, leaving out the ones Lighthouse does not judge (not applicable, informative,
+  manual). `name` is the audit id, `value` Lighthouse's own display value (empty when it has none),
+  `detail` the title. They come by category (performance, seo, accessibility, best-practices), then
+  worst score first; an audit two categories reference appears under each.
+- `category` is the Lighthouse category of `score`, `audit` and `offender` rows, empty otherwise.
 - `--strategy` is `mobile` (default) or `desktop`. Each run is a full Lighthouse audit on Google's side and can take up to a minute.
+
+```bash
+seo-geo speed https://example.com/ --details
+```
+
+```
+audit	image-delivery-insight	Est savings of 529 KiB	Improve image delivery	performance
+offender	image-delivery-insight	257KiB	https://example.com/home/media/hero.jpg	performance
+offender	image-delivery-insight	88KiB	https://example.com/home/media/metrics.webp	performance
+audit	render-blocking-insight	Est savings of 480 ms	Render-blocking requests	performance
+offender	render-blocking-insight	322ms	https://example.com/_next/static/css/da89347b6693c7d2.css	performance
+audit	color-contrast		Background and foreground colors do not have a sufficient contrast ratio.	accessibility
+offender	color-contrast		aside.receipt > ul.sum > li.total > span — Fix any of the following: Element has insufficient color contrast of 3.56 (foreground color: #ffffff, background color: #f05028, font size: 11.4pt (15.2px), font weight: bold). Expected contrast ratio of 4.5:1	accessibility
+```
+
+`--details` adds, right under each `audit` row, up to five `offender` rows: `name` repeats the audit
+id, `value` is the estimated saving in ms or KiB when Lighthouse gives one, and `detail` is the
+resource URL, or the element's CSS selector followed by Lighthouse's explanation. Each part is cut at
+240 characters. An audit with nothing to point at, such as the network dependency tree, has none.
 
 ## update
 

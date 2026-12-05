@@ -1,5 +1,17 @@
 # Changelog — landing-seo-geo
 
+## seo-v0.2.0 — `speed` lists every failing audit
+
+- `speed` now lists, after the scores and field data, every audit of the four Lighthouse categories
+  scored below 0.9 (`audit` rows: id, display value, title, category), by category then worst score
+  first. Byte savings, failing accessibility, SEO and best-practices audits, and insights that fail
+  without a millisecond saving now show up.
+- `speed --details` adds up to five `offender` rows under each failing audit: the resource URL with
+  its saving, or the element's selector with Lighthouse's explanation.
+- The `speed` output gains a `category` column at the end; the existing columns keep their place.
+- A setting quoted in the credentials file or the environment (`KEY="value"`, `KEY='value'`) loses
+  one matching pair of quotes, as in a `.env` file, instead of reaching the engine as an invalid key.
+
 ## seo-v0.1.0 — the `seo-geo` CLI
 
 The skill now ships a binary, `seo-geo`, so it acts on the search engines instead of asking the human

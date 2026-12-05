@@ -10,7 +10,7 @@ GEO) audited a landing page, applied the technical layer, generated three conten
 page was published and indexed the same day. What is here is what **worked**, what **was a myth**
 and the order that avoids rework. Each reference says where the lesson was learned.
 
-## The `seo-geo` CLI (v0.1.0)
+## The `seo-geo` CLI (v0.2.0)
 
 The skill acts instead of asking the human to click, over each engine's official API and the user's
 own credentials. Every command prints TSV with a header line, or JSON with `--json`; `--site URL`
@@ -28,7 +28,7 @@ printed as it came.
 | Search queries | ✅ `seo-geo queries [--engine google\|bing\|all] [--days N] [--page URL] [--contains TEXT] [--limit N]` (defaults: all, 28 days, 50 rows; Google's window ends 3 days ago, Bing counts whole weeks) |
 | Submit a sitemap | ✅ `seo-geo sitemap submit <sitemap-url> [--engine google\|bing\|all]` |
 | Sites each credential sees | ✅ `seo-geo sites [--engine google\|bing\|all]` |
-| Page speed | ✅ `seo-geo speed <url> [--strategy mobile\|desktop]` (Lighthouse scores, field Core Web Vitals, top opportunities) |
+| Page speed | ✅ `seo-geo speed <url> [--strategy mobile\|desktop] [--details]` (Lighthouse scores, field Core Web Vitals, top opportunities, and every failing performance, SEO, accessibility and best-practices audit; `--details` names up to 5 offending elements or resources per audit) |
 | Self-update | ✅ `seo-geo update [--check]` (`--check` exits 10 when a newer release exists) |
 | Request indexing on Google | ❌ no API for ordinary pages: Google's Indexing API is only for job postings and livestreams. `index status` lists the URLs for the manual click in Search Console |
 

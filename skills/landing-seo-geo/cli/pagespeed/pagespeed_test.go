@@ -2,12 +2,15 @@ package pagespeed
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -212,4 +215,122 @@ func TestNewClientKeepsTheBaseClientsRedirectRuleAndJar(t *testing.T) {
 	if client.httpClient.Jar != jar || client.httpClient.CheckRedirect == nil || client.httpClient.Timeout != requestTimeout {
 		t.Errorf("client = %+v", client.httpClient)
 	}
+}
+
+func readHomeFixture(t *testing.T) []byte {
+	t.Helper()
+	body, err := os.ReadFile(filepath.Join("testdata", "psi-home-mobile.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return body
+}
+
+func decodeHomeFixture(t *testing.T) runPagespeedResponse {
+	t.Helper()
+	var body runPagespeedResponse
+	if err := json.Unmarshal(readHomeFixture(t), &body); err != nil {
+		t.Fatal(err)
+	}
+	return body
+}
+
+func TestMeasureListsEveryFailingAuditByCategoryThenScore(t *testing.T) {
+	fixture := readHomeFixture(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write(fixture)
+	}))
+	t.Cleanup(server.Close)
+	client, _ := NewClient(redirectedTo(server), "")
+
+	report, err := client.Measure(context.Background(), "https://example.com/", StrategyMobile)
+	if err != nil {
+		t.Fatalf("Measure: %v", err)
+	}
+
+	var got []string
+	for _, a := range report.FailingAudits {
+		got = append(got, fmt.Sprintf("%s %s %v %q", a.Category, a.ID, a.Score, a.Display))
+	}
+	want := []string{
+		`performance forced-reflow-insight 0 ""`,
+		`performance network-dependency-tree-insight 0 ""`,
+		`performance render-blocking-insight 0 "Est savings of 480\u00a0ms"`,
+		`performance cache-insight 0.5 "Est savings of 4\u00a0KiB"`,
+		`performance image-delivery-insight 0.5 "Est savings of 529\u00a0KiB"`,
+		`performance legacy-javascript-insight 0.5 "Est savings of 22\u00a0KiB"`,
+		`performance unused-css-rules 0.5 "Est savings of 11\u00a0KiB"`,
+		`performance unsized-images 0.5 ""`,
+		`performance speed-index 0.54 "5.5\u00a0s"`,
+		`performance interactive 0.87 "4.1\u00a0s"`,
+		`accessibility aria-prohibited-attr 0 ""`,
+		`accessibility color-contrast 0 ""`,
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("failing audits =\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+func TestFailingAuditsNameWhatEachAuditBlames(t *testing.T) {
+	audits := map[string]FailingAudit{}
+	for _, a := range toFailingAudits(decodeHomeFixture(t)) {
+		audits[a.ID] = a
+	}
+
+	contrast := audits["color-contrast"].Offenders
+	if len(contrast) != 2 || contrast[0].Target != "aside.receipt > ul.sum > li.total > span" ||
+		!strings.Contains(contrast[0].Explanation, "insufficient color contrast of 3.56") {
+		t.Errorf("color-contrast offenders = %+v", contrast)
+	}
+	images := audits["image-delivery-insight"].Offenders
+	if len(images) != 7 || images[0] != (Offender{Target: "https://example.com/home/media/hero.jpg", WastedBytes: 262846}) {
+		t.Errorf("image-delivery offenders = %+v", images)
+	}
+	blocking := audits["render-blocking-insight"].Offenders
+	if len(blocking) == 0 || blocking[0] != (Offender{Target: "https://example.com/_next/static/css/da89347b6693c7d2.css", WastedMs: 322}) {
+		t.Errorf("render-blocking offenders = %+v", blocking)
+	}
+	reflow := audits["forced-reflow-insight"].Offenders
+	if len(reflow) < 2 || reflow[0].Target != "https://example.com/_next/static/chunks/945-c5128585e9f42fbc.js" ||
+		reflow[1].Target != "https://example.com/_next/static/chunks/app/page-4ca48777c5edada7.js" {
+		t.Errorf("forced-reflow offenders = %+v", reflow)
+	}
+	if tree := audits["network-dependency-tree-insight"].Offenders; len(tree) != 0 {
+		t.Errorf("network-dependency-tree offenders = %+v", tree)
+	}
+}
+
+func TestFailingAuditsSkipModesLighthouseDoesNotJudge(t *testing.T) {
+	for _, mode := range []string{"notApplicable", "informative", "manual"} {
+		t.Run(mode, func(t *testing.T) {
+			body := decodeHomeFixture(t)
+			audit := body.LighthouseResult.Audits["color-contrast"]
+			audit.ScoreDisplayMode = mode
+			body.LighthouseResult.Audits["color-contrast"] = audit
+
+			for _, a := range toFailingAudits(body) {
+				if a.ID == "color-contrast" {
+					t.Errorf("listed a %s audit: %+v", mode, a)
+				}
+			}
+		})
+	}
+}
+
+func TestFailingChecklistAuditHasNoOffenders(t *testing.T) {
+	body := decodeHomeFixture(t)
+	audit := body.LighthouseResult.Audits["document-latency-insight"]
+	zero := 0.0
+	audit.Score = &zero
+	body.LighthouseResult.Audits["document-latency-insight"] = audit
+
+	for _, a := range toFailingAudits(body) {
+		if a.ID == "document-latency-insight" {
+			if a.Offenders != nil {
+				t.Errorf("offenders = %+v", a.Offenders)
+			}
+			return
+		}
+	}
+	t.Error("a failing checklist audit was not listed")
 }

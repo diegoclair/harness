@@ -64,11 +64,12 @@ func NewClient(httpClient *http.Client, apiKey string) (*Client, error) {
 }
 
 type Report struct {
-	URL           string        `json:"url"`
-	Strategy      Strategy      `json:"strategy"`
-	Scores        []Score       `json:"scores"`
-	Field         *FieldData    `json:"field"`
-	Opportunities []Opportunity `json:"opportunities"`
+	URL           string         `json:"url"`
+	Strategy      Strategy       `json:"strategy"`
+	Scores        []Score        `json:"scores"`
+	Field         *FieldData     `json:"field"`
+	Opportunities []Opportunity  `json:"opportunities"`
+	FailingAudits []FailingAudit `json:"failing_audits"`
 }
 
 // Score is 0 to 100; Value is nil when Lighthouse could not compute the category.
@@ -100,6 +101,24 @@ type Opportunity struct {
 	SavingsMs int    `json:"savings_ms"`
 }
 
+// An audit referenced by two categories is one FailingAudit per category.
+type FailingAudit struct {
+	ID        string     `json:"id"`
+	Category  string     `json:"category"`
+	Title     string     `json:"title"`
+	Display   string     `json:"display"`
+	Score     float64    `json:"score"`
+	Offenders []Offender `json:"offenders"`
+}
+
+// A zero saving on an Offender means Lighthouse reported none.
+type Offender struct {
+	Target      string `json:"target"`
+	Explanation string `json:"explanation"`
+	WastedBytes int    `json:"wasted_bytes"`
+	WastedMs    int    `json:"wasted_ms"`
+}
+
 type cruxExperience struct {
 	OriginFallback bool `json:"origin_fallback"`
 	Metrics        map[string]struct {
@@ -109,13 +128,23 @@ type cruxExperience struct {
 }
 
 type lighthouseAudit struct {
-	Title         string             `json:"title"`
-	DisplayValue  string             `json:"displayValue"`
-	Score         *float64           `json:"score"`
-	MetricSavings map[string]float64 `json:"metricSavings"`
-	Details       struct {
+	Title            string             `json:"title"`
+	DisplayValue     string             `json:"displayValue"`
+	Score            *float64           `json:"score"`
+	ScoreDisplayMode string             `json:"scoreDisplayMode"`
+	MetricSavings    map[string]float64 `json:"metricSavings"`
+	Details          struct {
 		OverallSavingsMs float64 `json:"overallSavingsMs"`
+		// Items is an array for tables and lists but an object for a checklist.
+		Items any `json:"items"`
 	} `json:"details"`
+}
+
+// unjudgedDisplayModes are the modes Lighthouse reports without a pass or fail.
+var unjudgedDisplayModes = map[string]bool{"notApplicable": true, "informative": true, "manual": true}
+
+func (a lighthouseAudit) fails() bool {
+	return a.Score != nil && *a.Score < passingScore && !unjudgedDisplayModes[a.ScoreDisplayMode]
 }
 
 type runPagespeedResponse struct {
@@ -173,6 +202,7 @@ func toReport(pageURL string, strategy Strategy, body runPagespeedResponse) Repo
 		report.Scores = append(report.Scores, score)
 	}
 	report.Opportunities = rankOpportunities(body)
+	report.FailingAudits = toFailingAudits(body)
 	return report
 }
 
@@ -207,7 +237,7 @@ func rankOpportunities(body runPagespeedResponse) []Opportunity {
 	var opportunities []Opportunity
 	for _, ref := range body.LighthouseResult.Categories["performance"].AuditRefs {
 		audit, ok := body.LighthouseResult.Audits[ref.ID]
-		if !ok || audit.Score == nil || *audit.Score >= passingScore {
+		if !ok || !audit.fails() {
 			continue
 		}
 		savings := estimatedSavingsMs(audit)
@@ -232,4 +262,75 @@ func estimatedSavingsMs(audit lighthouseAudit) int {
 		}
 	}
 	return int(math.Round(savings))
+}
+
+func toFailingAudits(body runPagespeedResponse) []FailingAudit {
+	var failing []FailingAudit
+	for _, category := range categories {
+		var inCategory []FailingAudit
+		for _, ref := range body.LighthouseResult.Categories[category].AuditRefs {
+			audit, ok := body.LighthouseResult.Audits[ref.ID]
+			if !ok || !audit.fails() {
+				continue
+			}
+			inCategory = append(inCategory, FailingAudit{
+				ID:        ref.ID,
+				Category:  category,
+				Title:     audit.Title,
+				Display:   audit.DisplayValue,
+				Score:     *audit.Score,
+				Offenders: audit.offenders(),
+			})
+		}
+		sort.SliceStable(inCategory, func(i, j int) bool { return inCategory[i].Score < inCategory[j].Score })
+		failing = append(failing, inCategory...)
+	}
+	return failing
+}
+
+// Insights nest their tables inside a list, one level deep.
+func (a lighthouseAudit) offenders() []Offender {
+	items, _ := a.Details.Items.([]any)
+	var offenders []Offender
+	for _, item := range items {
+		row, _ := item.(map[string]any)
+		rows := []any{row}
+		if nested, isTable := row["items"].([]any); isTable && row["type"] == "table" {
+			rows = nested
+		}
+		for _, r := range rows {
+			if offender, ok := toOffender(r); ok {
+				offenders = append(offenders, offender)
+			}
+		}
+	}
+	return offenders
+}
+
+func toOffender(item any) (Offender, bool) {
+	row, _ := item.(map[string]any)
+	node, _ := row["node"].(map[string]any)
+	source, _ := row["source"].(map[string]any)
+	target := firstString(row["url"], source["url"], node["selector"])
+	if target == "" {
+		return Offender{}, false
+	}
+	explanation, _ := node["explanation"].(string)
+	wastedBytes, _ := row["wastedBytes"].(float64)
+	wastedMs, _ := row["wastedMs"].(float64)
+	return Offender{
+		Target:      target,
+		Explanation: explanation,
+		WastedBytes: int(math.Round(wastedBytes)),
+		WastedMs:    int(math.Round(wastedMs)),
+	}, true
+}
+
+func firstString(values ...any) string {
+	for _, v := range values {
+		if s, ok := v.(string); ok && s != "" {
+			return s
+		}
+	}
+	return ""
 }

@@ -88,3 +88,34 @@ func TestMalformedConfigLineIsAnErrorNamingTheLine(t *testing.T) {
 		})
 	}
 }
+
+func TestQuotedSettingsLoseOneMatchingPairOfQuotes(t *testing.T) {
+	home := isolateConfig(t)
+	path := filepath.Join(home, ".config", "seo-geo", "credentials")
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	body := "PAGESPEED_API_KEY=\"AIza-double\"\n" +
+		"BING_WEBMASTER_API_KEY = 'bing-single'\n" +
+		"INDEXNOW_KEY=\"mismatched'\n" +
+		"SEO_GEO_SITE=\"\"https://example.com/\"\"\n"
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GOOGLE_APPLICATION_CREDENTIALS", `"/keys/search console.json"`)
+
+	got, err := loadConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := Config{
+		PageSpeedAPIKey:       "AIza-double",
+		BingAPIKey:            "bing-single",
+		IndexNowKey:           `"mismatched'`,
+		Site:                  `"https://example.com/"`,
+		GoogleCredentialsFile: "/keys/search console.json",
+	}
+	if got != want {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+}

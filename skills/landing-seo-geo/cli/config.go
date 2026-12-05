@@ -53,7 +53,7 @@ func loadConfig() (Config, error) {
 		return Config{}, err
 	}
 	for _, k := range configKeys {
-		if v := os.Getenv(k.name); v != "" {
+		if v := unquotedSetting(os.Getenv(k.name)); v != "" {
 			*k.field(&cfg) = v
 		}
 	}
@@ -89,12 +89,21 @@ func readConfigFile() (Config, error) {
 		if field == nil {
 			return Config{}, fmt.Errorf("%s:%d: unknown setting %q", path, lineNumber, strings.TrimSpace(name))
 		}
-		*field = strings.TrimSpace(value)
+		*field = unquotedSetting(value)
 	}
 	if err := scanner.Err(); err != nil {
 		return Config{}, fmt.Errorf("read %s: %w", path, err)
 	}
 	return cfg, nil
+}
+
+// A value may be quoted as in a .env file; an API key sent with its quotes is refused as invalid.
+func unquotedSetting(raw string) string {
+	value := strings.TrimSpace(raw)
+	if len(value) >= 2 && (value[0] == '"' || value[0] == '\'') && value[len(value)-1] == value[0] {
+		return value[1 : len(value)-1]
+	}
+	return value
 }
 
 // Mode 0600: the file holds API keys.
