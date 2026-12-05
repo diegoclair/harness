@@ -8,3 +8,6 @@
   that wording instead of adding a second paragraph beside it.
 - **Shipping:** commit, push, tag `harness-vX.Y.Z`, then reinstall with
   `go run ./installer install --from . <names>`.
+  A skill with a CLI also gets its own tag prefix; once its release workflow is green, reinstall it with
+  `--version <tag>`, because GitHub serves the release list from a 60-second cache and a plain install
+  in that window still takes the previous release.
