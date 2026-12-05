@@ -1,0 +1,78 @@
+name: Release landing-seo-geo
+
+on:
+  push:
+    tags:
+      - 'seo-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: skills/landing-seo-geo/cli/go.mod
+          cache: true
+          cache-dependency-path: skills/landing-seo-geo/cli/go.sum
+
+      - name: Run tests
+        working-directory: skills/landing-seo-geo/cli
+        run: go test -count=1 ./...
+
+      - name: Compute clean version (strip "seo-" prefix)
+        id: ver
+        run: |
+          set -euo pipefail
+          TAG="${{ github.ref_name }}"
+          CLEAN="${TAG#seo-}"
+          echo "tag=$TAG"     >> "$GITHUB_OUTPUT"
+          echo "clean=$CLEAN" >> "$GITHUB_OUTPUT"
+
+      - name: Cross-compile and package platform ZIPs
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+
+          # platform : GOOS : GOARCH : binary name in the ZIP (the catalog's Binary for this skill)
+          entries=(
+            "darwin-amd64:darwin:amd64:seo-geo"
+            "darwin-arm64:darwin:arm64:seo-geo"
+            "linux-amd64:linux:amd64:seo-geo"
+            "linux-arm64:linux:arm64:seo-geo"
+            "windows-amd64:windows:amd64:seo-geo.exe"
+          )
+
+          for entry in "${entries[@]}"; do
+            IFS=':' read -r platform goos goarch bin <<< "$entry"
+            stage="$(mktemp -d)"
+
+            cp skills/landing-seo-geo/SKILL.md "$stage/SKILL.md"
+            cp -r skills/landing-seo-geo/references "$stage/references"
+
+            mkdir -p "$stage/bin"
+            (cd skills/landing-seo-geo/cli && CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
+              go build -trimpath -ldflags "-s -w -X main.version=${{ steps.ver.outputs.clean }}" \
+              -o "$stage/bin/$bin" .)
+            chmod +x "$stage/bin/$bin"
+
+            (cd "$stage" && zip -r "$GITHUB_WORKSPACE/release-assets/landing-seo-geo-$platform.zip" . -q)
+            rm -rf "$stage"
+          done
+
+          ls -lh release-assets/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: ${{ steps.ver.outputs.tag }}
+          files: release-assets/*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          # The installer resolves the latest seo-v* release by prefix; the repo's
+          # "latest" slot belongs to another skill.
+          make_latest: false

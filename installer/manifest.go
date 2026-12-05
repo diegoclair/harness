@@ -37,6 +37,8 @@ type Artifact struct {
 	// artifacts that are plain files.
 	TagPrefix string
 	Summary   string
+	// Binary names the executable when it differs from the skill's name.
+	Binary string
 	// VersionEnv is the pre-monorepo env var some skills still honour.
 	VersionEnv string
 	// Setup marks a binary with a `setup` command whose --check reports
@@ -119,9 +121,12 @@ var catalog = []Artifact{
 		Summary: "AI-first company playbook: deliver results, weekly ritual, playbook audit, thinking partner",
 	},
 	{
-		Name:    "landing-seo-geo",
-		Kind:    KindSkill,
-		Summary: "SEO + GEO for a static landing: audit, metadata/JSON-LD, content pages, sourced claims, indexing",
+		Name:      "landing-seo-geo",
+		Kind:      KindSkill,
+		TagPrefix: "seo-v",
+		Binary:    "seo-geo",
+		Setup:     true,
+		Summary:   "SEO + GEO for a static landing: audit, content pages, sourced claims, and a CLI to index, read queries and measure speed",
 	},
 	{
 		Name:    "content-writing",
@@ -207,6 +212,13 @@ var catalog = []Artifact{
 		Kind:    KindRule,
 		Summary: "Fix the cause in its owner, simplest fix first, search before creating, no builds for rare cases",
 	},
+}
+
+func (a Artifact) binary() string {
+	if a.Binary != "" {
+		return a.Binary
+	}
+	return a.Name
 }
 
 func findArtifact(name string) (Artifact, bool) {

@@ -231,10 +231,11 @@ func TestWildcardsCombineAsAUnion(t *testing.T) {
 	// The same batch carries skills that drive a binary: one pipeline has to
 	// serve both without the caller distinguishing them.
 	for _, name := range binarySkillNames() {
-		if _, err := os.Stat(filepath.Join(home, ".claude", "skills", name, "bin", name)); err != nil {
+		art, _ := findArtifact(name)
+		if _, err := os.Stat(filepath.Join(home, ".claude", "skills", name, "bin", art.binary())); err != nil {
 			t.Errorf("%s should have been installed with its binary: %v", name, err)
 		}
-		if _, err := os.Lstat(filepath.Join(home, ".local", "bin", name)); err != nil {
+		if _, err := os.Lstat(filepath.Join(home, ".local", "bin", art.binary())); err != nil {
 			t.Errorf("%s should be on PATH: %v", name, err)
 		}
 	}

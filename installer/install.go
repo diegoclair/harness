@@ -47,11 +47,11 @@ func installSkill(a Artifact, root string, opts installOptions) error {
 		defer payload.cleanup()
 	}
 
-	binSrc := filepath.Join(payload.dir, "bin", binaryName(a.Name))
+	binSrc := filepath.Join(payload.dir, "bin", binaryName(a.binary()))
 	if payload.needsBinary {
 		if _, statErr := os.Stat(binSrc); statErr != nil {
 			return fmt.Errorf("%s drives a CLI but release %s carries no usable %s binary: %w",
-				a.Name, version, binaryName(a.Name), statErr)
+				a.Name, version, binaryName(a.binary()), statErr)
 		}
 	}
 
@@ -65,7 +65,7 @@ func installSkill(a Artifact, root string, opts installOptions) error {
 		fmt.Fprintf(out, "Installing %s (skill) from %s\n", a.Name, version)
 	}
 
-	if err := clearSkillDir(dir, payload.needsBinary, a.Name, out); err != nil {
+	if err := clearSkillDir(dir, payload.needsBinary, a.binary(), out); err != nil {
 		return err
 	}
 	// bin/ is handled separately (replacing a running executable needs an
@@ -159,13 +159,13 @@ func installBinaryStage(a Artifact, binSrc, dir, version string, opts installOpt
 	if err := os.MkdirAll(binDir, 0o755); err != nil {
 		return fmt.Errorf("create %s: %w", binDir, err)
 	}
-	binPath := filepath.Join(binDir, binaryName(a.Name))
+	binPath := filepath.Join(binDir, binaryName(a.binary()))
 	if err := replaceFile(binSrc, binPath, 0o755); err != nil {
 		return err
 	}
 	fmt.Fprintf(out, "  Installed binary: %s\n", binPath)
 
-	if err := linkOnPath(binPath, a.Name, opts.Repo, out); err != nil {
+	if err := linkOnPath(binPath, a.binary(), opts.Repo, out); err != nil {
 		// Never fatal: the binary is installed and usable by absolute path.
 		fmt.Fprintf(out, "  warning: %v\n", err)
 	}
@@ -342,14 +342,14 @@ func reportUnconfigured(s Artifact, binPath string, checkErr error, out io.Write
 	}
 	if reason == "" {
 		fmt.Fprintln(out, "  Not yet configured.")
-		fmt.Fprintf(out, "  Run `%s setup`, or ask Claude to do it for you.\n", s.Name)
+		fmt.Fprintf(out, "  Run `%s setup`, or ask Claude to do it for you.\n", s.binary())
 		return
 	}
 	for _, line := range strings.Split(reason, "\n") {
 		fmt.Fprintf(out, "  %s\n", line)
 	}
-	if !strings.Contains(reason, s.Name+" setup") {
-		fmt.Fprintf(out, "  Run `%s setup`, or ask Claude to do it for you.\n", s.Name)
+	if !strings.Contains(reason, s.binary()+" setup") {
+		fmt.Fprintf(out, "  Run `%s setup`, or ask Claude to do it for you.\n", s.binary())
 	}
 }
 
@@ -373,7 +373,7 @@ func runPostInstall(binPath string, out io.Writer) {
 // linkOnPath makes the skill runnable by bare name. Unix symlinks into
 // ~/.local/bin and wires the shell profile if needed; Windows registers the
 // bin directory on the user PATH, since symlinks there need elevation.
-func linkOnPath(binPath, skill, repo string, out io.Writer) error {
+func linkOnPath(binPath, binary, repo string, out io.Writer) error {
 	if runtime.GOOS == "windows" {
 		return registerWindowsPath(filepath.Dir(binPath), out)
 	}
@@ -384,7 +384,7 @@ func linkOnPath(binPath, skill, repo string, out io.Writer) error {
 	if err := os.MkdirAll(userBin, 0o755); err != nil {
 		return fmt.Errorf("create %s: %w", userBin, err)
 	}
-	link := filepath.Join(userBin, skill)
+	link := filepath.Join(userBin, binary)
 	if err := os.RemoveAll(link); err != nil {
 		return fmt.Errorf("replace %s: %w", link, err)
 	}
@@ -393,5 +393,5 @@ func linkOnPath(binPath, skill, repo string, out io.Writer) error {
 	}
 	fmt.Fprintf(out, "  Symlinked: %s -> %s\n", link, binPath)
 
-	return ensureOnPath(userBin, skill, repo, out)
+	return ensureOnPath(userBin, binary, repo, out)
 }

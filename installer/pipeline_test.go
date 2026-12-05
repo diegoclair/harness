@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -23,6 +24,11 @@ esac
 `
 
 func makeReleaseZip(t *testing.T, skill, binBody string) []byte {
+	t.Helper()
+	return makeReleaseZipWithBinary(t, skill, skill, binBody)
+}
+
+func makeReleaseZipWithBinary(t *testing.T, skill, binary, binBody string) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
@@ -45,7 +51,7 @@ func makeReleaseZip(t *testing.T, skill, binBody string) []byte {
 	add("cli/main.go", "package main\n", 0o644)
 	add("cli/go.mod", "module x\n", 0o644)
 	if binBody != "" {
-		add("bin/"+skill, binBody, 0o755)
+		add("bin/"+binary, binBody, 0o755)
 	}
 
 	if err := zw.Close(); err != nil {
@@ -70,7 +76,8 @@ func serveReleases(t *testing.T) {
 			w.WriteHeader(http.StatusNotFound)
 			return
 		}
-		w.Write(makeReleaseZip(t, skill, strings.Replace(fakeCLI, "cli-skill", skill, 1)))
+		art, _ := findArtifact(skill)
+		w.Write(makeReleaseZipWithBinary(t, skill, art.binary(), strings.Replace(fakeCLI, "cli-skill", skill, 1)))
 	}))
 	t.Cleanup(srv.Close)
 
@@ -221,6 +228,27 @@ func TestBinarySkillReinstallsOverItself(t *testing.T) {
 		}
 	}
 	assertFile(t, filepath.Join(home, ".claude", "skills", "cli-skill", "bin", "cli-skill"), "cli-skill v9.9.9")
+}
+
+func TestBinaryNamedApartFromItsSkillIsInstalledAndLinkedUnderItsOwnName(t *testing.T) {
+	home := sandboxHome(t)
+	root := fixtureTree(t)
+	mustWrite(t, filepath.Join(root, "skills", "cli-skill", "SKILL.md"), "---\nname: cli-skill\n---\n")
+	mustWrite(t, filepath.Join(root, "skills", "cli-skill", "cli", "main.go"), "package main\n")
+	serveRelease(t, "cli-v9.9.9", makeReleaseZipWithBinary(t, "cli-skill", "short", fakeCLI))
+
+	skill := Artifact{Name: "cli-skill", Kind: KindSkill, TagPrefix: "cli-v", Binary: "short"}
+	if err := installOne(t, skill, localTree{path: root}, io.Discard); err != nil {
+		t.Fatalf("install: %v", err)
+	}
+	binPath := filepath.Join(home, ".claude", "skills", "cli-skill", "bin", "short")
+	assertFile(t, binPath, "cli-skill v9.9.9")
+	if runtime.GOOS != "windows" {
+		target, err := os.Readlink(filepath.Join(home, ".local", "bin", "short"))
+		if err != nil || target != binPath {
+			t.Errorf("PATH link -> %q, %v; want %s", target, err, binPath)
+		}
+	}
 }
 
 // A version pin is meaningless for an artifact that ships no binary; saying so

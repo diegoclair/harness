@@ -31,12 +31,12 @@ func platform() (string, error) {
 	return os_ + "-" + runtime.GOARCH, nil
 }
 
-// binaryName is the on-disk executable name for a skill.
-func binaryName(skill string) string {
+// binaryName adds the platform's executable suffix, which Windows needs to run a file.
+func binaryName(binary string) string {
 	if runtime.GOOS == "windows" {
-		return skill + ".exe"
+		return binary + ".exe"
 	}
-	return skill
+	return binary
 }
 
 // claudeHome is where Claude looks for skills. CLAUDE_HOME overrides it, same

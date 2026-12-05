@@ -10,6 +10,34 @@ GEO) audited a landing page, applied the technical layer, generated three conten
 page was published and indexed the same day. What is here is what **worked**, what **was a myth**
 and the order that avoids rework. Each reference says where the lesson was learned.
 
+## The `seo-geo` CLI (v0.1.0)
+
+The skill acts instead of asking the human to click, over each engine's official API and the user's
+own credentials. Every command prints TSV with a header line, or JSON with `--json`; `--site URL`
+overrides the configured site. Credentials live in `~/.config/seo-geo/credentials` (mode 0600), and
+each of `SEO_GEO_SITE`, `BING_WEBMASTER_API_KEY`, `INDEXNOW_KEY`, `GOOGLE_APPLICATION_CREDENTIALS` and
+`PAGESPEED_API_KEY` in the environment overrides the file. On failure the engine's own message is
+printed as it came.
+
+| Operation | Where today |
+|---|---|
+| Store credentials | ✅ `seo-geo setup [--site URL] [--bing-key K\|-] [--indexnow-key K\|-] [--google-credentials PATH] [--pagespeed-key K\|-]` (`-` reads the key from stdin, a left-out setting comes from its env var; generates the IndexNow key when none is stored) |
+| Check credentials | ✅ `seo-geo setup --check` (one read call per engine, and the IndexNow key file fetched from the site; never prints a secret); `seo-geo setup --print-config-path` |
+| Ask engines to crawl URLs | ✅ `seo-geo index submit <url>...` (Bing URL Submission within the day's quota, plus IndexNow) |
+| Index state per URL on Google | ✅ `seo-geo index status <url>...` (URL Inspection; names the URLs that still need the manual "Request indexing" click) |
+| Search queries | ✅ `seo-geo queries [--engine google\|bing\|all] [--days N] [--page URL] [--contains TEXT] [--limit N]` (defaults: all, 28 days, 50 rows; Google's window ends 3 days ago, Bing counts whole weeks) |
+| Submit a sitemap | ✅ `seo-geo sitemap submit <sitemap-url> [--engine google\|bing\|all]` |
+| Sites each credential sees | ✅ `seo-geo sites [--engine google\|bing\|all]` |
+| Page speed | ✅ `seo-geo speed <url> [--strategy mobile\|desktop]` (Lighthouse scores, field Core Web Vitals, top opportunities) |
+| Self-update | ✅ `seo-geo update [--check]` (`--check` exits 10 when a newer release exists) |
+| Request indexing on Google | ❌ no API for ordinary pages: Google's Indexing API is only for job postings and livestreams. `index status` lists the URLs for the manual click in Search Console |
+
+**What the human provides, once:** the site URL as registered in the engines; a Bing Webmaster API key
+(Settings → API Access); a Google service account whose e-mail is added as a user of the Search
+Console property, and the path to its JSON key; optionally a PageSpeed Insights API key. IndexNow
+needs the key file `setup` prints served at the site root (`https://<site>/<key>.txt`) before
+`setup --check` passes. Commands and their output: `references/seo-geo-cli.md`.
+
 ## What the skill knows that changes the decision
 
 - **Classic SEO is a prerequisite, not the whole game.** Each assistant searches its own index:
@@ -131,7 +159,8 @@ Search Console** (one click; the Bing index feeds Copilot and DuckDuckGo, and is
 behind ChatGPT) → Cloudflare **Caching →
 Configuration → Crawler Hints: On** (that is IndexNow, notifies Bing/Yandex on every deploy). Step by
 step, what is confusing in the Bing UI and what to check under "Content Signals" in
-`references/publish-and-index.md`.
+`references/publish-and-index.md`. With `seo-geo` configured, the sitemap submission, the crawl
+request and the index check go through the CLI (`sitemap submit`, `index submit`, `index status`).
 
 ### 7. Measure and follow the mentions plan
 
@@ -167,5 +196,6 @@ which third parties the mentions plan targets. Method in `references/measurement
 | `references/demand-and-intent.md` | Before choosing a page, a title or a term: Search Console first, Trends for relative demand, autocomplete for intent, who owns the results, Keyword Planner for volume, and how to brief the researcher |
 | `references/content-pages.md` | Architecture page = data + template, answer-first lead, honest comparison, what keeps many pages out of spam, brand 404 |
 | `references/sources-and-competitors.md` | The "no link, no go-live" rule, how to re-read sources that block bots, what CONAR allows when naming a competitor |
+| `references/seo-geo-cli.md` | Every `seo-geo` command with a sample of its output, and what each engine needs before it answers |
 | `references/publish-and-index.md` | Cloudflare deploy, Search Console, Bing Webmaster (import, sitemaps, IndexNow, AI Performance, Site Scan), Crawler Hints |
 | `references/claude-seo-distilled.md` | Checklists and methodologies reused from the claude-seo plugin (audit, SERP backwards, drift, competitor pages) |

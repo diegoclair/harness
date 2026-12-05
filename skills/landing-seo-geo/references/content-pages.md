@@ -26,7 +26,7 @@ term; description ≤155.
 
 ## How a guide is written
 
-Born from Diego's verdict on Rednev's guides (6 Dec 2026): two or three thin paragraphs of one-line statements,
+Born from Diego's verdict on Rednev's guides (5 Dec 2026): two or three thin paragraphs of one-line statements,
 "do nada um emite notas e ponto final", next to an outside writer's guide that held his attention. A guide,
 comparison or entity page is read through, not scanned like a hero, so:
 

@@ -6,6 +6,7 @@ use (
 	./pkg/release
 	./skills/confluence-docs/cli
 	./skills/jira-tickets/cli
+	./skills/landing-seo-geo/cli
 	./skills/quality-gate/cli
 	./skills/social-carousel/cli
 )

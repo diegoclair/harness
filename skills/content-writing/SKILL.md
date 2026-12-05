@@ -7,7 +7,7 @@ description: >-
 
 # content-writing
 
-Born on 6 Dec 2026, when a founder read his own site's guides next to one an outside AI wrote in a minute and found
+Born on 5 Dec 2026, when a founder read his own site's guides next to one an outside AI wrote in a minute and found
 ours "rasos, com palavras soltas... do nada um emite notas e ponto final". The cause was ours: guides written with
 landing-copy rules (short lines, one punchline, every block about the product). A guide is another format. This
 skill holds that format and its review. Facts, voice and what may be promised stay with the product's owner docs.

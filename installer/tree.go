@@ -210,7 +210,7 @@ func backupIfForeign(src, dst string, out io.Writer) error {
 // touch one the harness did not install. bin/ survives only while the incoming
 // payload still carries a binary; a skill that stopped shipping one would
 // otherwise leave a stale executable on PATH forever.
-func clearSkillDir(dir string, keepBin bool, name string, out io.Writer) error {
+func clearSkillDir(dir string, keepBin bool, binary string, out io.Writer) error {
 	entries, err := os.ReadDir(dir)
 	if os.IsNotExist(err) {
 		return os.MkdirAll(dir, 0o755)
@@ -223,7 +223,7 @@ func clearSkillDir(dir string, keepBin bool, name string, out io.Writer) error {
 	}
 
 	if _, err := os.Stat(filepath.Join(dir, markerFile)); err != nil {
-		if err := adoptOrPreserve(dir, name, out); err != nil {
+		if err := adoptOrPreserve(dir, binary, out); err != nil {
 			return err
 		}
 	}
@@ -232,7 +232,7 @@ func clearSkillDir(dir string, keepBin bool, name string, out io.Writer) error {
 			if keepBin {
 				continue
 			}
-			if err := removeStaleBinary(dir, name, out); err != nil {
+			if err := removeStaleBinary(dir, binary, out); err != nil {
 				return err
 			}
 			continue
@@ -249,9 +249,9 @@ func clearSkillDir(dir string, keepBin bool, name string, out io.Writer) error {
 // directory is a previous install, including one from the predecessor repo that
 // never wrote markers, and is adopted. Anything else may be the user's own work
 // and is moved aside rather than destroyed.
-func adoptOrPreserve(dir, name string, out io.Writer) error {
-	if _, err := os.Stat(filepath.Join(dir, "bin", binaryName(name))); err == nil {
-		fmt.Fprintf(out, "  Adopting an existing install of %s\n", name)
+func adoptOrPreserve(dir, binary string, out io.Writer) error {
+	if _, err := os.Stat(filepath.Join(dir, "bin", binaryName(binary))); err == nil {
+		fmt.Fprintf(out, "  Adopting an existing install of %s\n", binary)
 		return nil
 	}
 
@@ -274,17 +274,17 @@ func adoptOrPreserve(dir, name string, out io.Writer) error {
 // removeStaleBinary drops a binary the skill no longer ships, along with the
 // PATH symlink pointing at it — leaving either behind keeps the old executable
 // runnable indefinitely.
-func removeStaleBinary(dir, name string, out io.Writer) error {
+func removeStaleBinary(dir, binary string, out io.Writer) error {
 	if err := os.RemoveAll(filepath.Join(dir, "bin")); err != nil {
 		return fmt.Errorf("remove stale bin/: %w", err)
 	}
-	fmt.Fprintf(out, "  %s no longer ships a binary; removed its bin/\n", name)
+	fmt.Fprintf(out, "  %s no longer ships a binary; removed its bin/\n", binary)
 
 	userBin, err := userBinDir()
 	if err != nil {
 		return nil
 	}
-	link := filepath.Join(userBin, name)
+	link := filepath.Join(userBin, binary)
 	target, err := os.Readlink(link)
 	if err != nil {
 		return nil

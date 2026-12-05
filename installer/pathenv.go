@@ -50,9 +50,9 @@ func fileExists(p string) bool {
 
 // ensureOnPath appends a PATH export to the user's shell profile when the bin
 // directory is not reachable, and explains what to do next either way.
-func ensureOnPath(userBin, skill, repo string, out io.Writer) error {
+func ensureOnPath(userBin, binary, repo string, out io.Writer) error {
 	if onPath(userBin) {
-		fmt.Fprintf(out, "\nReady to use: `%s --version` from any directory.\n", skill)
+		fmt.Fprintf(out, "\nReady to use: `%s --version` from any directory.\n", binary)
 		return nil
 	}
 
@@ -60,9 +60,9 @@ func ensureOnPath(userBin, skill, repo string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	// One marker for the whole installer, not per skill: the export is
-	// identical either way, and a per-skill marker appends a duplicate line
-	// for every skill installed.
+	// One marker for the whole installer, not per binary: the export is
+	// identical either way, and a per-binary marker appends a duplicate line
+	// for every binary installed.
 	marker := fmt.Sprintf("# Added by the skills installer (https://github.com/%s)", repo)
 
 	existing, _ := os.ReadFile(profile)
@@ -88,7 +88,7 @@ func ensureOnPath(userBin, skill, repo string, out io.Writer) error {
 		return fmt.Errorf("write %s: %w", profile, err)
 	}
 	fmt.Fprintf(out, "\nAdded to %s:\n  export PATH=\"$HOME/.local/bin:$PATH\"\n", profile)
-	fmt.Fprintf(out, "Open a new terminal — or run `source %s` — to use `%s` directly.\n", profile, skill)
+	fmt.Fprintf(out, "Open a new terminal — or run `source %s` — to use `%s` directly.\n", profile, binary)
 	return nil
 }
 
