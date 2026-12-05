@@ -24,6 +24,23 @@ The first paragraph answers the title's question in 2 to 3 self-contained senten
 entity. That is what the assistant cites; the rest of the page is proof. Title ≤60 with the search
 term; description ≤155.
 
+## How a guide is written
+
+Born from Diego's verdict on Rednev's guides (6 Dec 2026): two or three thin paragraphs of one-line statements,
+"do nada um emite notas e ponto final", next to an outside writer's guide that held his attention. A guide,
+comparison or entity page is read through, not scanned like a hero, so:
+
+- **Each section title is a question the reader types**, and the section answers it in running text: explain the
+  topic, show one concrete case (the same product in two accounts, the order that arrived at night), say what to
+  check, and only then where the brand comes in and what it delivers.
+- **Paragraphs follow each other.** A sentence is as long as the explanation needs; a fact never lands alone
+  without the sentence that sets it up.
+- **The brand is the strong example inside a useful guide**, told with what it really does, never a disclaimer about
+  itself in the third person nor a feature list.
+- **Checklists and tables carry what is compared**; prose carries why.
+- The brand's punctuation rules still apply (no em dash or semicolon where the brand forbids them); the
+  short-line and punchline rules of ads and heroes do not.
+
 ## The first three pages
 
 | Order | Page | Content | Caution |
