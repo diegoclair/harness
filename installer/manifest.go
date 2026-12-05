@@ -124,6 +124,11 @@ var catalog = []Artifact{
 		Summary: "SEO + GEO for a static landing: audit, metadata/JSON-LD, content pages, sourced claims, indexing",
 	},
 	{
+		Name:    "content-writing",
+		Kind:    KindSkill,
+		Summary: "Guides, articles and comparison pages that explain, rank, get cited and still sell the brand",
+	},
+	{
 		Name:    "sales-copy",
 		Kind:    KindSkill,
 		Summary: "Acquisition messages for an unknown brand: real sales technique, one thread, writers and cold critics",
