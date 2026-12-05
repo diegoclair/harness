@@ -92,10 +92,9 @@ func (c *Client) QueryStats(ctx context.Context, siteURL string) ([]QueryStat, e
 	return c.queryStats(ctx, "GetQueryStats", url.Values{"siteUrl": {siteURL}})
 }
 
-// PageQueryStats takes the page as a JSON string literal with escaped slashes, as Bing's own sample sends it.
+// Bing answers InvalidUrl to the quoted page literal its own JSON sample shows; it takes the plain URL.
 func (c *Client) PageQueryStats(ctx context.Context, siteURL, pageURL string) ([]QueryStat, error) {
-	page := `"` + strings.ReplaceAll(pageURL, "/", `\/`) + `"`
-	return c.queryStats(ctx, "GetPageQueryStats", url.Values{"siteUrl": {siteURL}, "page": {page}})
+	return c.queryStats(ctx, "GetPageQueryStats", url.Values{"siteUrl": {siteURL}, "page": {pageURL}})
 }
 
 func (c *Client) queryStats(ctx context.Context, method string, params url.Values) ([]QueryStat, error) {

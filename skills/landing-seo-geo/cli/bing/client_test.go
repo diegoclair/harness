@@ -134,17 +134,35 @@ func TestQueryStatsRejectsAnUnreadableDate(t *testing.T) {
 	}
 }
 
-func TestPageQueryStatsSendsThePageAsBingsQuotedLiteral(t *testing.T) {
-	var page string
-	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		page = r.URL.Query().Get("page")
-		io.WriteString(w, `{"d":[]}`)
-	})
-	if _, err := c.PageQueryStats(context.Background(), "s", "https://example.com/a"); err != nil {
+// bingPageEndpoint answers like the live API: anything but a plain absolute URL in page is InvalidUrl.
+func bingPageEndpoint(t *testing.T) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		page, err := url.Parse(r.URL.Query().Get("page"))
+		if err != nil || page.Scheme != "https" || page.Host == "" {
+			w.WriteHeader(http.StatusBadRequest)
+			io.WriteString(w, `{"ErrorCode":7,"Message":"ERROR!!! InvalidUrl"}`)
+			return
+		}
+		io.WriteString(w, `{"d":[{"Query":"q","Date":"/Date(1790294400000)/","Clicks":1,"Impressions":7,"AvgImpressionPosition":7}]}`)
+	}
+}
+
+func TestPageQueryStatsSendsThePlainPageURL(t *testing.T) {
+	c := newTestClient(t, bingPageEndpoint(t))
+	stats, err := c.PageQueryStats(context.Background(), "https://example.com/", "https://example.com/calculadora/")
+	if err != nil {
 		t.Fatal(err)
 	}
-	if page != `"https:\/\/example.com\/a"` {
-		t.Errorf("page = %s", page)
+	if len(stats) != 1 || stats[0].Query != "q" {
+		t.Errorf("stats = %+v", stats)
+	}
+}
+
+func TestBingPageEndpointFakeRejectsTheQuotedLiteral(t *testing.T) {
+	c := newTestClient(t, bingPageEndpoint(t))
+	_, err := c.queryStats(context.Background(), "GetPageQueryStats", url.Values{"page": {`"https:\/\/example.com\/a"`}})
+	if err == nil || !strings.Contains(err.Error(), "InvalidUrl") {
+		t.Errorf("err = %v", err)
 	}
 }
 

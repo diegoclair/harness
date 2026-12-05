@@ -83,9 +83,14 @@ func TestBingQueriesForAPageAskThePageEndpoint(t *testing.T) {
 			t.Errorf("path = %s", r.URL.Path)
 		}
 		page = r.URL.Query().Get("page")
+		if page != "https://example.com/a" {
+			w.WriteHeader(http.StatusBadRequest)
+			w.Write([]byte(`{"ErrorCode":7,"Message":"ERROR!!! InvalidUrl"}`))
+			return
+		}
 		w.Write([]byte(`{"d":[]}`))
 	})), "queries", "--engine", "bing", "--page", "https://example.com/a")
-	if r.code != exitOK || page == "" {
+	if r.code != exitOK {
 		t.Errorf("%+v page=%q", r, page)
 	}
 }

@@ -281,8 +281,8 @@ seo-geo update --check
 ```
 
 ```
-current: v0.1.0
-latest:  seo-v0.2.0
+current: v0.2.0
+latest:  seo-v0.2.1
 run: seo-geo update
 ```
 

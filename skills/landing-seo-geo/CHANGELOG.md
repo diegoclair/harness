@@ -1,5 +1,11 @@
 # Changelog — landing-seo-geo
 
+## seo-v0.2.1 — `queries --engine bing --page` works
+
+`queries --engine bing --page URL` failed with Bing's `ERROR!!! InvalidUrl`: the page went out as the
+quoted, slash-escaped literal shown in Bing's JSON sample. Bing's `GetPageQueryStats` takes the plain
+URL, as its XML sample shows, and that is what is sent now.
+
 ## seo-v0.2.0 — `speed` lists every failing audit
 
 - `speed` now lists, after the scores and field data, every audit of the four Lighthouse categories

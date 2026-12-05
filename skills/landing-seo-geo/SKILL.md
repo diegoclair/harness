@@ -10,7 +10,7 @@ GEO) audited a landing page, applied the technical layer, generated three conten
 page was published and indexed the same day. What is here is what **worked**, what **was a myth**
 and the order that avoids rework. Each reference says where the lesson was learned.
 
-## The `seo-geo` CLI (v0.2.0)
+## The `seo-geo` CLI (v0.2.1)
 
 The skill acts instead of asking the human to click, over each engine's official API and the user's
 own credentials. Every command prints TSV with a header line, or JSON with `--json`; `--site URL`
