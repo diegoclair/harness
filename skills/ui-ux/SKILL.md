@@ -52,7 +52,7 @@ for the parameters that passed review.
   they go and come back, they are not timed"). Light intensity, tilt, folds, colour turns: all a function
   of scroll progress, reversible, monotonic.
 - **Content inside devices loops like a video**: starts when the block is ≥50% visible, plays, holds the
-  final state ~3–4 s, soft-resets (fade, never a jump), replays; pauses off-screen and on hover. A scene
+  final state ~3–4 s, soft-resets (fade, never a jump), replays; pauses off-screen and only on an explicit Pause click, never on hover ("the mouse moving to read gets in the way of watching"). A scene
   that plays once is missed by whoever was reading the other column.
 - **Choreography**: one thing at a time, staggered, physical easing. Everything animating at once reads as AI.
 - **3D only while moving; flat at rest.** A rest state with `translateZ`/perspective/`will-change`/filter

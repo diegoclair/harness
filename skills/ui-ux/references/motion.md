@@ -24,7 +24,7 @@ the rest), no motion library; no JS / reduced motion = final state.
 - Cards content-sized (not viewport-sized), sticky top 24px, 16px between cards; a card recedes
   (scale/brightness) **only while the next card overlaps it**; the last never recedes.
 - Each card's scene: starts at ≥50% visible, loops (play → hold 4 s → fade 0.38 s → replay), pauses
-  off-screen, when > 90% covered, and on hover.
+  off-screen, when > 90% covered, and on an explicit Pause click — never on hover.
 - Traps: margins on sticky children push the card out early; a 100vh dwell spacer creates a void; sizing
   cards to the viewport makes giant cards on tall screens.
 
