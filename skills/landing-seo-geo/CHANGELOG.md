@@ -1,8 +1,9 @@
 # Changelog — landing-seo-geo
 
-## harness-v0.30.0 — lessons from a measured GEO round
+## seo-v0.2.2 — lessons from a measured GEO round
 
-Markdown only; the `seo-geo` CLI is unchanged.
+The `seo-geo` binary is unchanged; the release ships the updated SKILL.md and references, since a
+CLI skill installs its Markdown from its own release.
 
 - `measurement.md`: running the prompt panel over the assistants' APIs with web search on (engines,
   cost of a 180-answer round, what to record per answer, its limits), and chat-like Search Console
