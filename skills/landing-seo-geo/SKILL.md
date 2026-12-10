@@ -138,7 +138,9 @@ The pattern that scales: **page = data file + shared template + registry**; dyna
 metadata, JSON-LD per type, sitemap, footer and "read also" all derive from the registry. First
 three pages, in this order: `/ia-para-<segmento>` (where the search volume is),
 `/o-que-e-a-<marca>` (entity, for "what is X"), `/<marca>-vs-<categoria>` (comparison, the
-most-cited format). Each new page needs a fact no other page holds, or it is scaled content.
+most-cited format). "Alternative to X" and "best X" questions are won by multi-brand lists, never by
+one-to-one "X vs us" pages: shape in `references/geo-new-brand.md` § "Pages that win category
+questions". Each new page needs a fact no other page holds, or it is scaled content.
 Structure, answer-first lead, honest comparison table and the scale rules in
 `references/content-pages.md`.
 
@@ -167,7 +169,7 @@ request and the index check go through the CLI (`sitemap submit`, `index submit`
 On launch day: a required "how did you hear about us?" field on signup naming each assistant (the
 only attribution that sees an AI answer read without a click), Search Console's Generative AI report,
 Bing Webmaster "AI Performance", analytics referrals and CDN logs by user-agent. Monthly: a panel
-of ~20 fixed prompts × 5 runs × each engine, counting the share of runs the brand appears in and
+of ~20 fixed prompts × 3–5 runs × each engine (a few dollars over the APIs with web search on), counting the share of runs the brand appears in and
 every domain cited, with the confidence math. A new brand's baseline is zero; the cited domains say
 which third parties the mentions plan targets. Method in `references/measurement.md`, plan in
 `references/geo-new-brand.md` § "Mentions plan".
@@ -190,9 +192,9 @@ which third parties the mentions plan targets. Method in `references/measurement
 | File | When to read |
 |---|---|
 | `references/technical-checklist.md` | Audit and application on static Next.js: limits, JSON-LD, export gotchas, split between two agents |
-| `references/geo.md` | How each assistant retrieves, what moves citation ranked by evidence, myths, AI user-agents, citable passage, page checklist, agent-facing distribution |
-| `references/geo-new-brand.md` | Why an indexed brand still gets "I don't know", the per-index checks, the mentions plan with evidence per channel |
-| `references/measurement.md` | Signup attribution question, Search Console / Bing AI reports, analytics, the N prompts × M runs panel with its confidence math, paid tools |
+| `references/geo.md` | How each assistant retrieves, which page types each engine cites, what moves citation ranked by evidence, myths, AI user-agents, citable passage, page checklist, agent-facing distribution, Claude connector directory listing |
+| `references/geo-new-brand.md` | Why an indexed brand still gets "I don't know", the per-index checks, one entity sentence everywhere, the page shape that wins category questions, the mentions plan with evidence per channel |
+| `references/measurement.md` | Signup attribution question, Search Console / Bing AI reports, analytics, the N prompts × M runs panel with its confidence math and how to run it over the APIs, paid tools |
 | `references/demand-and-intent.md` | Before choosing a page, a title or a term: Search Console first, Trends for relative demand, autocomplete for intent, who owns the results, Keyword Planner for volume, and how to brief the researcher |
 | `references/content-pages.md` | Architecture page = data + template, answer-first lead, honest comparison, what keeps many pages out of spam, brand 404 |
 | `references/sources-and-competitors.md` | The "no link, no go-live" rule, how to re-read sources that block bots, what CONAR allows when naming a competitor |

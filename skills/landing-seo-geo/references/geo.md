@@ -61,6 +61,15 @@ in 43 and Wikipedia from 1 in 7 to 1 in 35 (US, Mar→Sep 2026, Ahrefs Oct 2026)
 Reddit at 9.0% and Wikipedia at 1.8% of ChatGPT citations ([Profound, Aug 2026](https://www.tryprofound.com/reports-guides/comportamento-de-prompts-e-citacoes-no-brasil)).
 No fixed source ranking holds; the panel says which domains the niche cites today.
 
+**Each engine leans on a different page type.** In a 180-answer panel of Brazilian seller questions
+(Rednev, 10 Dec 2026, API models with web search): Gemini cited YouTube in 44 of its 60 answers and
+blog articles most; ChatGPT cited help centers (68 of 123 help-center citations) and vendor pages;
+Claude cited small vendors' blog posts and homes (34 of 66 home citations), including near-unknown
+vendors whose hero repeated the question's words. Claude reads Brave's index (87.8% of the URLs it
+retrieves sit in Brave's top 10, [CompleteSEO](https://completeseo.com/claude-web-search-runs-on-brave/);
+79.2% per Profound, Jun 2026), so a brand absent from Brave is absent from Claude's answers: check
+`site:<domain>` on search.brave.com before writing a page for it.
+
 ## Citable passage
 
 1 to 3 self-contained sentences that answer the question with the entity named ("X is ..."). One
@@ -72,7 +81,17 @@ per section is enough; "it"/"the AI" without the name gives nothing to extract.
   new machine readable files, AI text files, markup, or Markdown" ([Google AI guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
   97% of `llms.txt` files got zero requests in May 2026; of those read, AI search bots made 1.1% of
   fetches and coding agents 10.5% ([Ahrefs, Jun 2026](https://ahrefs.com/blog/llmstxt-study/)). It serves
-  agents reading developer docs, not citation. Publish only if it costs zero.
+  agents reading developer docs, not citation. Measured worse in one vendor's tests: `llms.txt` drew
+  0.1% of AI-bot traffic, pages linked from it did 3× worse, and a Markdown mirror got 0% of crawler
+  visits ([Otterly, Apr 2026](https://speakerdeck.com/thomaspeham/geo-experiments-2026-what-we-tested-what-failed-and-what-actually-works)).
+  Publish only if it costs zero.
+- **Sitewide schema for engines other than Google.** In the same tests, schema across the site lifted
+  AI Overviews and AI Mode but lowered ChatGPT, Gemini and Copilot, and a fact present only in the
+  schema never reached an answer. 9 of 19 pages that won a niche's category questions had `FAQPage`;
+  the most-cited by ChatGPT had no schema at all (Rednev panel, Dec 2026). Not a lever.
+- **Paid placement in a list.** 6 of 295 independent list sites sold positions and no test showed the
+  money moved the brand ([Doser, Nov 2026](https://ryandoser.com/research/ai-search-paid-lists/)); an
+  undisclosed paid mention is spam to Google.
 - **Chunking or rewriting "for AI".** Not required; no ideal length (same guide).
 - **Inauthentic mentions.** "Seeking inauthentic 'mentions' across the web isn't as helpful as it
   might seem" (same guide), and manipulating AI responses is spam (`references/content-pages.md` § "Scale").
@@ -141,3 +160,28 @@ Mechanisms, ranked by evidence:
 
 No vendor publishes the share of signups coming from agents or assistants (searched Oct 2026), so
 every mechanism above is ranked by mechanism plausibility plus self-report, not by controlled test.
+
+## Claude connector directory listing
+
+A product with an MCP connector gets a listing in Claude's connector directory; what it does for
+discovery depends on the badge (Anthropic docs, read 10 Dec 2026):
+
+- **Fields** ([submission](https://claude.com/docs/connectors/building/submission.md)): name ≤100
+  characters, one-liner ≤200, description ≤2,000, 1 to 5 categories, use cases, prerequisites, read or
+  write; the slug is permanent. The full editor also takes carousel images, each paired with an
+  example prompt, and Claude Code install snippets: fill them. Use cases are locked once published;
+  changing them goes through mcp-review@anthropic.com.
+- **Only "Anthropic verified" listings get an indexable page**, `claude.com/marketplace/connectors/<slug>`,
+  in the sitemap, with the one-liner as its `meta description` and `og:description`. A community
+  listing's URL returns 404 `noindex`, and the `claude.ai` directory is behind Cloudflare with
+  `GPTBot`, `OAI-SearchBot` and `Google-Extended` disallowed (measured on 15 of 15 sampled pages and
+  Rednev's 404). For a community connector the listing only feeds in-Claude suggestions.
+- **Verification is automatic and usage-driven**: Anthropic promotes what its system marks "highly
+  useful" ([verification](https://claude.com/docs/connectors/verification.md)), and directory rank
+  counts distinct accounts sending any MCP message in 30 days
+  ([managing-your-listing](https://claude.com/docs/connectors/building/managing-your-listing.md)).
+  People connecting moves it more than the text.
+- **Search words go in the listing, never in tool descriptions**: a tool description that promotes
+  the product is rejected ([review criteria](https://claude.com/docs/connectors/building/review-criteria.md)).
+  Write the one-liner as the meta description it becomes, with the category and the platforms it
+  works on.

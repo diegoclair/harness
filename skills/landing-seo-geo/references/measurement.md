@@ -10,6 +10,7 @@
 | Bing Webmaster → AI Performance (preview since 10 Feb 2026) | Citations, average cited pages per day, grounding queries, citations per page ([Bing](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)) | Covers Copilot, Bing AI summaries and unnamed "select partners"; ChatGPT is not named. Grounding queries are a sample; no clicks |
 | Analytics referrals | Sessions from `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com`, `claude.ai`; ChatGPT appends `utm_source=chatgpt.com` to part of its links | A pasted link loses the referrer and lands in Direct; `utm_source` without `utm_medium` can land in "Unassigned" |
 | CDN logs by user-agent | Crawl of each AI bot, and whether `/llms.txt` is ever fetched | Crawl is not citation |
+| Search Console → queries that read like a chat follow-up ("which is the best and most complete?", "and claude?") at position 1–3 | AI Mode follow-ups that cited the page, free and per page (seen at Rednev, Dec 2026) | Inferred from the query's shape; Google does not label them |
 
 ## Prompt panel: frequency over many runs
 
@@ -40,6 +41,17 @@ Position and sentiment are not panel metrics.
   at least one appearance with 95% probability (1 − 0.97¹⁰⁰).
 - Two rounds differ only when the difference exceeds the combined margin
   (≈ 1.96·√(p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂)); smaller moves are not change.
+
+**Running it over the APIs.** The assistants' APIs with web search on stand in for the apps:
+OpenAI Responses with `web_search`, the Anthropic web search tool, Gemini with `google_search`
+grounding, each with the user's country set and the bare question, no system prompt. At Rednev (10 Dec
+2026): 20 unbranded questions × 3 runs × 3 engines on small models (`gpt-5-mini`, `claude-haiku-5-5`,
+`gemini-3.5-flash-lite`) cost ~US$ 2.6 for the 120 OpenAI and Anthropic answers plus at most US$ 1.6 of
+Gemini search, and gave n = 60 per engine. Per answer record: brand mentioned, which brand is named
+first (who owns the question, read across runs), every cited URL and its page type (video, help
+center, product page, list, comparison, article, home). Gemini returns redirect links that expire:
+resolve them right after each answer. Limits: an API model is not the consumer app (a small model
+often answers without searching: 25 of 60 ChatGPT answers cited nothing), AI Mode has no API, and Perplexity needs its own key.
 
 Record each round in the project's measurements folder, one file per month.
 

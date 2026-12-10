@@ -1,5 +1,21 @@
 # Changelog — landing-seo-geo
 
+## harness-v0.30.0 — lessons from a measured GEO round
+
+Markdown only; the `seo-geo` CLI is unchanged.
+
+- `measurement.md`: running the prompt panel over the assistants' APIs with web search on (engines,
+  cost of a 180-answer round, what to record per answer, its limits), and chat-like Search Console
+  queries at position 1–3 as a free AI Mode signal.
+- `geo.md`: the page type each engine cites, and why Brave's index decides Claude; measured
+  negatives for `llms.txt`, Markdown mirrors, sitewide schema and paid list placement; the Claude
+  connector directory listing (fields, which listings get an indexable page, verification by usage).
+- `geo-new-brand.md`: one entity sentence everywhere with changing lists kept to one line; the page
+  shape that wins "best X" and "alternative to X"; the mentions plan ranked by measured effect, with
+  the Gumlet and Seer cases.
+- `SKILL.md` and `content-pages.md`: "alternative to X" goes to a multi-brand list, never a
+  one-to-one comparison.
+
 ## seo-v0.2.1 — `queries --engine bing --page` works
 
 `queries --engine bing --page URL` failed with Bing's `ERROR!!! InvalidUrl`: the page went out as the
