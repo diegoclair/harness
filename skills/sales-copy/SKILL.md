@@ -13,6 +13,7 @@ seconds. Each rule below quotes the complaint that produced it, so a familiar co
 
 ## The order
 
+0. **Name the kind of piece** (next section) and write it in the brief.
 1. **Read the product's rulers first**: what may be promised, how the brand writes, the offer as it stands. They own
    the facts; this skill owns the method. Check every claim against the code or the owner doc on the day it goes out.
 2. **Ask for the human's taste before writing, when it is missing.** A real e-mail he would open, or a one-minute audio
@@ -21,6 +22,24 @@ seconds. Each rule below quotes the complaint that produced it, so a familiar co
 3. **Build the piece, not only the words, for an offer.** Plain text hid the emotion: "pode ser que você me passando só
    o texto, não tá tendo emoção". An offer is seen before it is read, so the image or video is chosen first.
 4. **Run the team on anything that reaches a customer** (below), and bring the human one version with what was weighed.
+
+## Name the kind of piece before writing
+
+Each kind asks for a different opening and a different voice. "Mil vezes melhor" came when a launch caption stopped
+opening on the reader's pain and opened on the news, so the kind is decided first, written in the brief, and given to
+every writer and critic. A writer told only "write a post" defaults to pain-first for everything.
+
+| Kind | It opens on | Voice | The complaint that set it |
+|---|---|---|---|
+| Launch or novelty (a new integration, a new place the product is in) | the news itself, as something awaited | "a gente", working for the reader, the product keeps improving to make his day easier; the real ask behind it when customers asked | "esse tipo de post tem que ter esse sentido, e não só ser formal" |
+| A serious pain or risk | the pain in plain words, in the tone of an alert | direct, stays on the problem and the fix | "não dá o tom de alerta" |
+| An offer | the offer, seen before it is read | energy, the lowest honest price or none | "não é chamativo, não é energizado" |
+| A feature introduced to someone who already has the product | the opportunity in the reader's terms, then what it does and the gains | explains, never a two-line notice | "a mensagem tem duas linhas" |
+| A founder's post among peers | a plain hello and what was built | an entrepreneur sharing the work, the image sells | "não queria soar como vendedor" |
+| A guide or comparison page | not this skill | running text, written under the content-page format | "guia é texto livre, é outro formato" |
+
+Critics judge the piece against its kind: a reader in persona who prefers a pain hook does not overrule the kind the
+human chose. If a piece fits no row, ask the human which it is closest to before writing.
 
 ## What failed, and the rule
 
