@@ -1,6 +1,6 @@
 ---
 name: sales-copy
-version: 0.5.2
+version: 0.6.0
 description: >-
   Writes and reviews the words of an acquisition message for a small unknown brand: e-mail, WhatsApp group post, direct message, ad, sales post, subject line, the hook and speech of a short video, an Instagram caption or story. It applies real selling technique without arrogance or invented proof, states the offer clearly, and passes the text through writers on different lines and cold critics before the human reads it. Use it WHENEVER Diego asks to write, rewrite or review a campaign message, "e-mail de campanha", "mensagem de WhatsApp", "post no grupo", "assunto", "copy", "texto de venda", "criativo", "Black Friday", "lançamento", "captar clientes", "gancho", "roteiro", "Reels", "legenda", "viral", "tráfego pago", or says a text is weak, cold, "formalzinho", arrogant or does not connect, even when "copy" is never said. Replies match the user's language. Not for page visuals (ui-ux), SEO (landing-seo-geo), guides and articles (content-writing) or text inside the product.
 ---
@@ -16,6 +16,11 @@ seconds. Each rule below quotes the complaint that produced it, so a familiar co
 0. **Name the kind of piece** (next section) and write it in the brief.
 1. **Read the product's rulers first**: what may be promised, how the brand writes, the offer as it stands. They own
    the facts; this skill owns the method. Check every claim against the code or the owner doc on the day it goes out.
+1b. **Answer the four questions before a word, in this order: for whom, which pain, which result, why now** — and
+   write the answers in the brief, from the product's owner doc when it holds them. Then the desire test: would the
+   reader want this before knowing how it works? A piece that must explain the feature first sells the most complete
+   product, not the most desirable one; the feature goes under the result as proof. "Why now" is a real reason
+   (a calendar peak, a rule change that forces work, the cost of each week waiting), never invented scarcity.
 2. **Ask for the human's taste before writing, when it is missing.** A real e-mail he would open, or a one-minute audio
    of how he tells a friend. No amount of agents replaces this. "Ninguém consegue construir um e-mail que faz sentido"
    came after four rounds with no reference.

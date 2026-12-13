@@ -1,6 +1,6 @@
 ---
 name: content-writing
-version: 0.1.0
+version: 0.2.0
 description: >-
   Writes and reviews long-form pages a brand publishes to be read through: guides, articles, comparison pages, "what is X" pages, help-style explainers. They must explain clearly with examples, rank on Google, get cited by AI assistants, and still make the reader want the product. It sets the thesis and outline, decides how much product the page carries and where, and runs a cold review before anything ships. Use it WHENEVER a guia, artigo, comparativo, "página de leitura", "o que é a marca", blog post or explainer is written, rewritten or reviewed, or a page is called raso, picotado, "não explica", "frase solta", "não prende a leitura", even when "content" is never said. Replies match the user's language. Not for heroes, ads, posts, e-mails or video scripts (sales-copy), page schema, indexing or measurement (landing-seo-geo), or a screen's layout (ui-ux).
 ---
@@ -35,6 +35,10 @@ A sentence that lands alone ("as notas saem em lote.") is a defect in both. Punc
 4. **Information gain or no page**: read the top results and what today's AI answers say. Name the one thing this
    page adds (the platform's official rule with link and date, our own measurement, a real operating case). Nothing
    to add means no page: a page made for a query variation is scaled content to Google.
+4b. **The four questions hold for a guide too**: for whom the page is, which pain its question comes from, which
+   result the reader leaves with, and why act now. The product's part answers the last two; a guide that wants the
+   reader to want the product passes the desire test where the product appears (would he want it before knowing how
+   it works?).
 5. **Thesis in one sentence, then an outline** whose section titles are the reader's next questions, with no overlap
    and no gap between them.
 6. **Product weight**: read `references/product-led.md` and score the topic 0–3 before drafting. It decides how much
