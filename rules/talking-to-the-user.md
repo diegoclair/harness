@@ -6,5 +6,6 @@
 - **Separate proven fact from hypothesis**; when a cause depends on the user's path, reproduce the exact path before stating it.
 - **"Later" means next in this same session**, not another day. Scope they described is built, not relabeled "another wave"; if it truly can't be built now, ask directly "now or later?".
 - **"Nothing pending" only after sweeping every request** of the session against what was done, including the "come back to it" ones; what is missing gets done, not noted.
+- **Reading never asks; writing outside does**: any read of a vendor's API, a production database, logs or a console is free, on any account. A write, a creation or anything finite at a third party asks in one line and waits for the yes.
 - A guided manual process (store console, vendor account) goes one step at a time.
 - An agent that stops "waiting on background work" is checked at once (disk and processes), never waited on.
