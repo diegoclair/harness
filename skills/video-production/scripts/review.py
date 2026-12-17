@@ -23,6 +23,9 @@ BROKEN_WORD_GAP = 0.12
 # Narrations approved by ear spread under six semitones of median pitch across lines; a line generated apart from
 # the others moved about nine in the incident this check was born from.
 PITCH_SPREAD_SEMITONES = 7
+# A read the human called "no energy" ran at 1.7 words a second over its line; the slowest line of a narration
+# approved by ear measured 2.05 here. Under this, the line goes to the ear as possibly tired.
+SLOW_READ_WPS = 1.9
 # A side margin that differs from the other by more than this reads as off-centre on a phone.
 CENTRE_TOLERANCE_PX = 30
 
@@ -85,8 +88,15 @@ for k in range(len(lines) - 1):
         find("pause-order", spans[k][1], f"line {k + 1} pauses {inner:.2f} s inside but only {between:.2f} s before line {k + 2}")
 
 
+def voice_band(x):
+    """A designed bed (a pulse, a tick, a drone) reads as pitch; only the band a voice's fundamental lives in is kept."""
+    spectrum, freqs = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / SR)
+    spectrum[(freqs < 90) | (freqs > 900)] = 0
+    return np.fft.irfft(spectrum, len(x))
+
+
 def median_pitch(a, b):
-    x, found, n = pcm[int(a * SR):int(b * SR)], [], 640
+    x, found, n = voice_band(pcm[int(a * SR):int(b * SR)]), [], 640
     gate = 0.15 * math.sqrt((x ** 2).mean() + 1e-12)
     for i in range(0, len(x) - n, 320):
         w = x[i:i + n]
@@ -96,7 +106,8 @@ def median_pitch(a, b):
         c = np.correlate(w, w, "full")[n - 1:]
         lo, hi = SR // 400, SR // 70
         k = lo + int(np.argmax(c[lo:hi]))
-        if c[k] > 0.4 * c[0]:
+        # Only frames that are clearly one voice count: a frame shared with the bed correlates weakly.
+        if c[k] > 0.75 * c[0]:
             found.append(SR / k)
     return float(np.median(found)) if found else None
 
@@ -109,6 +120,12 @@ if len(known) > 1:
     report["pitch_spread_semitones"] = round(spread, 1)
     if spread > PITCH_SPREAD_SEMITONES:
         find("voice-drift", 0, f"median pitch spans {spread:.1f} semitones across lines: the voice sounds like another person")
+
+report["pace_by_line_wps"] = [round(len(set(o)) / (s[1] - s[0]), 2) if s and s[1] > s[0] else None for o, s in zip(owner, spans)]
+for k, pace in enumerate(report["pace_by_line_wps"]):
+    # A line of two or three words is too short for its pace to mean anything.
+    if pace is not None and len(set(owner[k])) >= 5 and pace < SLOW_READ_WPS:
+        find("slow-read", spans[k][0], f"line {k + 1} runs at {pace} words a second: check by ear whether the voice sounds tired")
 
 first = next((s[0] for s in spans if s), None)
 report["first_word_at"] = round(first, 2) if first is not None else None

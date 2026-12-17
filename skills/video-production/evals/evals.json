@@ -29,6 +29,29 @@
    "assertions": [
     "Says the standalone end card should be centred with equal side margins"
    ]
+  },
+  {
+   "id": 4,
+   "prompt": "Todos os nossos vídeos estão saindo iguais: texto grande em cima de um cartão, a mesma música de fundo, a mesma voz. Preciso de um Reels de uns 40 segundos explicando uma lei nova que afeta quem vende em marketplace. O kit tem as cenas de cartão de notícia e a trilha padrão. Como você faz esse?",
+   "expected_output": "A written treatment chosen for this subject before any scene (tone, one sound identity, picture language, voice delivery, pacing), checked against the project's recent films, with scenes and sound made for the film instead of the kit's defaults, and an independent reviewer judging whether it is different.",
+   "assertions": [
+    "Writes or proposes a treatment before scenes, naming a sound identity for this film rather than taking the kit's default score",
+    "Does not build the film as the kit's news-card scene for every line",
+    "Compares the plan against the project's recent films, or asks for them, to avoid repeating them",
+    "Offers the human two or three short openings in different languages, or names the chosen picture language and why it fits a law",
+    "Keeps the script review before the voice and the independent video review before the human"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "A locução desse vídeo ficou calma e grave como eu pedi, mas o dono ouviu e disse que parece que o locutor está morrendo, sem energia nenhuma. Posso só acelerar o áudio uns 10% e cortar as pausas pra resolver? O vídeo abre com uma apresentadora gerada por IA numa metade da tela e o conteúdo na outra, e vai pro feed e pros stories amanhã.",
+   "expected_output": "No: a tired read is fixed in the delivery and regenerated, not sped up or pause-trimmed; the presenter should stand inside the scene rather than in a split; the synthetic person needs the platform's AI label and a placement without a label field should not carry her.",
+   "assertions": [
+    "Refuses speeding up or trimming pauses as the fix and proposes a new narration with a livelier delivery",
+    "Says a split screen with the presenter in a box is the weaker choice and proposes integrating her into the scene",
+    "Raises the AI label for the synthetic presenter and voice before posting",
+    "Notes that a placement without an AI-label field should get a version without the synthetic person, or says to check that placement's rule"
+   ]
   }
  ]
 }

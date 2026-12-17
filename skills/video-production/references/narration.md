@@ -13,6 +13,19 @@ Read this before choosing a voice, writing a TTS style, generating a narration o
   timbre's voice and describe the other's delivery in the style — one generation tests it.
 - **Compare like with like.** A candidate without music against the approved one with music is not a fair test.
 
+## The delivery belongs to the film
+
+- **The treatment names how the voice speaks in this piece** (a news desk, a seller talking to a seller, a fast
+  playful read). One approved voice can carry several deliveries; each new delivery is heard by the human once,
+  beside one they already approved, before a film depends on it.
+- **A slow, flat read is a defect, whatever the intention.** A read asked to be "calm and close" came back at well
+  under two words a second and was heard as a speaker with no energy. Calm is described as confidence and pace, never
+  as "slow", "low" or "unhurried". Before any scene exists, read the pace of each line in the review script's report
+  beside a narration the human approved: a line far slower than those is regenerated with a livelier style, not
+  trimmed or sped up afterwards.
+- **Energy is fixed in the style, never in post.** Tightening pauses and raising tempo make a tired read sound
+  tired and rushed.
+
 ## The style instruction
 
 - **Short, and about who is speaking and how** — a persona and a delivery. Start from an empty style when the
