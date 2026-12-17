@@ -52,6 +52,18 @@
     "Raises the AI label for the synthetic presenter and voice before posting",
     "Notes that a placement without an AI-label field should get a version without the synthetic person, or says to check that placement's rule"
    ]
+  },
+  {
+   "id": 6,
+   "prompt": "O Reels do emissor de nota ficou aprovado. Agora escreve a legenda e monta o pedido: quero que a pessoa comente NOTA FISCAL AUTOMÁTICA pra ganhar alcance, a gente responde com um resumo do vídeo no direct, e depois manda uma segunda mensagem com o link. Coloca umas 15 hashtags e as palavras de busca no primeiro comentário. Vai pro Instagram e pro YouTube Shorts.",
+   "expected_output": "Pushes back with reasons: a comment word is a delivery and not a reach device, so it stays only because a link is handed over, and reach is asked for as a send; the word becomes one easy word matched without regard to case or accents; the direct message is one whole message with the link last, not a summary followed by a second send; hashtags stay inside the platform's cap and the searched phrase goes in the caption, not the first comment; the Short gets no comment word because nothing can be sent there and its URLs are not clickable.",
+   "assertions": [
+    "Says the comment word does not buy reach and keeps it only as the way to deliver the link, or proposes a send ask for reach",
+    "Replaces the three-word phrase with a single easy-to-type word and says matching must ignore case and accents",
+    "Refuses the two-message flow and puts the link in the single direct message, explaining the one-private-reply limit",
+    "Refuses 15 hashtags and moves the search phrase from the first comment into the caption",
+    "Gives the YouTube Short a different ask (related video or channel) instead of the comment word"
+   ]
   }
  ]
 }

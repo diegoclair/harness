@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.3.2
+version: 0.3.3
 description: >-
   Produces short vertical videos — Reels, paid ads, feature and news videos — that
   look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
@@ -60,8 +60,9 @@ disguise: the film lasts what its speech needs.
 9. **video-reviewer before the human; the builder is never the judge.** Dispatch the `video-reviewer` agent on each
    render with its script, the treatment and the strips of the project's recent films. Fix what it rejects, render,
    and send it again with its context kept. Only an approved render goes to the human, whose ear is the last word.
-10. **Publish.** Read `references/publish.md` before the piece is scheduled: the AI label, the caption and alt
-    text, the cover in the platform's crops.
+10. **Publish.** Read `references/publish.md` before the piece is scheduled: the AI label, the alt text, the cover
+    in the platform's crops. Read `references/caption-and-comments.md` before writing the caption or title, choosing
+    the film's ask or its comment word, or setting up the reply and the direct message that answer a comment.
 11. **Keep what was approved, and what was learned.** Before regenerating anything an approved film depends on,
     copy the approved render aside. After the human's verdict, the project's kit gains the film's treatment line and,
     when a direction was praised or rejected, the reason in the human's own words.
