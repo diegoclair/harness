@@ -77,7 +77,7 @@ export const pacedName = (key, tempo = 1, maxPause = 0) => (tempo === 1 && !maxP
 
 // The model ignores pace in its instructions, so a short-video pace is a pitch-preserving stretch of a line's clip.
 export function paced(file, out, tempo = 1, maxPause = 0) {
-  // A fast-cut piece keeps the words and loses the air between them, since stretching stops at 1.05x.
+  // A fast-cut piece keeps the words and loses the air between them, since stretching stops at 1.1x.
   const tight = maxPause ? [`silenceremove=stop_periods=-1:stop_duration=${maxPause}:stop_threshold=-40dB:stop_silence=${maxPause}`] : [];
   const filters = [...tight, ...(tempo === 1 ? [] : [`atempo=${tempo}`])].join(",");
   const tmp = `${out}.${process.pid}.wav`;
