@@ -7,6 +7,9 @@ Read this before the first render that will be shown, and whenever the first sec
 - **Frame 0 is what the feed shows when the video starts on its own.** The hook's words are already on screen and
   readable there, and light up as they are said. No effect (confetti, a flash, a wipe) covers the headline on frame
   0, and any effect stays behind the text afterwards.
+- **An ask the viewer must act on (a comment word, a save) is on screen in the first seconds too**, not only in the
+  spoken close: most viewers leave before the end. It stays a quiet tag that does not fight the hook, and the close
+  repeats it.
 - **The cover is an image of its own, not necessarily a frame of the video.** It shows where the video is not
   playing: the profile grid, a share preview. It carries the whole hook, including the turn the video saves for
   second three. Check the platform's current docs for whether a custom thumbnail can be uploaded for that placement.
