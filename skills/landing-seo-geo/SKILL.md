@@ -10,7 +10,7 @@ GEO) audited a landing page, applied the technical layer, generated three conten
 page was published and indexed the same day. What is here is what **worked**, what **was a myth**
 and the order that avoids rework. Each reference says where the lesson was learned.
 
-## The `seo-geo` CLI (v0.2.2)
+## The `seo-geo` CLI (v0.3.0)
 
 The skill acts instead of asking the human to click, over each engine's official API and the user's
 own credentials. Every command prints TSV with a header line, or JSON with `--json`; `--site URL`
@@ -25,7 +25,7 @@ printed as it came.
 | Check credentials | ✅ `seo-geo setup --check` (one read call per engine, and the IndexNow key file fetched from the site; never prints a secret); `seo-geo setup --print-config-path` |
 | Ask engines to crawl URLs | ✅ `seo-geo index submit <url>...` (Bing URL Submission within the day's quota, plus IndexNow) |
 | Index state per URL on Google | ✅ `seo-geo index status <url>...` (URL Inspection; names the URLs that still need the manual "Request indexing" click) |
-| Search queries | ✅ `seo-geo queries [--engine google\|bing\|all] [--days N] [--page URL] [--contains TEXT] [--limit N]` (defaults: all, 28 days, 50 rows; Google's window ends 3 days ago, Bing counts whole weeks) |
+| Search queries | ✅ `seo-geo queries [--engine google\|bing\|all] [--days N] [--page URL] [--contains TEXT] [--min-words N] [--sort clicks\|impressions] [--limit N]` (defaults: all, 28 days, by clicks, 50 rows; Google's window ends 3 days ago, Bing counts whole weeks). `--min-words 8` isolates prompt-like questions; `--sort impressions` surfaces queries shown often and clicked little |
 | Submit a sitemap | ✅ `seo-geo sitemap submit <sitemap-url> [--engine google\|bing\|all]` |
 | Sites each credential sees | ✅ `seo-geo sites [--engine google\|bing\|all]` |
 | Page speed | ✅ `seo-geo speed <url> [--strategy mobile\|desktop] [--details]` (Lighthouse scores, field Core Web Vitals, top opportunities, and every failing performance, SEO, accessibility and best-practices audit; `--details` names up to 5 offending elements or resources per audit) |
@@ -111,7 +111,8 @@ in `references/technical-checklist.md` § "Two agents".
 ### 1b. Demand and intent before any page, title or new term
 
 Read `references/demand-and-intent.md` before proposing a page, renaming a title or targeting a term:
-the site's own Search Console numbers first, then relative demand, intent from the autocomplete, who
+the site's own numbers first, as a fixed routine over `seo-geo queries` (shown often and clicked
+little, prompt-like questions of 8+ words, which page gets each query), then relative demand, intent from the autocomplete, who
 owns the results, and absolute volume from the owner's account. A word chosen without this is a guess
 at the audience, and the commonest miss is a query typed by someone else (a buyer, an affiliate).
 

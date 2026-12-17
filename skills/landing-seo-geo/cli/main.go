@@ -17,7 +17,7 @@ import (
 )
 
 // version is injected at build time with -ldflags "-X main.version=...".
-var version = "v0.2.2"
+var version = "v0.3.0"
 
 const (
 	exitOK      = 0

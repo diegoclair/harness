@@ -51,6 +51,7 @@ func (e googleEngine) ReadQueries(ctx context.Context, req queryRequest) ([]quer
 		To:       end,
 		Page:     req.Page,
 		Contains: req.Contains,
+		MinWords: req.MinWords,
 		Limit:    req.Limit,
 	})
 	if err != nil {

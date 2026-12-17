@@ -6,10 +6,18 @@ is to buy something else. Measure first; every finding is marked measured (sourc
 
 ## What to read, in this order
 
-1. **The site's own numbers first** (Search Console, the owner's account). Per page: impressions,
-   clicks, CTR, average position, top queries; then the query filter "contains <term>" for each term
-   you are about to put in a title. Ask the owner for these one step at a time, saying which button.
-   A term with zero impressions on a page that ranks for its neighbours is evidence, not noise.
+1. **The site's own numbers first**, read with `seo-geo queries` over 90 days, every engine. This
+   pass is the standing routine of every page review, and each finding names the page it lands on:
+   - **Shown often, clicked little:** `--sort impressions`. Position 4–15 with a low CTR is a title,
+     description or lead that does not say the query; position past 15 is a page that does not
+     answer it, or the wrong page ranking.
+   - **Prompt-like questions:** `--min-words 8 --sort impressions`. Each is a question people also
+     put to assistants, so it is the spec of an answer-first passage or a FAQ entry on the page that
+     ranks. Google hides rare queries, so on a small site Bing returns most of these.
+   - **Which page gets each query:** loop over the URLs of the live sitemap with `--page URL`; a
+     cluster split across pages, or landing on a page about something else, asks for one URL per topic.
+   - **Each term you are about to put in a title:** `--contains <term>`. A term with zero
+     impressions on a page that ranks for its neighbours is evidence, not noise.
 2. **Relative demand: Google Trends** (public API, country and language set, 12 months and the last
    8 weeks). Compare each candidate against an anchor the reader knows ("how to sell on <marketplace>")
    so a relative index becomes a scale. Trends gives ratios, never volume.

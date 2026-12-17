@@ -2,6 +2,7 @@ package google
 
 import (
 	"context"
+	"fmt"
 	"time"
 )
 
@@ -15,6 +16,7 @@ type QueryFilter struct {
 	To       time.Time
 	Page     string
 	Contains string
+	MinWords int
 	Limit    int
 }
 
@@ -57,6 +59,10 @@ func (c *Client) Queries(ctx context.Context, property string, filter QueryFilte
 	}
 	if filter.Contains != "" {
 		filters = append(filters, dimensionFilter{Dimension: "query", Operator: "contains", Expression: filter.Contains})
+	}
+	if filter.MinWords > 1 {
+		// Filtered on the server so the row limit counts only long queries.
+		filters = append(filters, dimensionFilter{Dimension: "query", Operator: "includingRegex", Expression: fmt.Sprintf(`^(?:\S+\s+){%d,}\S+$`, filter.MinWords-1)})
 	}
 	if len(filters) > 0 {
 		request.DimensionFilterGroups = []dimensionFilterGroup{{Filters: filters}}

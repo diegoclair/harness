@@ -208,3 +208,43 @@ func TestCheckGoogleWithoutCredentialsSaysWhatToSet(t *testing.T) {
 		t.Fatalf("result = %+v", result)
 	}
 }
+
+func TestGoogleQueriesFilterWordCountOnTheServerAndFetchEveryRowToRankByImpressions(t *testing.T) {
+	isolateConfig(t)
+	t.Setenv("SEO_GEO_SITE", "https://example.com/")
+	configureGoogleServiceAccount(t)
+	api := newGoogleAPI(t)
+	serveProperties(api, "https://example.com/")
+	var gotBody struct {
+		RowLimit              int `json:"rowLimit"`
+		DimensionFilterGroups []struct {
+			Filters []struct{ Dimension, Operator, Expression string } `json:"filters"`
+		} `json:"dimensionFilterGroups"`
+	}
+	api.HandleFunc("POST /webmasters/v3/sites/{site}/searchAnalytics/query", func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&gotBody)
+		writeTestJSON(w, map[string]any{"rows": []map[string]any{
+			{"keys": []string{"how do i connect my store to the marketplace api"}, "clicks": 3, "impressions": 10, "ctr": 0.3, "position": 4},
+			{"keys": []string{"what fee does the marketplace charge per item sold"}, "clicks": 0, "impressions": 40, "ctr": 0, "position": 9},
+		}})
+	})
+
+	r := runCLI(t, api, "queries", "--engine", "google", "--min-words", "8", "--sort", "impressions", "--limit", "1")
+
+	if r.code != exitOK {
+		t.Fatalf("%+v", r)
+	}
+	if gotBody.RowLimit != 25000 {
+		t.Errorf("rowLimit = %d", gotBody.RowLimit)
+	}
+	if len(gotBody.DimensionFilterGroups) != 1 || len(gotBody.DimensionFilterGroups[0].Filters) != 1 ||
+		gotBody.DimensionFilterGroups[0].Filters[0].Operator != "includingRegex" ||
+		gotBody.DimensionFilterGroups[0].Filters[0].Expression != `^(?:\S+\s+){7,}\S+$` {
+		t.Errorf("filters = %+v", gotBody.DimensionFilterGroups)
+	}
+	want := "engine\tquery\tclicks\timpressions\tctr\tposition\n" +
+		"google\twhat fee does the marketplace charge per item sold\t0\t40\t0.0000\t9.0\n"
+	if r.stdout != want {
+		t.Errorf("stdout =\n%s\nwant\n%s", r.stdout, want)
+	}
+}

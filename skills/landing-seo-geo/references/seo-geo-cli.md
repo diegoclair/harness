@@ -13,7 +13,7 @@ line was wrong, 10 `update --check` found a newer release.
 | `setup --check`, `setup --print-config-path` | every configured engine |
 | `index submit <url>...` | Bing URL Submission + IndexNow |
 | `index status <url>...` | Google URL Inspection |
-| `queries [--engine E] [--days N] [--page URL] [--contains TEXT] [--limit N]` | Google, Bing |
+| `queries [--engine E] [--days N] [--page URL] [--contains TEXT] [--min-words N] [--sort clicks\|impressions] [--limit N]` | Google, Bing |
 | `sitemap submit <sitemap-url> [--engine E]` | Google, Bing |
 | `sites [--engine E]` | Google, Bing |
 | `speed <url> [--strategy mobile\|desktop] [--details]` | PageSpeed Insights |
@@ -190,7 +190,14 @@ Bing reports one row per query per week (`GetQueryStats`, or `GetPageQueryStats`
 week that overlaps the window counts whole, and position is the impression-weighted mean of Bing's
 average positions. Data refreshes weekly, so a window under seven days often comes back empty. For
 every engine, `--contains` (case-insensitive) and `--limit` (by clicks, then impressions) apply to
-what the engine returned.
+what the engine returned. `--min-words N` keeps queries of at least N words; Google filters it on
+its side with an `includingRegex` filter, so its row limit counts only those. `--sort impressions`
+ranks before the limit by impressions instead of clicks, and then the engines are read without a row
+limit, since they rank by clicks. The routine that uses both is in `demand-and-intent.md`.
+
+```bash
+seo-geo queries --days 90 --min-words 8 --sort impressions --limit 30
+```
 
 ## sitemap submit (Google engine)
 

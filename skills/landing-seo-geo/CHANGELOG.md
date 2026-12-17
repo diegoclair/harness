@@ -1,5 +1,15 @@
 # Changelog — landing-seo-geo
 
+## seo-v0.3.0 — `queries --min-words` and `--sort impressions`
+
+- `queries --min-words N` keeps queries of at least N words. Google filters it on its side with an
+  `includingRegex` filter, so the row limit counts only long queries; Bing filters what it returned.
+  `--min-words 8` isolates the prompt-like questions people also put to assistants.
+- `queries --sort impressions` ranks by impressions before the limit, to surface queries shown often
+  and clicked little; the engines are then read without a row limit, since they rank by clicks.
+- `demand-and-intent.md`: reading the site's own numbers is now a fixed routine over the CLI (shown
+  often and clicked little, prompt-like questions, which page gets each query, terms for a title).
+
 ## seo-v0.2.2 — lessons from a measured GEO round
 
 The `seo-geo` binary is unchanged; the release ships the updated SKILL.md and references, since a

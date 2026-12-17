@@ -155,3 +155,24 @@ func TestBingWeekOverlappingTheWindowStartCounts(t *testing.T) {
 		t.Errorf("rows = %+v, want the week that started 10 days ago counted", rows)
 	}
 }
+
+func TestBingQueriesKeepLongOnesRankedByImpressions(t *testing.T) {
+	configureBing(t)
+	r := runCLI(t, bingQueryStats(t), "queries", "--engine", "bing", "--days", "28", "--min-words", "2", "--sort", "impressions", "--limit", "2")
+	if r.code != exitOK {
+		t.Fatalf("%+v", r)
+	}
+	want := "engine\tquery\tclicks\timpressions\tctr\tposition\n" +
+		"bing\tred shoes\t9\t90\t0.1000\t1.0\n" +
+		"bing\tBlue Socks\t0\t50\t0.0000\t12.0\n"
+	if r.stdout != want {
+		t.Errorf("stdout =\n%s\nwant\n%s", r.stdout, want)
+	}
+}
+
+func TestQueriesRejectAnUnknownSort(t *testing.T) {
+	configureBing(t)
+	if r := runCLI(t, nil, "queries", "--engine", "bing", "--sort", "position"); r.code != exitUsage {
+		t.Fatalf("%+v", r)
+	}
+}
