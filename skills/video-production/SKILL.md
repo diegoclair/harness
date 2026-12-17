@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.3.1
+version: 0.3.2
 description: >-
   Produces short vertical videos — Reels, paid ads, feature and news videos — that
   look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
@@ -52,6 +52,8 @@ disguise: the film lasts what its speech needs.
 6. **Scenes follow the narration, and each line gets its own picture.** Cuts land where the voice changes line;
    captions follow its words; what a scene animates after a line happens inside the time the voice leaves and stays
    long enough to read.
+   A generated clip of a person (Veo or the like) is prompted only after reading `references/generated-clips.md`:
+   a generation is scarce and the face, the gesture and the first frame are written, not hoped for.
 7. **Sound for this film.** Cue sheet from the picture, the identity the treatment named, an arc that follows the
    argument. Read `references/sound.md` before writing any sound.
 8. **Frame 0 and the cover.** Read `references/frame-and-cover.md` before the first render that will be shown.
