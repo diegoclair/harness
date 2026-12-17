@@ -68,9 +68,15 @@ pace and what to read after posting · evidence.
 
 - **The title carries the hook and the phrase people search**; the description repeats it in a sentence. Up to three
   hashtags show above the title and an over-tagged video has all of them ignored [15].
-- **No comment word there.** A URL in a Short's description or comment is not clickable; the related-video link,
-  mentions and hashtags are [16]. The ask points to the related video, set at upload, or to the channel.
-  `[interpretation]` for the choice of ask.
+- **No comment word there, so a film whose ask is a comment word gets its own Short cut.** Only what carries the ask
+  changes: the spoken close says where the link is ("o link tá na descrição"), the early on-screen tag says the same,
+  and the end card drops the word; every other second stays the approved film, and the changed line goes through
+  `script-reviewer` and the new render through `video-reviewer`. A comment that asks for a word on YouTube promises a
+  delivery nobody sends, since YouTube has no private message and an answering robot would have to poll comments.
+- **The Short's description carries the link as text, tagged with the YouTube source**, though a URL there is not
+  clickable [16]; the related-video link, mentions and hashtags are, so a related video set at upload or the channel
+  is the clickable route. `[interpretation]` for the choice of ask.
+- **The Short goes out at the same time as the other networks.** Its schedule depends on nothing the others do.
 
 ## Music
 

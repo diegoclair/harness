@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.3.3
+version: 0.3.4
 description: >-
   Produces short vertical videos — Reels, paid ads, feature and news videos — that
   look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
