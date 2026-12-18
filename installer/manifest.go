@@ -63,7 +63,7 @@ var catalog = []Artifact{
 	{
 		Name:    "architecture-reviewer",
 		Kind:    KindAgent,
-		Summary: "Structural reviewer before the correctness gate: one owner per question, shape, facts after effects, per-invariant verdict",
+		Summary: "Architecture reviewer before the correctness gate: placement, boundaries, consistency, one owner, written rules, reach — per-invariant verdict",
 	},
 	{
 		Name:    "blind-spot-reviewer",

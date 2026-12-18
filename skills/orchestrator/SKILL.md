@@ -311,9 +311,11 @@ the whole context, so a long session makes *each* step expensive — not only th
   mid-flight: it is not investigated, not waited on, and gets one line in the report. The whole run
   happens once, by whoever commits, on the tree that ships. Two sessions each validating the whole tree
   validate each other's half-finished work, and both deliveries slow down.
-- **`architecture-reviewer` on every closed code path.** Read-only and cheap, it judges one owner per
-  question against the spec's owner table, forwarders, flag parameters, threaded parameter groups, files
-  holding several scopes, facts after effects and swallowed errors. No path skips it.
+- **`architecture-reviewer` on every closed code path.** Read-only and cheap, it judges whether the
+  change sits right in the architecture: each rule in the layer of its kind, boundaries crossed through
+  ports, what must be consistent written together, one answer per question against the spec's owner
+  table and on every path of its record, the project's written rules, and a change no wider than its
+  rule. No path skips it.
 - **`blind-spot-reviewer` on every closed code path that added or changed error handling**, dispatched
   beside the architecture pass. It answers whether a failure on this path can be diagnosed from the logs:
   every error exit logged once, with the identifiers that find the case and the cause kept. Its prompt

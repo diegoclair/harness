@@ -216,11 +216,17 @@ almost never thoroughness — it is the same wide run repeated.
 
 The architecture reviewer reads your diff with the invariants below; run them on it first, and fix what
 you would reject. Re-run the owner greps on the code, not on your design: the diff is what gets judged.
-- **One owner** — every question the diff answers has one answer; no reader left on an old meaning.
-- **Names and scope** — no forwarder, no `bool` choosing between two rules, no parameter group threaded
-  through several functions, no file gaining a second scope.
-- **Facts and errors** — every fact after its effect; no error turned into a zero value; every exit
-  logged once, at the layer the design named, and nothing else logged.
-- **Direction and vendor** — the project's layer greps come back empty.
-- **A real case** — every branch added serves a case you can show the product reaching.
+- **Placement** — every decision the diff added sits in the layer of its kind; the project's layer greps
+  come back empty.
+- **Boundaries** — another context only through its port; no port shaped by one vendor or one caller, no
+  fact whose home changes with the vendor.
+- **Written together** — writes that decide one outcome in one transaction; every fact after its effect;
+  a write after the commit has something that heals its failure; no error turned into a zero value.
+- **One answer, every path** — every question the diff answers has one answer, no reader left on an old
+  meaning, and a fact saved on every path that writes its record.
+- **Written rules** — nothing contradicts the `AGENTS.md` chain; a rule the diff brings is brought back
+  to the lead to be written.
+- **Reach and shape** — one rule moved one place; no forwarder, no `bool` choosing between two rules, no
+  parameter group threaded through several functions, no file gaining a second subject, and every branch
+  added serves a case you can show the product reaching.
 - **`quality-gate check` on the touched files** — zero errors.

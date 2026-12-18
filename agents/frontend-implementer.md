@@ -229,13 +229,19 @@ almost never thoroughness — it is the same wide run repeated.
 
 The architecture reviewer reads your diff with the invariants below; run them on it first, and fix what
 you would reject. Re-run the owner greps on the code, not on your design: the diff is what gets judged.
-- **One owner** — every question the diff answers has one answer; no reader left on an old meaning.
-- **Names and scope** — no forwarder, no `bool` choosing between two rules, no parameter group threaded
-  through several functions, no file gaining a second scope.
-- **Facts and errors** — every fact after its effect; no error turned into a zero value; every exit
-  logged once, at the layer the design named, and nothing else logged.
-- **Direction and vendor** — the project's layer greps come back empty.
-- **A real case** — every branch added serves a case you can show the product reaching.
+- **Placement** — every decision the diff added sits in the layer of its kind; the project's layer greps
+  come back empty.
+- **Boundaries** — another context only through its port; no port shaped by one vendor or one caller, no
+  fact whose home changes with the vendor.
+- **Written together** — writes that decide one outcome in one transaction; every fact after its effect;
+  a write after the commit has something that heals its failure; no error turned into a zero value.
+- **One answer, every path** — every question the diff answers has one answer, no reader left on an old
+  meaning, and a fact saved on every path that writes its record.
+- **Written rules** — nothing contradicts the `AGENTS.md` chain; a rule the diff brings is brought back
+  to the lead to be written.
+- **Reach and shape** — one rule moved one place; no forwarder, no `bool` choosing between two rules, no
+  parameter group threaded through several functions, no file gaining a second subject, and every branch
+  added serves a case you can show the product reaching.
 - **`quality-gate check` on the touched files** — zero errors.
 
 ## One owner per business question — find it before a line is written
@@ -268,11 +274,12 @@ in the domain's words, which business question it answers. Then look for that qu
 - **A rule the database must apply lives twice by necessity, so it is named twice:** a SQL fragment named
   as the half of its entity method, and a test that feeds both the same rows and proves they agree. An
   inline predicate that restates an entity rule is a second owner.
-- **A fact is saved by one function on every path that produces its record.** The same record is born and
-  updated on several paths — created and edited, read the first time and read again, imported and
-  notified. Before saving or reading a fact on one of them, list them all (grep the record's other
-  writers): each path saves it through that one function, or states in one line why it differs. A fact
-  saved on one path only is right until the record arrives by the other.
+- **A fact is saved by one function, and every path that produces its record reaches that function.**
+  One writer is half of it: the same record is born and refreshed from several entries — created and
+  edited, read the first time and read again, imported and notified. Before saving a fact, grep what
+  inserts the record and what updates it, walk up to each use-case entry that calls them, and trace each
+  one down to the fact's writer, or state in one line why that path differs. A fact saved on one path
+  only is right until the record arrives by the other.
 - **Not found:** the owner is born where the project's `AGENTS.md` puts rules of its kind — a pure rule
   over our own data on the entity — and the next place that needs it asks it.
 
