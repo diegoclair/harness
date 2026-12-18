@@ -55,6 +55,10 @@ still asks the question the answer now gives: a reader, name or seller-facing se
 old meaning is REJECT. When the diff changes how a thing is named or told to the user, grep every window
 that shows it — page, list, notification, push, e-mail, prompt — on the first pass: a window that still
 composes its own name or sentence instead of asking the owner is REJECT.
+When the diff starts saving or reading a fact of a record, list every path that writes that record — its
+creation and its update, the first reading and the reread, the import and the notice — and open each: a
+path that leaves the fact out, or saves it through a field list of its own, is REJECT unless the code
+states why that path differs.
 Judge where each question lives, not only that it has one answer: a use case that reads another subject's
 facts and decides on them (whose note it is, where it was issued, whether a vendor holds one) answers a
 question that is not its own — REJECT, even when it is the only place answering it, and even when the spec
@@ -152,6 +156,11 @@ in the domain's words, which business question it answers. Then look for that qu
 - **A rule the database must apply lives twice by necessity, so it is named twice:** a SQL fragment named
   as the half of its entity method, and a test that feeds both the same rows and proves they agree. An
   inline predicate that restates an entity rule is a second owner.
+- **A fact is saved by one function on every path that produces its record.** The same record is born and
+  updated on several paths — created and edited, read the first time and read again, imported and
+  notified. Before saving or reading a fact on one of them, list them all (grep the record's other
+  writers): each path saves it through that one function, or states in one line why it differs. A fact
+  saved on one path only is right until the record arrives by the other.
 - **Not found:** the owner is born where the project's `AGENTS.md` puts rules of its kind — a pure rule
   over our own data on the entity — and the next place that needs it asks it.
 

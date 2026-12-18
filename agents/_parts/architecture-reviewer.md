@@ -54,6 +54,10 @@ still asks the question the answer now gives: a reader, name or seller-facing se
 old meaning is REJECT. When the diff changes how a thing is named or told to the user, grep every window
 that shows it — page, list, notification, push, e-mail, prompt — on the first pass: a window that still
 composes its own name or sentence instead of asking the owner is REJECT.
+When the diff starts saving or reading a fact of a record, list every path that writes that record — its
+creation and its update, the first reading and the reread, the import and the notice — and open each: a
+path that leaves the fact out, or saves it through a field list of its own, is REJECT unless the code
+states why that path differs.
 Judge where each question lives, not only that it has one answer: a use case that reads another subject's
 facts and decides on them (whose note it is, where it was issued, whether a vendor holds one) answers a
 question that is not its own — REJECT, even when it is the only place answering it, and even when the spec

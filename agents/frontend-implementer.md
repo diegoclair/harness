@@ -268,6 +268,11 @@ in the domain's words, which business question it answers. Then look for that qu
 - **A rule the database must apply lives twice by necessity, so it is named twice:** a SQL fragment named
   as the half of its entity method, and a test that feeds both the same rows and proves they agree. An
   inline predicate that restates an entity rule is a second owner.
+- **A fact is saved by one function on every path that produces its record.** The same record is born and
+  updated on several paths — created and edited, read the first time and read again, imported and
+  notified. Before saving or reading a fact on one of them, list them all (grep the record's other
+  writers): each path saves it through that one function, or states in one line why it differs. A fact
+  saved on one path only is right until the record arrives by the other.
 - **Not found:** the owner is born where the project's `AGENTS.md` puts rules of its kind — a pure rule
   over our own data on the entity — and the next place that needs it asks it.
 
