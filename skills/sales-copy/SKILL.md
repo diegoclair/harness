@@ -93,6 +93,7 @@ human chose. If a piece fits no row, ask the human which it is closest to before
 | "se eu falar que criei a rednev pra achar uma venda no prejuízo, parece que ela nasceu só pra isso, e na verdade é pra ela ser algo completo" | a founder video line "Eu criei a Rednev pra achar essa venda." | A piece may sell one feature, but the line that says what the brand is names the whole job in the reader's words; the feature enters as one thing it does |
 | "fazer uma pergunta, sem usar você? isso é bom? eu sou leigo, mas não tá atrativo pra mim" | a landing hero "Emitir nota pedido por pedido? As notas do dia saem num clique." | A hero talks to the reader: "você", their work in their words. A relief line ("Você não precisa emitir nota por nota.") beat an impersonal question |
 | "nao é pra ajustar que só conecta no plano business, isso é chatgpt e o cliente, não tem a ver com a gente" | "Conecte o Claude, até no plano grátis, ou o ChatGPT nos planos Business, Enterprise e Edu" | A partner's plan rules are between the reader and the partner. Say "o ChatGPT que você já usa" and leave their plan fine print out of our copy |
+| "não gostei já falando de muito trabalho logo de cara… a gente já venderia como algo ruim, e nem é" | a WhatsApp message to a seller who went quiet, asking "Foi muita pergunta de produto repetido logo de cara?" | Never offer the reader your guess at what is wrong with the product: he may not have felt it, and it sells a strength as a defect. Welcome him, give something, and ask one short open question about what he wants |
 
 ## What worked
 
