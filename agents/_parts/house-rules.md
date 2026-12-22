@@ -210,6 +210,8 @@ almost never thoroughness — it is the same wide run repeated.
 - **The blast radius decides how wide.** A leaf change reaches its own unit and its dependents. A shared
   contract, a shared utility, the composition root or a schema change reaches far enough that the whole
   suite is the honest pass — once, at the end.
+- **A project with a queue for its checks gets every check through it.** Its `AGENTS.md` names the command; you hand the
+  check over and read its one answer.
 - **Serialise only what shares state.** Tests that share a database, a port or a directory run one at a
   time; everything else runs in parallel. Forcing the whole run serial is the most common cause of a
   twenty-minute validation for a three-file change.

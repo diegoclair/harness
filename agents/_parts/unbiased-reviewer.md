@@ -62,6 +62,7 @@ A mutant that **survives because killing it would require widening production** 
 - Write **your own adversarial fixtures**: malformed payload, empty, mid-burst, two concurrent writers, value at the type boundary, unicode/i18n, the error path nobody exercises.
 - **What the parent reports as already green on this same code is not run again.** Read the result and spend
   the run on what nobody proved; reuse the project's shared database server when it has one, never one per package.
+- **Where the project has a queue for its checks, yours go through it**, mutants included; its `AGENTS.md` names the command.
 - For what **mocks can't prove** (concurrency, real SQL, migration up/down, races), run **integration against real infra** — e.g., an ephemeral scoped Postgres (testcontainers / `docker compose -p <proj>-review`, **never a global prune**). Run `-race` (several times: `-count=3`) wherever there are goroutines — scoped to those packages, not `./...`. Run the migration `up` AND `down`.
 - Measure what the implementer claims ("doesn't amplify under N", "fits on screen", "reconnects") — don't take it on their word.
 

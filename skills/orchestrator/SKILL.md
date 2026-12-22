@@ -197,11 +197,11 @@ moves a decision *earlier*, where it costs a message instead of a rewrite.
 - **The waste is duplicated recon, not parallelism.** Never split the same area between agents. Different
   repos always parallelise; research never collides.
 - **Serialise only on real collisions:** a shared destructive step (a generator that wipes a directory),
-  or one delivery depending on another's signature still being decided. One heavy validation per repo at a
-  time.
+  or one delivery depending on another's signature still being decided. Heavy checks
+  go to the project's queue when it has one, which orders them; without one, one per repo at a time.
 - **Who owns a repo is settled when the session is set up, never by asking around.** The orchestrator
   assigns its repos' migration numbers and does not poll peer sessions before acting. **It tells a peer
-  session (`SendMessage`) before a heavy validation, before a destructive shared step** (a generator that
+  session (`SendMessage`) before a heavy validation that no queue orders, before a destructive shared step** (a generator that
   wipes a directory, a module-wide rename), **and before editing a file the peer owns** — the peer is
   mid-edit or mid-validation, and a collision it did not see costs it a debugging round.
 - **One migration per wave.** Agents number their own while they build; before the review you fold the
@@ -307,7 +307,7 @@ the whole context, so a long session makes *each* step expensive — not only th
   | what everything stands on: schema, shared contract or library, composition root, build, the test or journey tooling itself | the whole suite, once, on the tree that ships |
 
   Neither extreme is proof: a narrow run that only shows the new code works, or the whole suite repeated. Every
-  implementer and reviewer prompt carries the commands you chose, and the report says what was left out and why.
+  implementer and reviewer prompt carries the commands you chose, written for the project's check queue when it has one, and the report says what was left out and why.
 - **What passed on this same code is not run again, by nobody.** You hand the reviewer the result, and it
   proves only what no run proved. After a correction, only what the correction reaches runs again.
 - **Test infrastructure is shared before it is multiplied**: one database server with a database per test, one
