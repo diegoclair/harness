@@ -158,9 +158,9 @@ moves a decision *earlier*, where it costs a message instead of a rewrite.
   defect told twice.
 - **Name the row and column a new fact lives on, and when it is written.** "Claim it before sending",
   "don't mark it on failure", "remove the orphan" leave the shape open, and the implementer fills it with a
-  side table and a delete. The spec says which row carries the flag, that undoing it is an update, that
-  what should not exist is never written, and that the fact lands after its effect — or in the same
-  transaction under a condition. "Mark paid, then advance the plan" in two steps is a lie waiting for the
+  side table and a delete. A new table is named for the concept, not for the feature asking for it. The
+  spec says which row carries the flag, that undoing it is an update, that what should not exist is never
+  written, and that the fact lands after its effect — or in the same transaction under a condition. "Mark paid, then advance the plan" in two steps is a lie waiting for the
   first failure between them. The same spec says **how the rows that already exist get the fact** —
   on their next read, by a one-off mark the human runs, or not at all with null meaning unknown — and
   checks that the read which fills it really reaches every legacy row (a sweep that only re-reads what a

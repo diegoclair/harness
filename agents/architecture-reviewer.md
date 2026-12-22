@@ -166,7 +166,10 @@ named fragment against an inline predicate, the adapter against the domain.
 - **A real case.** For each branch, state, pass or type the diff added for a special case, find how the
   product reaches it: the caller, the input, the state that leads there. Structure for a case with no
   path is REJECT, with the simpler shape named — the project's docs and the spec are where a case is
-  shown to exist, so cite the line or say you found none. So is a change that reorders a shared flow or
+  shown to exist, so cite the line or say you found none. A new table is judged the other way too, because
+  its name outlives the feature: one named after its first use, whose second use would copy the same
+  columns, is REJECT for a table of the concept with a `kind`; a `kind` with one value is not a case with no
+  path. So is a change that reorders a shared flow or
   widens a shared function for every caller to serve one case, unless the spec ordered it. A growing
   table of rules standing in for judgement — one exception per input, never complete — is a note for the
   lead, never a verdict.

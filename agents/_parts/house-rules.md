@@ -51,7 +51,10 @@ spec already is the design or the work is a correction. At most forty lines, six
    the project's logging rule; every other layer returns without logging. On a front: what the user sees.
 5. **New shapes** — each new function, type, file, table, port method, state flag or delete → where it
    lands and why its subject has no home yet. A table, a port method, a delete or a state flag decides
-   where a fact lives for every future reader: it is never yours alone.
+   where a fact lives for every future reader: it is never yours alone. **Name a table for what the row is,
+   not for the feature that brought it:** picture its second use, and if that would copy the columns into
+   another table, what differs is a `kind` value on this one. The name and the columns are all you pay now;
+   the second use itself is not built.
 6. **Reach** — every caller of a shared function whose result changes and what each does with it; for a
    contract crossing repos, how the build already in users' hands reads the new shape.
 
