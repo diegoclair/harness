@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-version: 0.24.0
+version: 0.25.0
 description: >-
   How to LEAD a multi-agent delivery as the parent session: the leader turns an objective into an approved spec with the implementers, decides what is theirs to decide, escalates only product rules to the human, and ships nothing the human has not reviewed. Use WHENEVER a session is set up as the orchestrator/lead/manager of a delivery, dispatches implementers or reviewers, writes specs for agents, is handed a goal to carry across several agents or repos, or is asked to build or refactor a non-trivial feature (several files, state or concurrency, regression risk) — EVEN if the user only says "take this front", "lead this", "implement X", or hands over from another session. Not for writing the code yourself (the implementers do), not for one-line fixes a build settles, and not for reviewing code that already exists (dispatch the reviewer on its own).
 allowed-tools:
@@ -295,8 +295,24 @@ the whole context, so a long session makes *each* step expensive — not only th
 
 ## 5. Proof and review
 
-- **Proof covers what changed and the existing behaviour that depends on it**, closed with one pass over the
-  blast radius — not a narrow run that only shows the new code works, and not the whole suite repeated.
+- **You decide the proof of each delivery, and the spec names it: what can this change break, and which
+  check would see it?** A check with no answer to that is not ordered. The reach decides, never the size of
+  the diff and never habit:
+
+  | The change | What proves it |
+  |---|---|
+  | words alone: an e-mail's sentence, a label, a doc | the test that reads them, and one look at them rendered |
+  | code with known dependents | its tests and its dependents', read from the graph by the project's scoped check |
+  | a screen's flow | the same, plus the journey of that flow |
+  | what everything stands on: schema, shared contract or library, composition root, build, the test or journey tooling itself | the whole suite, once, on the tree that ships |
+
+  Neither extreme is proof: a narrow run that only shows the new code works, or the whole suite repeated. Every
+  implementer and reviewer prompt carries the commands you chose, and the report says what was left out and why.
+- **What passed on this same code is not run again, by nobody.** You hand the reviewer the result, and it
+  proves only what no run proved. After a correction, only what the correction reaches runs again.
+- **Test infrastructure is shared before it is multiplied**: one database server with a database per test, one
+  browser with a context per case. When checks wait longer than they run, find what is multiplied and fix it
+  before dispatching more work onto the same machine.
 - **A refactor breaks nothing that works, and that is proven, not promised.** Its spec orders the pins
   first — characterization tests over every window, journey and refusal code the moved code reaches,
   never edited after — then the moves behind them, one subject per delivery. It closes with the project's
@@ -413,8 +429,8 @@ the whole context, so a long session makes *each* step expensive — not only th
 - **Close a wave by checklist, not by feeling:** that sweep written to a scratch file outside the repo,
   an `architecture-reviewer` pass in `Mode: WAVE` over the packages the wave touched with its owner
   tables — two paths can each answer the same question, and neither path review sees it — the project's
-  doc generation, lint, tests and the quality gate run whole rather than scoped — in a tree shared with
-  another session, that whole run belongs to whoever commits (§5) and you name it as not run — the
+  doc generation and quality gate, plus lint and tests at the reach §5 decides for the wave together — in a
+  tree shared with another session, that run belongs to whoever commits and you name it as not run — the
   roadmap docs updated, the memory recorded, the ledger closed (§8). Whatever you skipped, name it in the
   report.
 - **The review loop is measured, not felt.** `python3 ~/.claude/skills/orchestrator/review-rounds.py

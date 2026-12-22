@@ -198,6 +198,11 @@ var catalog = []Artifact{
 		Summary: "Tests adapt to production, never the reverse: no nil-tolerant dependencies, test-only exports or sleeps",
 	},
 	{
+		Name:    "proof-fits-the-change",
+		Kind:    KindRule,
+		Summary: "Before any check, ask what the change can break and which check would see it; the reach decides, never habit.",
+	},
+	{
 		Name:    "ui-proof",
 		Kind:    KindRule,
 		Summary: "A UI change is proven and measured in a browser at phone and desktop sizes (scoped to UI files)",

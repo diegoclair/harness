@@ -33,6 +33,7 @@ Skills compose agents. Installing a skill pulls in the agents it needs.
 | **`git-index`** | The git index is the human's review marker: agents never stage, unstage or commit unasked. |
 | **`comments-and-docs`** | Comments and docs state purpose and the rule in force, never behavior or history. |
 | **`tests-never-shape-production`** | Tests adapt to production, never the reverse: no nil-tolerant dependencies, test-only exports or sleeps. |
+| **`proof-fits-the-change`** | Before any check, ask what the change can break and which check would see it. The reach decides, never the size of the diff or habit; infrastructure is shared, not multiplied. |
 | **`ui-proof`** | A UI change is proven and measured in a browser at phone and desktop sizes. Scoped to UI files. |
 | **`talking-to-the-user`** | Short decision requests, reports with only what is open, proven fact kept apart from hypothesis. |
 | **`engineering`** | Fix the cause in its owner, simplest fix first, search before creating, nothing built for rare cases. |

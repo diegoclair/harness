@@ -214,6 +214,8 @@ report which already-staged files you changed**, because the version they review
 The project's `AGENTS.md` names the exact commands; these are the principles they serve. Slow validation is
 almost never thoroughness — it is the same wide run repeated.
 
+- **Before any check, ask what this change can break and which check would see it.** No answer, no run:
+  words alone run the test that reads them, never a suite, a journey or a container.
 - **Iterate narrow, close wide, once.** While working, run only the tests of what you are changing. When the
   work is done, run **one** complete pass over the blast radius: the units you changed **and every unit that
   depends on them**. Never re-run the wide pass after each small fix — fix, re-run the narrow test, and
