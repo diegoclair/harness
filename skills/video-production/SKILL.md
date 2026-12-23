@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.3.5
+version: 0.3.6
 description: >-
   Produces short vertical videos — Reels, paid ads, feature and news videos — that
   look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
@@ -38,7 +38,9 @@ disguise: the film lasts what its speech needs.
 ## The order
 
 1. **Words first, from sales-copy.** The hook, the claim and the offer come from the sales-copy skill and the
-   project's brand and message docs. Read sales-copy's short-video reference for the shape of the piece.
+   project's brand and message docs. Read sales-copy's short-video reference for the shape of the piece. A news, law
+   or rule film is told by its effect on the viewer (does it affect me, what do I do), and its subject is checked
+   against the profile's last two weeks in every format, not only against its films.
 2. **Treatment, before anything is built.** Write the five lines and hold them against the project's last three
    films; when the direction is open, show the human two or three short openings of the same story in different
    languages and build the one they pick. Read `references/treatment.md`.

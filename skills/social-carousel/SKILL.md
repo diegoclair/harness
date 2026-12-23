@@ -1,6 +1,6 @@
 ---
 name: social-carousel
-version: 0.3.0
+version: 0.3.1
 description: Generates viral Instagram and LinkedIn carousels from a small YAML brief using a local Go CLI. Drives headless Chrome via chromedp to produce PNGs (Instagram) or a combined PDF (LinkedIn) — zero per-image cost, zero account, zero round-trip to paid SaaS APIs. Ships with 5 design presets, 7 layout templates (cover, list, big-number, quote, comparison, screenshot, cta), a linter that validates copy against 34 codified rules from viral-carousel research (slide-3 value bomb, ≤12-word hook, single CTA, contrast ≥4.5:1, etc.), and an adversarial copy-review checklist for the editorial judgment the linter can't automate. Use this skill whenever the user asks to create, design, draft or generate a carousel for Instagram, LinkedIn, or any social platform — even when they don't explicitly say "carousel" but ask for a "post serie", "swipe post", "slides for X", or "8 slides about Y". Replies match the user's language and tone.
 allowed-tools: |
   Bash(social-carousel *)
@@ -38,6 +38,17 @@ This document is in English because Claude reasons more robustly with English in
    Pass the chosen path with `--out <PATH>`. If the user is on WSL and asks for "Documents", translate to `/mnt/c/Users/<user>/Documents/...` automatically. If the user says "current project" or "here", use the directory you're invoked from. Don't ask again on subsequent renders in the same session unless the user changes topic.
 
 4. **Headless Chrome is auto-downloaded** on first use (Chrome for Testing, ~80 MB). No sudo, no apt-get. On Linux only, it may require a one-time `apt-get install` for system libs (libnss3 et al.) — the `postinstall` command detects exactly which are missing and prints the minimal install command. macOS and Windows work zero-touch.
+
+## Before the first slide: the subject passes three questions
+
+A carousel with clean copy was rejected twice in one day because the subject was wrong, not the slides.
+
+1. **Does it repeat?** Read what the profile posted in the last two weeks. The same lesson under another cover is a
+   repeat ("parece algo meio repetido").
+2. **Does the cover name what happens to the reader?** Not the rule, the feature or the mechanism. "A regra da nota,
+   não" became "Seu envio pode travar em 1º de janeiro".
+3. **Does it answer "does this affect me, and what do I do"?** One slide says who is affected and who is not; one gives
+   a step he can take now, ready to copy when possible. What someone else fixes for him is not taught.
 
 ## Cross-cutting visual patterns (don't break these)
 
