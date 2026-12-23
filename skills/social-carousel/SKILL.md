@@ -52,7 +52,7 @@ A carousel with clean copy was rejected twice in one day because the subject was
 
 **The cover sells the swipe, never a slide number.** "Será que te afeta? Tá na 4" was rejected: it sends the reader to
 one slide and makes the others look disposable ("menospreza 7 páginas pra 1 só"). Open a question about the reader and
-ask for the swipe: "Arrasta pra descobrir se o seu é um deles →". The caption does not number slides either. Then read
+ask for the swipe: "Arrasta pra descobrir se te afeta →". The caption does not number slides either. Then read
 only the last line of each slide: it must leave a reason to see the next one, and the answer comes in parts, not all at once.
 
 ## Cross-cutting visual patterns (don't break these)
