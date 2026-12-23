@@ -30,17 +30,21 @@ func runCheck(cfg *Config, opts checkOptions) (*checkResult, error) {
 		return nil, err
 	}
 
+	targets := indexed
+	if !opts.all {
+		if targets, err = changedFiles(cfg, opts.since); err != nil {
+			return nil, err
+		}
+	}
+	if len(targets) == 0 {
+		indexed = nil
+	}
+
 	res := &checkResult{Indexed: len(indexed)}
 	repo := indexRepo(cfg, indexed, res)
 
-	targets := indexed
 	var pieces map[string]bool
 	if !opts.all {
-		changed, err := changedFiles(cfg, opts.since)
-		if err != nil {
-			return nil, err
-		}
-		targets = changed
 		for path, ranges := range addedLineRanges(cfg, opts.since) {
 			if f, ok := repo.parsed[path]; ok {
 				f.AddedLines = ranges

@@ -110,3 +110,25 @@ func TestCheckScansAFileInANewFolder(t *testing.T) {
 		t.Fatalf("changed %v, want only the new folder's file", files)
 	}
 }
+
+// The rest of the repo is read only to be compared with what was delivered.
+func TestCheckOfADeliveryWithNoSourceReadsNothingElse(t *testing.T) {
+	root := deliveryRepo(t, "main")
+	writeFile(t, root, "notes.md", "words\n")
+	res, err := runCheck(loadProbe(t, root), checkOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Indexed != 0 {
+		t.Fatalf("read %d files with none to scan", res.Indexed)
+	}
+
+	writeFile(t, root, "fresh.go", "package x\n")
+	res, err = runCheck(loadProbe(t, root), checkOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Scanned != 1 || res.Indexed != 3 {
+		t.Fatalf("scanned %d against %d files, want the new one against all 3", res.Scanned, res.Indexed)
+	}
+}
