@@ -1,6 +1,11 @@
 # Proof fits the change
 
 - **Before any check, one question: what can this change break, and which check would see it?** A check with no answer is not run. The reach decides, never the size of the diff: one line in shared code reaches far, forty lines of copy reach nothing.
+- **A delivery is checked once, when it is whole and about to ship, with every part in one request.** Finishing a piece of
+  it is no reason to check: while building, compile and go on. A test is asked for earlier only when the next step
+  depends on its answer: reproducing a defect, or a money, data or external-write rule the rest is built on.
+- **Mutants, replays and repeated rounds are for where an error costs money, data or a write to a third party**, in that
+  same request, never for a screen, a text or a read.
 - **Words alone** (an e-mail's sentence, a label, a doc) run the test that reads them, and one look when they are rendered. No whole suite, no journey, no container.
 - **Code runs what depends on it**, read from the dependency graph by the project's scoped check, never a wide run out of habit and never a list from memory.
 - **The whole suite is for what everything stands on**: a schema change, a shared contract or library, the composition root, the build, the test tooling itself. Once, on the tree that ships.
