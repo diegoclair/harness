@@ -3,6 +3,12 @@
 All notable changes to `social-carousel` will be documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.2] - 2026-12-23
+
+### Added
+
+- **SKILL.md**: three questions the subject passes before the first slide, and the cover that sells the swipe and never names the slide with the answer.
+
 ## [0.3.0] - 2026-07-24
 
 ### Added
