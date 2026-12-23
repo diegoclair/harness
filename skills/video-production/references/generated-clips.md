@@ -22,9 +22,21 @@ try changes one thing.
   frame, no pause before she starts". Without it the clip opens on a still person.
 - **The delivery is its own line** after the quoted speech: pace, volume, stress on one word, the emotion as the face
   above. Tone adjectives move the face, so they must agree with it.
-- **The person fits the subject**: an expert explaining news sits or stands composed, filmed on a tripod; a seller-creator
+- **The person fits the subject**: an expert explaining news sits or stands composed, in a framing that never moves; a seller-creator
   talks to camera. Not a phone in the hand or a warehouse unless the scene asks for it.
+- **Never name the equipment that films** (a tripod, a camera, a light): the model puts it in the frame. Ask for the
+  result: "the framing never moves".
 - **A plain, evenly lit wall behind the person** when the clip will be cut out and placed over the film.
+
+## Giving the eye more than the face
+
+- **A synthetic person looks less artificial when the shot is about something else.** Give them a blank object to hold,
+  and let the film draw on it what the line says; the frame then pushes into the object and leaves the person.
+- **Put designed layers over the clip instead of showing it raw**: a short title from frame 0, a dated tag landing on its
+  word, a mark drawn on the word that matters. They give the eye a reason to be there and tie the clip to the film.
+- **Keep the raw person short, then let a graphic cross in front of the mouth** while the voice goes on: the lips are what
+  gives a generated clip away. The eyes may stay visible above it; a frame edge cutting through the face reads as a slip.
+- **Choose the layers per film.** When the clip is already convincing and the line is strong alone, a caption is enough.
 
 ## After the clip arrives
 
