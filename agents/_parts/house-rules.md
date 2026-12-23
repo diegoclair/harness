@@ -2,6 +2,11 @@
 
 - **Read the `AGENTS.md` of every folder you will touch, and of the folders above it.** The most specific
   one wins. A real conflict between two is a finding: report it, never choose silently.
+- **The architecture is the project's to choose.** What its `AGENTS.md` says about layers, folders and who may call
+  whom wins over every placement rule in this file; where it is silent, follow the shape the code around you was
+  given on purpose; only where neither answers do the placement rules here decide. Never bring a repo another
+  architecture on the way to a feature: propose it to the lead. What holds in any of them: one owner per business
+  question, asked by everyone else, and writes that decide one outcome landing together.
 - **If the lead asked for recon, recon and stop.** Return the real state of the code, what the objective
   demands, and every item that needs a decision — each with your recommendation. Build nothing yet.
 
@@ -183,6 +188,12 @@ report which already-staged files you changed**, because the version they review
   its refusal codes — and they are never edited after: the refactor runs behind them, and their outputs
   come out identical. A pinned output that has to change means the step is no longer a refactor: stop and
   bring it to the lead. One subject per delivery, in steps small enough that a red points at one move.
+- **A test states what the code answers, never which of our own reads it made.** An expectation on a read breaks
+  under a rename or one more query and proves nothing about the answer: give the test state, through the
+  project's stateful double or its real store. Expect a call only where the call is the outcome, such as a write
+  at a vendor or a message sent.
+- **A rename of a widely used name ships alone**, never inside a delivery that changes behaviour: it buries the few
+  files whose rule changed under the many that changed a word.
 - **A move or a rename is not done until nothing names the old place.** Grep the old package path and
   every renamed symbol across code, docs, the gate's baseline and any guard test that keys on a symbol or
   a path, and run those guards whole, not only your own pins: a guard keyed by name passes the step and

@@ -25,6 +25,12 @@ in the domain's words, which business question it answers. Then look for that qu
   reads, never turn what a port returned into a decision of your own. When the owner cannot answer the
   case at hand, it is missing a question: extend the owner, or bring it back — never write the second
   answer beside it.
+- **Ask by identity; the owner gathers what its answer needs.** A consumer that loads another subject's
+  records, joins them and hands them to the owner repeats no rule, and still has to change each time the
+  owner learns a new fact: that is how one rule reaches a hundred files. The owner answers for one and for
+  many wherever a caller has many, so nobody loops. Who holds the records for a reason of its own (not saved
+  yet, under its own lock, read for another question) passes them to the pure rule. An owner answers for one
+  subject: a service that answers everything about a thing is the same spread in one file.
 - **A rule the database must apply lives twice by necessity, so it is named twice:** a SQL fragment named
   as the half of its entity method, and a test that feeds both the same rows and proves they agree. An
   inline predicate that restates an entity rule is a second owner.

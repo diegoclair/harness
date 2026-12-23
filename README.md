@@ -36,7 +36,7 @@ Skills compose agents. Installing a skill pulls in the agents it needs.
 | **`proof-fits-the-change`** | Before any check, ask what the change can break and which check would see it. The reach decides, never the size of the diff or habit; infrastructure is shared, not multiplied. |
 | **`ui-proof`** | A UI change is proven and measured in a browser at phone and desktop sizes. Scoped to UI files. |
 | **`talking-to-the-user`** | Short decision requests, reports with only what is open, proven fact kept apart from hypothesis. |
-| **`engineering`** | Fix the cause in its owner, simplest fix first, search before creating, nothing built for rare cases. |
+| **`engineering`** | The repo chooses its architecture; fix the cause in its owner, simplest fix first, search before creating, nothing built for rare cases. |
 
 ### Skills
 
