@@ -84,7 +84,7 @@ fonts:
 
 	@echo "→ Downloading Noto Color Emoji (TTF)…"
 	@curl -fsSL \
-		"https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf" \
+		"https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.051/fonts/NotoColorEmoji.ttf" \
 		-o $(FONTS_DIR)/NotoColorEmoji-Regular.ttf
 
 	@echo ""
