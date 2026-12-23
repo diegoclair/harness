@@ -51,6 +51,9 @@ that changed was that somebody chose.
 
 ## What is ours never wears the source's clothes
 
+When the film announces a rule, the source's own page is readable from frame 0 and stays until its date has been said;
+with no presenter, the document is the main picture and the line being spoken is the one highlighted.
+
 When the film shows an official document, a notice or a quote, anything the film adds on top (a verdict card, a
 tick, a summary) is set in the film's own type and colour, and the reproduction says on itself that it is an
 illustration. A sentence of ours set in the document's typeface reads as the document's sentence.

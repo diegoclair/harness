@@ -18,6 +18,8 @@ pace and what to read after posting · evidence.
   engagement" when the goal is the count, and says engaging in comments and messages "to generate leads or drive
   conversions" is not bait [2]; Meta's own guideline exempts a request tied to "a specific call to action" [3]. No
   source shows the ask raising reach, and the one study that says so is the vendor's own [8].
+- **Offer the word only after the film has shown the thing delivered.** One profile drew 327 comments with the result on
+  screen and 4 and 11 with a list that showed none.
 - **When all there is to send is the film's own content, the ask is the send or the save**, and the summary is in the
   film. A message that retells the post is the count-seeking case the platform describes [2]. `[interpretation]`
 - **A send ask names who receives it** ("manda pra quem …"): the viewer needs a person in mind, not a verb.

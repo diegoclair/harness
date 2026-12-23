@@ -16,6 +16,11 @@ A short video is decided in the first two seconds and kept by the next five.
 | last line | the loop | echo a word of the hook, so the replay lands clean |
 
 - **15 to 45 seconds.** Under 7 s inflates loops and nothing else; past 60 s only a story holds.
+- **News of a dated rule may run past 60 s**, with few cuts, while every sentence adds a fact that touches the viewer:
+  the consequence first, the date within 20 s, then the answer to "does this reach me?". Seen on five hits of four
+  profiles, 56 to 165 s, at 2 to 23 times their usual views; without the dated rule, the limit above applies.
+- **A mood or a holiday: one real scene and text that stays.** The scene is already moving at frame 0, a short title or
+  list is on screen long enough to read, 10 to 30 s, no voice needed and no sales ask. Judge it by saves and sends.
 - **One idea per video.** A script with two ideas is two videos.
 - **Cut the intro.** No greeting, no name, no logo sting. The video starts at the sentence that would normally come
   at second six.
