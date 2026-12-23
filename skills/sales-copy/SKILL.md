@@ -1,6 +1,6 @@
 ---
 name: sales-copy
-version: 0.6.0
+version: 0.7.0
 description: >-
   Writes and reviews the words of an acquisition message for a small unknown brand: e-mail, WhatsApp group post, direct message, ad, sales post, subject line, the hook and speech of a short video, an Instagram caption or story. It applies real selling technique without arrogance or invented proof, states the offer clearly, and passes the text through writers on different lines and cold critics before the human reads it. Use it WHENEVER Diego asks to write, rewrite or review a campaign message, "e-mail de campanha", "mensagem de WhatsApp", "post no grupo", "assunto", "copy", "texto de venda", "criativo", "Black Friday", "lançamento", "captar clientes", "gancho", "roteiro", "Reels", "legenda", "viral", "tráfego pago", or says a text is weak, cold, "formalzinho", arrogant or does not connect, even when "copy" is never said. Replies match the user's language. Not for page visuals (ui-ux), SEO (landing-seo-geo), guides and articles (content-writing) or text inside the product.
 ---
@@ -27,6 +27,16 @@ seconds. Each rule below quotes the complaint that produced it, so a familiar co
 3. **Build the piece, not only the words, for an offer.** Plain text hid the emotion: "pode ser que você me passando só
    o texto, não tá tendo emoção". An offer is seen before it is read, so the image or video is chosen first.
 4. **Run the team on anything that reaches a customer** (below), and bring the human one version with what was weighed.
+
+## Written to be found
+
+Every public text (post, caption, alt text, video description) is also read by search and by AI assistants, in any network.
+
+- The phrase the reader would type goes in a normal sentence of the body, never as a list of keywords.
+- One sentence answers the piece's question on its own, with the number, so it can be quoted without the rest.
+- A body that names where the product works names every place it is live in, read from the product's owner of that list
+  on the day. "Por que você fala só Mercado Livre e Shopee e não fala TikTok?" came from a caption that left one out.
+- The hook still belongs to the reader: search terms never take its place.
 
 ## Name the kind of piece before writing
 
@@ -72,7 +82,7 @@ human chose. If a piece fits no row, ask the human which it is closest to before
 | "parece que tô falando com um investidor" | a plain e-mail opening on "aqui é o Diego, fundador" | Each e-mail is a built piece in the campaign's energy, never a formal note. The gift is news, not a request: say it is already theirs |
 | "a fala que tem que ser impactante" | a cut with music and on-screen text only | A video sells by what is said: the real step-by-step of the seller's pain, in his words. Write the speech first and cut to it |
 | "muita info e pouco sem tocar no problema", "não dá o tom de alerta" | a clever "venda que você paga pra fazer", then paragraphs of product facts | A serious pain is named in plain words on the first line, in the tone of an alert. A caption stays on the problem and the fix, and may retell the video's pain; facts that do not serve them are cut |
-| "se tiver conectado em 50, você não colocaria os 50 na frase" | "confere suas vendas no Mercado Livre e na Shopee" | Say "no marketplace". A list of integrations reads as the limit and ages when the next one enters. Name one only when it is the subject of the piece |
+| "se tiver conectado em 50, você não colocaria os 50 na frase" | "confere suas vendas no Mercado Livre e na Shopee" | Say "no marketplace". A list of integrations reads as the limit and ages when the next one enters. Name one only when it is the subject of the piece. This holds for the hook and the title; in the body, see "Written to be found" |
 | "imaginando um vendedor lendo esse slide, ele não vai entender nada" | "2020, um bot pro teste de release" | A founder's history is told by what each tool spared people, in the reader's words. Job jargon (stack, release, dev) means nothing outside the trade |
 | "pra que colocar o valor de depois?!" | "a partir de R$ 49,50 por mês e de R$ 99 depois" | A post gives the discount, how many months and the offer price, and stops there. The later price lives on the page the reader lands on |
 | "pessoal lá não é de interagir muito" | a group post closing on "me conta: qual seria a primeira pergunta…?" | An ask for replies fits only where that audience replies. In a group that does not interact, the post ends on the link |
