@@ -1,6 +1,6 @@
 ---
 name: social-carousel
-version: 0.3.1
+version: 0.3.2
 description: Generates viral Instagram and LinkedIn carousels from a small YAML brief using a local Go CLI. Drives headless Chrome via chromedp to produce PNGs (Instagram) or a combined PDF (LinkedIn) — zero per-image cost, zero account, zero round-trip to paid SaaS APIs. Ships with 5 design presets, 7 layout templates (cover, list, big-number, quote, comparison, screenshot, cta), a linter that validates copy against 34 codified rules from viral-carousel research (slide-3 value bomb, ≤12-word hook, single CTA, contrast ≥4.5:1, etc.), and an adversarial copy-review checklist for the editorial judgment the linter can't automate. Use this skill whenever the user asks to create, design, draft or generate a carousel for Instagram, LinkedIn, or any social platform — even when they don't explicitly say "carousel" but ask for a "post serie", "swipe post", "slides for X", or "8 slides about Y". Replies match the user's language and tone.
 allowed-tools: |
   Bash(social-carousel *)
@@ -49,6 +49,11 @@ A carousel with clean copy was rejected twice in one day because the subject was
    não" became "Seu envio pode travar em 1º de janeiro".
 3. **Does it answer "does this affect me, and what do I do"?** One slide says who is affected and who is not; one gives
    a step he can take now, ready to copy when possible. What someone else fixes for him is not taught.
+
+**The cover sells the swipe, never a slide number.** "Será que te afeta? Tá na 4" was rejected: it sends the reader to
+one slide and makes the others look disposable ("menospreza 7 páginas pra 1 só"). Open a question about the reader and
+ask for the swipe: "Arrasta pra descobrir se o seu é um deles →". The caption does not number slides either. Then read
+only the last line of each slide: it must leave a reason to see the next one, and the answer comes in parts, not all at once.
 
 ## Cross-cutting visual patterns (don't break these)
 

@@ -1,6 +1,6 @@
 ---
 name: sales-copy
-version: 0.7.1
+version: 0.7.2
 description: >-
   Writes and reviews the words of an acquisition message for a small unknown brand: e-mail, WhatsApp group post, direct message, ad, sales post, subject line, the hook and speech of a short video, an Instagram caption or story. It applies real selling technique without arrogance or invented proof, states the offer clearly, and passes the text through writers on different lines and cold critics before the human reads it. Use it WHENEVER Diego asks to write, rewrite or review a campaign message, "e-mail de campanha", "mensagem de WhatsApp", "post no grupo", "assunto", "copy", "texto de venda", "criativo", "Black Friday", "lançamento", "captar clientes", "gancho", "roteiro", "Reels", "legenda", "viral", "tráfego pago", or says a text is weak, cold, "formalzinho", arrogant or does not connect, even when "copy" is never said. Replies match the user's language. Not for page visuals (ui-ux), SEO (landing-seo-geo), guides and articles (content-writing) or text inside the product.
 ---
@@ -106,6 +106,7 @@ human chose. If a piece fits no row, ask the human which it is closest to before
 | "não gostei já falando de muito trabalho logo de cara… a gente já venderia como algo ruim, e nem é" | a WhatsApp message to a seller who went quiet, asking "Foi muita pergunta de produto repetido logo de cara?" | Never offer the reader your guess at what is wrong with the product: he may not have felt it, and it sells a strength as a defect. Welcome him, give something, and ask one short open question about what he wants |
 | "as pessoas não gostam de ter esse trabalho… e você nem diz o que é conectar, se é um meet, zoom, whatsapp, ligação" | "me diz um horário bom e a gente conecta junto" in a check-in e-mail, and "te ajudo a conectar a certa" to someone who had already connected | Do not propose a call or a slot in a first message: it is work for him, and vague about what happens. Never presume he needs help; state the fact, ask, and let him say why |
 | "a regra da nota não… você acha que é chamativo isso?", "ele tá preocupado é se isso afeta ele bem ou não" | a news carousel to sellers whose cover named the rule ("A regra da nota, não.") and whose slides taught the calculation | News, law and rules are told by their effect on the reader: does it affect me, and what do I do. Who fixes the mechanism is someone else, so the cover names what he loses or gains and the piece hands him one step |
+| "ele mandou eu ir pra 4, então vou dar atenção no 4 e largar o resto" | a carousel cover closing on "Será que te afeta? Tá na 4." | A hook opens curiosity and pays it little by little. Never tell the reader where the answer is: ask for the next step (swipe, keep watching) with a question about him |
 
 ## What worked
 
