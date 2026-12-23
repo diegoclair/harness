@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: skills/landing-seo-geo/cli/go.mod
+          go-version-file: go.work
           cache: true
           cache-dependency-path: skills/landing-seo-geo/cli/go.sum
 

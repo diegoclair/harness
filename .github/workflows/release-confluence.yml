@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: skills/confluence-docs/cli/go.mod
+          go-version-file: go.work
           cache: true
           cache-dependency-path: skills/confluence-docs/cli/go.sum
 
