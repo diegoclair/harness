@@ -8,18 +8,22 @@ they had been judged alone, at full size, and never beside what the viewer would
 
 ## Look at the page before drawing
 
-- **Search the title's own words on YouTube and look at the first two screens of results**, plus the most watched videos
-  of the niche. Write down what repeats (floor, person, words, logos, numbers) and what nobody does. This is the real
+- **Search the title's own words on YouTube, then a dozen neighbouring searches** (the same job with other tools, the same
+  audience, another language), and see the thumbnails side by side on one sheet, a hundred or so. Three pages of results
+  led to the wrong rule once.
+- Write down what repeats (floor, person, words, logos, numbers) and what nobody does. This is the real
   brief; a general study only says what is common.
 - **Read the platform's current help for size and weight**, and draw large (1920×1080 or more).
 
 ## What the strong ones share
 
-- **The title says the subject; the thumbnail says the tension.** Repeating the title in the picture wastes it. A question
-  the viewer cannot answer, a result, a before and after.
-- **Two to four words, very heavy, narrow and tall**, readable at 180 pixels wide. One of them carries the accent colour.
+- **A stranger knows what the video is about from the picture alone.** The eye lands on the thumbnail first, and a small
+  channel has no name that explains it. "In 3 steps" beside logos was refused: steps to what? A how-to shows the things
+  involved and says the action in a short phrase, not the whole title.
+- **Tension comes on top of the subject, never in its place**: the answer the viewer will get, a number, a before and after.
+- **Three to six words, very heavy, narrow and tall**, readable at 180 pixels wide. One part carries the accent colour.
 - **One dominant element**, a third of the frame or more: a person, a giant mark, a number. The second element proves the
-  first (a card with the result), and there is no third.
+  first (a card with the result), and anything after that is a small tag.
 - **A floor that leaves the page**: saturated, or dark with a glow behind the subject. A pale flat floor disappears on the
   light page and looks like a document on the dark one.
 - **Depth**: the subject cut out over the floor with a rim of light, a tilted card, overlap, one strong shadow.
