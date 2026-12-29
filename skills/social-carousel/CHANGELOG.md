@@ -3,6 +3,12 @@
 All notable changes to `social-carousel` will be documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.5] - 2026-12-29
+
+### Added
+
+- **SKILL.md**: a comment word is asked for only where the network can privately message whoever comments, and what TikTok takes as images.
+
 ## [0.3.2] - 2026-12-23
 
 ### Added
