@@ -15,7 +15,9 @@ What follows comes from Diego's answers that day and from 668 titles of 23 chann
 - **Leave a question he asks about himself.** Of "31 orders, this one first" he said: "how do I know which order has to be the first? do I
   choose wrong?". It has no question mark: the doubt comes from the fact, not from the punctuation.
 - **Never offer what the viewer thinks he already has.** "14 labels, 1 PDF" got "it awakens nothing", because he assumes the marketplace
-  already does it. Ask who else does this in the viewer's mind before keeping a title.
+  already does it. An exact search phrase for "automatic reply" on a marketplace fell the same way on 29 Dec 2026: "the marketplace itself
+  already created it, maybe it is not as attractive as we would like". He took the doubt instead: "and if the AI does not know what to say to
+  the buyer?". Ask who else does this in the viewer's mind before keeping a title, the search phrase included.
 - **Put the weight in the first 45 characters or so.** "A long title does not even show whole on the phone", and "not everyone reads the
   whole title". Read the cut alone: it still has a subject and a doubt. The rest is for search and for who is already evaluating.
 - **Complete the cover, never repeat it.** The cover gives the scene, the title gives the subject or the doubt. No word is on both.
