@@ -1,17 +1,16 @@
 ---
 name: video-production
-version: 0.3.8
+version: 0.4.0
 description: >-
-  Produces short vertical videos — Reels, paid ads, feature and news videos — that
-  look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
-  delivery, pacing) chosen per film before any scene, the script reviewed per variant before any voice, one
-  synthetic narration per cut played whole while the scenes follow it, sound designed per piece, and two
-  independent reviewers (script-reviewer, video-reviewer) before a human sees it. Use it WHENEVER a video, Reel,
-  Short, anúncio, criativo, vídeo de função or vídeo institucional is planned, scripted, voiced (TTS, locução, voz,
-  narração), scored, rendered, fixed or scheduled, or when a human says the videos "saem todos iguais",
-  "parece template", "parece propaganda", the music "é a mesma", the voice sounds "sem energia", a word
-  "trava", a scene "passou rápido" or the end card is crooked — even when "video" is never said. Not for the words
-  of the hook or the offer (that is sales-copy) nor for a web page (that is ui-ux).
+  Produces videos that look and sound made for their subject: Reels, Shorts, paid ads, feature and news films, and long
+  landscape YouTube tutorials with their thumbnail. A written treatment is chosen per film before any scene, the script
+  is reviewed before any voice, one synthetic narration per cut plays whole while the scenes follow it, sound is designed
+  per piece, and script-reviewer and video-reviewer judge it before a human. Use it WHENEVER a video, Reel, Short,
+  anúncio, criativo, tutorial, "vídeo longo", vídeo de função or "capa do YouTube"/thumbnail is planned, scripted, voiced
+  (TTS, locução, narração), scored, rendered, fixed or scheduled, or when a human says videos "saem todos iguais" or
+  "parece template", the music "é a mesma", the voice is "sem energia", a word "trava", a scene "passou rápido" or the
+  "capa está ruim", even when "video" is never said. Not for the words of the hook or offer (sales-copy) nor a web page
+  (ui-ux).
 ---
 
 # video-production
@@ -37,6 +36,8 @@ disguise: the film lasts what its speech needs.
 
 ## The order
 
+A film over a minute, or a landscape tutorial, also follows `references/long-film.md`: read it before the script.
+
 1. **Words first, from sales-copy.** The hook, the claim and the offer come from the sales-copy skill and the
    project's brand and message docs. Read sales-copy's short-video reference for the shape of the piece. A news, law
    or rule film is told by its effect on the viewer (does it affect me, what do I do), and its subject is checked
@@ -59,7 +60,8 @@ disguise: the film lasts what its speech needs.
    a generation is scarce and the face, the gesture and the first frame are written, not hoped for.
 7. **Sound for this film.** Cue sheet from the picture, the identity the treatment named, an arc that follows the
    argument. Read `references/sound.md` before writing any sound.
-8. **Frame 0 and the cover.** Read `references/frame-and-cover.md` before the first render that will be shown.
+8. **Frame 0 and the cover.** Read `references/frame-and-cover.md` before the first render that will be shown, and
+   `references/youtube-thumbnail.md` before drawing the thumbnail of a landscape YouTube video.
 9. **video-reviewer before the human; the builder is never the judge.** Dispatch the `video-reviewer` agent on each
    render with its script, the treatment and the strips of the project's recent films. Fix what it rejects, render,
    and send it again with its context kept. Only an approved render goes to the human, whose ear is the last word.
@@ -88,4 +90,4 @@ repo's kit, `video-kit/` in the nearest folder above the film: read its README b
 `engine/README.md` for the film and kit contract. `scripts/review.py` reads only the rendered file and its script.
 
 Revalidate when: a TTS model changes how it reads tags or styles, the engine stops narrating whole, a defect reaches
-the human that neither reviewer would have caught, or a human again says the films look alike.
+the human that neither reviewer would have caught, a human again says the films look alike, or a thumbnail is refused.

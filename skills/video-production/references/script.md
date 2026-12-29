@@ -33,7 +33,7 @@ Read this while writing or changing what a video says.
 - **A long film (a tutorial, a landscape video) opens in this order: hook, signature, promise.** The promise says in one
   breath what this video shows and how little it takes ("in this video we show you how to…, three steps"), in the words
   the title was searched by.
-- **A brand signature, when the project has one, comes after the hook, never before it, and lasts under two seconds.**
+- **A brand signature, when the project has one, comes after the hook, never before it, and lasts under three seconds.**
   A vertical film gets none at the start: it only signs the end card. No controlled study was found that a signature
   keeps viewers, and creators report drops on two-second ones, so it stays only while the retention graph shows no dip
   under it. How it looks and sounds belongs to the project's kit.

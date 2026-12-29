@@ -12,7 +12,7 @@ Read this before the first render that will be shown, and whenever the first sec
   repeats it.
 - **The cover is an image of its own, not necessarily a frame of the video.** It shows where the video is not
   playing: the profile grid, a share preview. It carries the whole hook, including the turn the video saves for
-  second three. Check the platform's current docs for whether a custom thumbnail can be uploaded for that placement.
+  second three. A landscape YouTube video follows `youtube-thumbnail.md` instead. Check the platform's current docs for whether a custom thumbnail can be uploaded for that placement.
 
 ## Placement and centring
 
