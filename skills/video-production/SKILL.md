@@ -66,7 +66,8 @@ A film over a minute, or a landscape tutorial, also follows `references/long-fil
    argument. Read `references/sound.md` before writing any sound, and run `film noise` on the
    effects before mixing them.
 8. **Frame 0 and the cover.** Read `references/frame-and-cover.md` before the first render that will be shown, and
-   `references/youtube-thumbnail.md` before drawing the thumbnail of a landscape YouTube video.
+   `references/youtube-thumbnail.md` before drawing the thumbnail of a landscape YouTube video, with its
+   title beside it, written by `references/youtube-title.md`.
 9. **video-reviewer before the human; the builder is never the judge.** Before calling it, run `film check` and clear or
    answer each finding. Dispatch the `video-reviewer` agent on each
    render with its script, the treatment and the strips of the project's recent films. Fix what it rejects, render,

@@ -51,6 +51,10 @@ clear expression, big flat sans words, and white cards with a real product, a ma
   makes sense beside the title is refused, however good the joke.
 - **The person with cards is one path that works, not the model**: "maybe the others were just bad, let's not lock on one". A round
   shows at most one option of that kind; the rest differ in kind, not only in idea.
+- **It leaves him a question about himself.** "31 orders, this one first" was taken for it ("do I choose wrong?"); "14 labels, 1 PDF" and
+  "invoice issued at 00:00" were refused: the first he thinks his marketplace already does, the second does not say what it is.
+- **Pain alone does not sell the click.** A man asleep on his keyboard drew nobody; split in two, the pain on one side and the way out on
+  the other ("type it in, or connect it?"), the same photo was the one taken.
 - **The cards are where the facts go**, so the phrase can stay short and human.
 - **The title is short too** (about fifty characters, the subject in the first words): the two are read together, on a phone.
 
