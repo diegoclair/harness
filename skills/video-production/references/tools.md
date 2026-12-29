@@ -1,4 +1,4 @@
-# The film's tools: build, repair, measure, look
+# The film's tools: build, capture, repair, measure, look
 
 Read this before writing a script that times, captions, levels, renders, repairs or inspects a film: it probably exists.
 They work on any film, declared or drawn by hand, from any folder. `film <tool>` stands for
@@ -7,7 +7,9 @@ They work on any film, declared or drawn by hand, from any folder. `film <tool>`
 ## Contents
 
 - What a film has to offer them
-- Building: the voice sets the clock
+- A page film, from its folder to the mp4
+- Taking an app's screens
+- Building one part at a time
 - Repairing one part
 - Measuring before a reviewer
 - Looking
@@ -15,7 +17,7 @@ They work on any film, declared or drawn by hand, from any folder. `film <tool>`
 
 ## What a film has to offer them
 
-- **A page film** answers two things: `window.ready`, a promise kept when fonts and images are in, and
+- **A page** answers two things: `window.ready`, a promise kept when fonts and images are in, and
   `window.render(seconds)`, which draws that second and nothing else. It is given as a file or as an address.
 - **A script** is `film.json` (its `lines`, each with `id` and `text`) or a text file with one spoken line per row. A line is
   named by its id, or by its row number.
@@ -24,18 +26,57 @@ They work on any film, declared or drawn by hand, from any folder. `film <tool>`
 - **A transcription is kept in a file** with `--words` or `--out` and read from there the next time. Name the language with
   `--lang`.
 
-## Building: the voice sets the clock
+## A page film, from its folder to the mp4
+
+```sh
+film new <folder> --page --title "..."     # film.json, film.html, scenes.js, sound.py and a .gitignore
+film run <folder> --to voice               # the reading, paid once, after the lines were approved; --no-new-voice spends nothing
+film build <folder>                        # a draft and its .srt; the first one listens to the narration
+film build <folder> --sound-only           # a new mix, wording or caption under the picture already drawn
+film sheet <folder>/film.html --clock <folder>/.build/clock.js --out sheet.jpg   # scenes, without a render
+film build <folder> --final --name <name>
+film art covers/a.html covers/b.html --out drafts/covers --grain 3 --stamp 3:07  # one HTML file per cover, and the sheet to judge them
+```
+
+- **The film's rests, size and name are in `film.json`**; what the page and the sound script are given is in
+  [`engine/README.md`](../engine/README.md), "The page film".
+- **A cover's page links the kit's stylesheet at `/__kit/`** and the kit's mounts at their own address. It fails when it loses a file.
+
+## Taking an app's screens
+
+The walk belongs to the film; opening the app, the pictures and the places come from `engine/capture.mjs`:
+
+```js
+import os from "node:os";
+const { walk } = await import(`${os.homedir()}/.claude/skills/video-production/engine/capture.mjs`);
+await walk({
+  app: "dist", out: "../screens", viewport: { width: 1440, height: 810 }, locale: "en-GB", timezone: "Europe/London",
+  now: "2030-01-19T10:20:00Z", hide: page => [page.locator("#demo-bar")],
+}, async ({ page, address, shot }) => {
+  await page.goto(`${address}/orders`);
+  await shot("orders", { print: page.getByRole("button", { name: "Print" }) });
+});
+```
+
+- **`app` is a built folder**, where an address of the app's own answers with its `index.html`, **or the address of a running one.**
+- **`now` is the time the app starts at**, and `frozen: true` stops it there. `scale` is 2 and reduced motion is on unless told.
+- **`shot` hides, waits** for fonts, images and motion, and writes `orders.jpg` and, in `places.js`, `PLACES.orders.print` as
+  `[x, y, width, height]` in the app's pixels. A walk that retakes one screen keeps the places of the others.
+- **A step that fails ends the walk with a picture of the screen it stopped on**, named in the error.
+
+## Building one part at a time
 
 ```sh
 film clock voice/take.wav --script film.json --words words.json --lang en --wait close=1.4 --wait hook:done=0.9 --out clock.js
 film captions clock.js film.srt
 film voice voice/take.wav --clock clock.js --out voice.wav        # --gain close=-2, or close:word=-2, for one taste
-film render film.html picture.mp4 --to 62.4 --audio mix.wav
+film render film.html picture.mp4 --to 62.4 --audio mix.wav       # one render at a time on a machine
 film storyboard board.json --out board.html                      # before any scene: pictures and the words over them
 ```
 
 - **A wait is the length of the whole rest**, and it opens only where the voice already stops; the rest is refused, because the
   narration is never cut. When the voice does not stop there, the pause belongs in the script.
+- **A rest inside a sentence parts its captions too**, so none tells the answer before the voice.
 - **Words the transcriber missed are named**, and stand between their neighbours until someone looks.
 - **`film voice` prints each line's level before and after** and marks the ones that were off: a line far from the others in
   the reading is worth an ear even once it is level.

@@ -6,7 +6,7 @@ import { mountedFile } from "./mounts.mjs";
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml",
-  ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".wav": "audio/wav", ".mp4": "video/mp4",
+  ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".wav": "audio/wav", ".mp4": "video/mp4",
 };
 
 // A secret is refused by the name of the file actually read, so neither a symlink nor an encoding gets one out.
@@ -27,10 +27,18 @@ export function resolveRequest(root, mounts, player, urlPath) {
   return existsSync(file) && statSync(file).isFile() ? contained(base, file) : null;
 }
 
+// An app of one page answers every address of its own; a file it asks for and lacks is still a miss.
+export function resolveSite(site, urlPath) {
+  const file = resolveRequest(site, [], null, urlPath);
+  return file ?? (path.extname(urlPath) ? null : path.join(site, "index.html"));
+}
+
+export const startServer = (root, mounts, player) => serveFiles(urlPath => resolveRequest(root, mounts, player, urlPath));
+
 // Port 0 lets the system pick, which is what allows several films to run side by side.
-export function startServer(root, mounts, player) {
+export function serveFiles(find) {
   const server = createServer((req, res) => {
-    const file = resolveRequest(root, mounts, player, new URL(req.url, "http://x").pathname);
+    const file = find(new URL(req.url, "http://x").pathname);
     if (!file) { res.writeHead(404).end(); return; }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" });
     createReadStream(file).pipe(res);

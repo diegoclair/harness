@@ -90,7 +90,7 @@ This is for judging, and for drawing when no designer is dispatched. The niche s
 
 ## Draw it, then judge it small
 
-1. Have three that differ in idea, not in colour.
+1. Have three that differ in idea, not in colour, each an HTML page that `film art` draws, with the sheet of the next step.
 2. Put them at 180 pixels wide on a dark and on a light page, with the duration stamp in the bottom right corner, beside
    the previous attempt (`film cover`; for a human's picks, `film picks`). Nothing that matters sits under the stamp.
 3. Look for text over an arm or a face, a cut-out with leftovers of its wall, a word cut by the edge, two elements fighting.

@@ -36,8 +36,10 @@ disguise: the film lasts what its speech needs.
 
 ## The order
 
-Before scripting any timing, caption, level, render, repair or contact sheet by hand, read `references/tools.md`: the engine
-has a command for it, and for fixing one part of a finished film without rendering the rest.
+Before scripting any timing, caption, level, build, render, repair, contact sheet, cover or screen capture by hand, read
+`references/tools.md`: the engine has a command for it, and for fixing one part of a finished film without rendering the
+rest. **A film's folder holds only its own sources** (script, scenes, pictures, sound score, pinned voice), never a copy
+of such a script: what the engine lacks is added to the engine.
 
 A film over a minute, or a landscape tutorial, also follows `references/long-film.md`: read it before the script.
 
@@ -90,11 +92,11 @@ the sound touches no voice and costs a render and a review.
 The engine ships with this skill, in `engine/`: run it as `node ~/.claude/skills/video-production/engine/film.mjs`.
 `film run <film folder>` renders a declarative film (a `film.json` over the kit's scenes, with the shared score
 unless the film carries its own). That path fits a film whose treatment the catalogue can carry. A film whose
-treatment needs its own pictures or its own sound is a page with a timeline and a sound script of its own, kept in
-the campaign; the project's kit says where its shared pieces live. What belongs to the project (scenes, brand,
-approved voices and deliveries, pronunciation, reference films and the history the variety check reads) is the
-repo's kit, `video-kit/` in the nearest folder above the film: read its README before starting, and
-`engine/README.md` for the film and kit contract. `scripts/review.py` reads only the rendered file and its script.
+treatment needs its own pictures or its own sound is a page film: `film new <folder> --page` starts it with a page and
+a sound script of its own, over the kit's shared pieces, and `film build <folder>` makes the draft and the final. What
+belongs to the project (scenes, brand, approved voices and deliveries, pronunciation, reference films and the history
+the variety check reads) is the repo's kit, `video-kit/` in the nearest folder above the film: read its README before
+starting, and `engine/README.md` for the film and kit contract. `scripts/review.py` reads only the rendered file and its script.
 
 Revalidate when: a TTS model changes how it reads tags or styles, the engine stops narrating whole, a defect reaches
 the human that neither reviewer would have caught, a human again says the films look alike, or a thumbnail is refused.

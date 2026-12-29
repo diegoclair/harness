@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
@@ -10,6 +11,22 @@ export const CACHE = path.join(os.homedir(), ".cache", "video-production");
 export const PYTHON = path.join(CACHE, "venv", "bin", "python");
 export const VOICE_CACHE = path.join(CACHE, "voice");
 const NODE_DIR = path.join(CACHE, "node");
+// numpy's thread pools fight each other when films run side by side, and a mix changes nothing with more of them.
+export const SINGLE_THREAD = { OPENBLAS_NUM_THREADS: "1", OMP_NUM_THREADS: "1" };
+
+/** Where the heavy files made for one folder live, so that none is ever written in it. */
+export function workFolder(dir) {
+  const at = realpathSync(dir), folder = path.join(CACHE, "work", `${path.basename(at)}-${createHash("sha256").update(at).digest("hex").slice(0, 8)}`);
+  mkdirSync(folder, { recursive: true });
+  return folder;
+}
+
+export function runPython(args, { cwd, env = {} } = {}) {
+  const r = spawnSync(PYTHON, args, { cwd, encoding: "utf8", env: { ...process.env, ...env }, maxBuffer: 1 << 28 });
+  if (r.error) throw new Error(`${r.error.message}: run "film setup" once on this machine`);
+  if (r.status) throw new Error(r.stderr.trim().split("\n").slice(-3).join("\n"));
+  return r.stdout;
+}
 
 export function requireDependency(name) {
   try {

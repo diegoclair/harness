@@ -6,7 +6,8 @@ export const ENGINE = path.dirname(fileURLToPath(import.meta.url));
 
 // One table answers where a URL path lives, for the page server and for scenes imported in Node alike.
 export function mountTable(kit) {
-  return [["/__engine/", ENGINE], ["/__kit/", kit.dir], ...Object.entries(kit.mounts ?? {}).map(([url, dir]) => [url, path.resolve(kit.dir, dir)])];
+  const ofKit = kit ? [["/__kit/", kit.dir], ...Object.entries(kit.mounts ?? {}).map(([url, dir]) => [url, path.resolve(kit.dir, dir)])] : [];
+  return [["/__engine/", ENGINE], ...ofKit];
 }
 
 export function mountedFile(table, urlPath) {

@@ -1,6 +1,6 @@
 // Every text a film page shows, by how large it is on a phone and how long it can be read.
 import { parseArgs } from "node:util";
-import { clock, readClock } from "./look.mjs";
+import { clock, loadJs } from "./look.mjs";
 import { openPage, sizeOf } from "./page.mjs";
 import { THRESHOLDS as T } from "./qa-thresholds.mjs";
 
@@ -143,6 +143,6 @@ export function report({ texts, images }, all) {
 export async function legible(argv) {
   const { values: v, positionals: [target] } = parseArgs({ args: argv, allowPositionals: true, options: { from: { type: "string" }, to: { type: "string" }, clock: { type: "string" }, size: { type: "string" }, step: { type: "string" }, all: { type: "boolean" } } });
   if (!target || !(v.to || v.clock)) throw new Error(LEGIBLE_HELP);
-  const { text } = report(await measure(target, { size: sizeOf(v.size), from: +(v.from ?? 0), to: +(v.to ?? readClock(v.clock).duration), step: +(v.step ?? 0.1) }), v.all);
+  const { text } = report(await measure(target, { size: sizeOf(v.size), from: +(v.from ?? 0), to: +(v.to ?? loadJs(v.clock).duration), step: +(v.step ?? 0.1) }), v.all);
   console.log(text);
 }

@@ -4,21 +4,24 @@ import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { run as runTests } from "node:test";
 import { spec as specReporter } from "node:test/reporters";
-import { findKit, kitFile, loadKit, serverRoot } from "./kit.mjs";
+import { findKit, kitAbove, kitFile, loadKit, serverRoot } from "./kit.mjs";
 import { ENGINE, mountTable, registerMounts } from "./mounts.mjs";
 import { startServer } from "./serve.mjs";
-import { applyVariant, validateFilm, resolveLine, resolveVoice, spokenDigits } from "./film-core.mjs";
+import { applyVariant, validateFilm, validateLines, resolveLine, resolveVoice, spokenDigits } from "./film-core.mjs";
+import { readsWhole } from "./narration.mjs";
 import { sceneLibrary } from "./scenes/index.mjs";
-import { scaffold } from "./scaffold.mjs";
-import { PYTHON, setup } from "./setup.mjs";
+import { scaffold, scaffoldPage } from "./scaffold.mjs";
+import { PYTHON, setup, SINGLE_THREAD } from "./setup.mjs";
 import { isTool, runTool, TOOLS_USAGE } from "./tools.mjs";
 
+const FLAGS = new Set(["--no-new-voice", "--page", "--final", "--sound-only"]);
 const STEPS = ["voice", "measure", "render", "music", "mix", "mux", "transcribe", "sheet", "qa"];
-// numpy's thread pools fight each other when films run side by side, and a mix changes nothing with more of them.
-const SINGLE_THREAD = { OPENBLAS_NUM_THREADS: "1", OMP_NUM_THREADS: "1" };
 const SHEET_TILES = { cols: 9, rows: 4, width: 216 };
 const USAGE = `film setup                                fetch what the engine needs outside the skill folder, once per machine
 film new <folder> [--title "..."]         scaffold a film from the kit's template
+film new <folder> --page [--title "..."]  scaffold a film drawn as a page of its own
+film run <folder> --to voice              a page film's reading, made once and kept in its voice folder
+film build <folder> [--final] [--sound-only] [--name x]   a page film from its narration to the joined mp4 and its captions
 film run <folder> [--from step] [--to step] [--query k=v] [--root dir] [--no-new-voice]
 film serve <folder> [--root dir]          open the film in a browser, with its audio
 film scenes <folder>                      what the kit and the engine offer, their params and where their words live
@@ -46,14 +49,25 @@ async function openKit(dir) {
   return { kit, scenes: await sceneLibrary(`/__kit/${kit.scenes}`) };
 }
 
-function checkFilm(dir, kit, scenes) {
+function readFilm(dir) {
   const file = path.join(dir, "film.json");
   if (!existsSync(file)) throw new Error(`${dir} has no film.json`);
-  if (existsSync(path.join(dir, "film.html"))) throw new Error(`${dir} has a film.html beside its film.json, and the server would play the page: keep one`);
-  const base = readJson(file), dictionary = readJson(kitFile(kit, kit.dictionary));
+  return readJson(file);
+}
+
+function declaredFilm(dir) {
+  const film = readFilm(dir);
+  if (film.page) throw new Error(`${dir} is a page film: "film run ${dir} --to voice" makes its reading, "film build ${dir}" makes the film, and its film.html then opens in a browser by itself`);
+  if (existsSync(path.join(dir, "film.html"))) throw new Error(`${dir} has a film.html beside its film.json, and the server would play the page: keep one, or declare a page film with a "page" in film.json`);
+  return film;
+}
+
+/** Refuses, before any spend, a film whose reading would be wrong; `validate` says what else this kind of film needs. */
+function checkFilm(base, kit, validate) {
+  const dictionary = readJson(kitFile(kit, kit.dictionary));
   for (const name of [null, ...Object.keys(base.variants ?? {})]) {
     const film = applyVariant(base, name), label = name ? `film.json, variant ${name}` : "film.json";
-    const errors = validateFilm(film, scenes);
+    const errors = validate(film);
     if (errors.length) throw new Error(`${label}:\n  ${errors.join("\n  ")}`);
     const voice = resolveVoice(kit, film.voice).voice;
     const digits = spokenDigits(film.lines.map(l => resolveLine(l, dictionary, voice)));
@@ -100,7 +114,7 @@ const filmSteps = ({ dir, env, query, kit }) => {
 function parseArgs(argv) {
   const [verb, dir, ...rest] = argv, opts = {}, args = [];
   for (let i = 0; i < rest.length; i++) {
-    if (rest[i] === "--no-new-voice") opts.noNewVoice = true;
+    if (FLAGS.has(rest[i])) opts[rest[i].slice(2)] = true;
     else if (rest[i].startsWith("--")) opts[rest[i].slice(2)] = rest[++i];
     else args.push(rest[i]);
   }
@@ -109,8 +123,8 @@ function parseArgs(argv) {
 
 // The kit's prepare script builds what its scenes read from the film folder, so it runs before any page opens.
 async function startFilmServer(dir, opts) {
-  const { kit, scenes } = await openKit(dir);
-  checkFilm(dir, kit, scenes);
+  const film = declaredFilm(dir), { kit, scenes } = await openKit(dir);
+  checkFilm(film, kit, f => validateFilm(f, scenes));
   const root = serverRoot(kit, dir, opts.root);
   if (path.relative(root, path.resolve(dir)).startsWith("..")) throw new Error(`${dir} is outside the server root ${root}`);
   const server = await startServer(root, mountTable(kit), path.join(ENGINE, "player.html"));
@@ -124,13 +138,27 @@ async function startFilmServer(dir, opts) {
   return { kit, root, server, env };
 }
 
+const stepEnv = opts => ({ ...(opts.query ? { FILM_QUERY: opts.query } : {}), ...(opts["no-new-voice"] ? { FILM_NO_NEW_VOICE: "1" } : {}) });
+
+async function readPageFilm(dir, film, opts) {
+  const kit = findKit(dir);
+  if (film.narration) throw new Error(`film.json pins the reading ${film.narration.file}: take "narration" out of it to have another one made`);
+  checkFilm(film, kit, validateLines);
+  const { voice, model } = resolveVoice(kit, film.voice);
+  if (!readsWhole(model)) throw new Error(`a page film plays one whole reading, and ${voice} is read line by line: choose another of the kit's voices`);
+  await filmSteps({ dir, env: { FILM_KIT: kit.dir, ...stepEnv(opts) }, kit }).voice();
+  console.log(`"film build ${dir}" makes the film over this reading`);
+}
+
 async function runFilm(dir, opts) {
   const from = STEPS.indexOf(opts.from ?? STEPS[0]), to = STEPS.indexOf(opts.to ?? STEPS[STEPS.length - 1]);
   if (from < 0 || to < 0) throw new Error(`steps are: ${STEPS.join(" ")}`);
+  const film = readFilm(dir);
+  if (film.page && to === STEPS.indexOf("voice")) return readPageFilm(dir, film, opts);
   const { kit, server, env: base } = await startFilmServer(dir, opts);
   const stop = () => { server.stop(); process.exit(130); };
   process.once("SIGINT", stop); process.once("SIGTERM", stop);
-  const env = { ...base, ...(opts.query ? { FILM_QUERY: opts.query } : {}), ...(opts.noNewVoice ? { FILM_NO_NEW_VOICE: "1" } : {}) };
+  const env = { ...base, ...stepEnv(opts) };
   const steps = filmSteps({ dir, env, query: opts.query, kit });
   let current;
   try {
@@ -180,10 +208,18 @@ async function testKit(dir) {
   stream.compose(specReporter).pipe(process.stdout);
 }
 
+// Loaded only here, since it needs the browser that "film setup" has yet to fetch.
+async function buildPageFilm(dir, opts) {
+  const { build } = await import("./build.mjs");
+  await build(dir, { final: opts.final, soundOnly: opts["sound-only"], name: opts.name });
+}
+
 async function onFilm(argv) {
   const { verb, dir, opts, args } = parseArgs(argv);
   if (args.length && verb !== "sample") throw new Error(`unknown argument ${args[0]}`);
   if (verb === "setup") setup();
+  else if (verb === "new" && dir && opts.page) console.log(scaffoldPage(dir, opts.title, kitAbove(path.dirname(path.resolve(dir)))));
+  else if (verb === "build" && dir) await buildPageFilm(dir, opts);
   else if (verb === "new" && dir) console.log(scaffold(dir, opts.title, findKit(path.dirname(path.resolve(dir)))));
   else if (verb === "run" && dir) await runFilm(dir, opts);
   else if (verb === "serve" && dir) await serveFilm(dir, opts);
@@ -198,5 +234,6 @@ try {
   await (isTool(verb) ? runTool(verb, rest) : onFilm(process.argv.slice(2)));
 } catch (e) {
   console.error(e.message);
-  process.exitCode = 1;
+  // A browser or an encoder left open by the failure would keep the command from ever ending.
+  process.exit(1);
 }

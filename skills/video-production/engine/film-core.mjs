@@ -49,16 +49,28 @@ export function applyVariant(film, name) {
   return { ...film, lines, narration: swap.narration };
 }
 
-export function validateFilm(film, scenes) {
+const nameOf = (line, i) => `line ${line.id ?? i + 1}`;
+
+/** What a reading needs of the lines, whatever the film draws over them. */
+export function validateLines(film) {
   const errors = [], ids = new Set();
   if (!Array.isArray(film.lines) || !film.lines.length) return ["film has no lines"];
   film.lines.forEach((l, i) => {
-    const at = `line ${l.id ?? i + 1}`;
+    const at = nameOf(l, i);
     if (!l.id) errors.push(`${at}: no id`);
     if (l.id === "narration") errors.push(`${at}: "narration" names a variant's pinned voice, pick another id`);
     if (ids.has(l.id)) errors.push(`${at}: repeated id`);
     ids.add(l.id);
     if (!l.text) errors.push(`${at}: no text`);
+  });
+  return errors;
+}
+
+export function validateFilm(film, scenes) {
+  const errors = validateLines(film);
+  if (!film.lines?.length) return errors;
+  film.lines.forEach((l, i) => {
+    const at = nameOf(l, i);
     if (l.continues) {
       if (i === 0) errors.push(`${at}: the first line has no scene to continue`);
       return;

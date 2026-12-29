@@ -51,11 +51,43 @@ class Clock(unittest.TestCase):
         _, guessed = clock.build(self.reading, SCRIPT, [WORDS[0], *WORDS[2:]])
         self.assertEqual(guessed, ["a: two."])
 
+    def test_a_word_heard_another_way_after_a_rest_leaves_the_one_before_it_where_the_voice_stopped(self):
+        said = [("a", w) for w in "branco quarenta e um.".split()] + [("b", w) for w in "Tá longe".split()]
+        heard = [["branco,", 0.0, 0.4], ["41.", 0.4, 0.9], ["Está", 1.3, 1.5], ["longe", 1.5, 1.8]]
+        times, guessed = clock.place(said, heard)
+        self.assertEqual(guessed, [])
+        self.assertAlmostEqual(times[3][1], 0.9)
+        self.assertEqual(times[4], [1.3, 1.5])
+
+    def test_no_word_lies_across_a_rest_even_when_none_sounds_alike(self):
+        heard = [["branco", 0.0, 0.4], ["41.", 0.4, 0.9], ["Hum", 1.3, 1.5], ["longe", 1.5, 1.8]]
+        times, _ = clock.place([("a", w) for w in "branco quarenta e um tá longe".split()], heard)
+        self.assertTrue(all(b <= 0.9 or a >= 1.3 for a, b in times), times)
+
+    def test_a_name_heard_in_two_pieces_and_a_swallowed_word_keep_the_whole_stretch(self):
+        times, _ = clock.place([("a", w) for w in "na Rednev hoje".split()], [["na", 0.0, 0.2], ["Rede", 0.2, 0.5], ["Neve", 0.5, 0.8], ["hoje", 0.8, 1.0]])
+        self.assertEqual(times[1], [0.2, 0.8])
+        times, guessed = clock.place([("a", w) for w in "Você abre os".split()], [["Sabe", 0.0, 0.26], ["os", 0.26, 0.4]])
+        self.assertEqual((guessed, times[0][0], times[1][1]), ([], 0.0, 0.26))
+        self.assertGreater(times[1][0], 0.1)
+
     def test_captions_keep_the_scripts_words_and_never_overlap(self):
         c, _ = clock.build(self.reading, SCRIPT, WORDS)
         cues = clock.captions(c)
         self.assertEqual(" ".join(t for _, _, t in cues), "One two. Three four.")
         self.assertTrue(all(a[1] <= b[0] for a, b in zip(cues, cues[1:])))
+
+    def test_a_rest_inside_a_line_parts_its_captions(self):
+        line = [["Look", 0.0, 0.3], ["at", 0.3, 0.4], ["this", 0.4, 0.6], ["it", 2.6, 2.7], ["is", 2.7, 2.8], ["blue", 2.8, 3.0]]
+        cues = clock.captions({"lines": {"a": {"words": line}}})
+        self.assertEqual([t for _, _, t in cues], ["Look at this", "it is blue"])
+        self.assertLess(cues[0][1], 2.6)
+        self.assertEqual(cues[1][0], 2.6)
+
+    def test_a_phrase_said_fast_is_not_joined_to_what_comes_after_a_rest(self):
+        fast = [[f"syllables{k}", k * 0.35, k * 0.35 + 0.35] for k in range(6)]
+        cues = clock.captions({"lines": {"a": {"words": [*fast, ["answer", 2.9, 3.2]]}}})
+        self.assertEqual(cues[-1][::2], (2.9, "answer"))
 
     def test_a_caption_file_that_lies_is_told(self):
         path = os.path.join(tempfile.mkdtemp(), "c.srt")

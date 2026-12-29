@@ -41,7 +41,8 @@ test("a patched stretch is new and every other frame of the film is the old one,
 
 test("a patch that would jump at its edge is refused, and says where it would not", () => {
   const dir = temp(), old = path.join(dir, "old.mp4");
-  film("render", page(dir, "a.html"), old, "--to", 6, "--size", SIZE, "--workers", 1);
+  const drawn = film("render", page(dir, "a.html"), old, "--to", 6, "--size", SIZE, "--workers", 1);
+  assert.equal(drawn.status, 0, drawn.stderr);
   const r = film("patch", old, page(dir, "b.html", { colour: "#000" }), "--from", 1, "--to", 2.2, "--out", path.join(dir, "new.mp4"));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /agree again with --to 3\.\d+/);
@@ -87,7 +88,7 @@ test("a page to pick from keeps what it was given, whatever its name holds", () 
 });
 
 test("every tool explains itself", () => {
-  for (const verb of ["words", "clock", "captions", "retime", "voice", "room", "gain", "noise", "said", "render", "patch", "pause", "sheet", "cover", "picks", "storyboard", "legible", "check"]) {
+  for (const verb of ["words", "clock", "captions", "retime", "voice", "room", "gain", "noise", "said", "render", "art", "patch", "pause", "sheet", "cover", "picks", "storyboard", "legible", "check"]) {
     const r = film(verb, "--help");
     assert.equal(r.status, 0, `${verb}: ${r.stderr}`);
     assert.match(r.stdout, new RegExp(`film ${verb}\\b`));

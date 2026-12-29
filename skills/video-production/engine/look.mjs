@@ -49,7 +49,8 @@ export async function stills(source, times, folder, prefix, size) {
   return files;
 }
 
-export const readClock = file => {
+/** The one JSON object of a file a page loads as a script. */
+export const loadJs = file => {
   const text = readFileSync(file, "utf8");
   return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
 };
@@ -57,7 +58,7 @@ export const readClock = file => {
 function moments(v, length) {
   if (v.at) return v.at.split(",").map(t => ({ t: +t }));
   if (v.clock) {
-    const { lines } = readClock(v.clock), only = v.line?.split(",");
+    const { lines } = loadJs(v.clock), only = v.line?.split(",");
     const chosen = Object.entries(lines).filter(([id]) => !only || only.includes(id));
     if (!chosen.length) throw new Error(`the clock has no line ${v.line}: it has ${Object.keys(lines).join(", ")}`);
     return chosen.flatMap(([id, l]) => [["starts", l.from + 0.1], ["middle", (l.from + l.to) / 2], ["ends", l.to - 0.05]].map(([when, t]) => ({ t, note: `${id} ${when}` })));

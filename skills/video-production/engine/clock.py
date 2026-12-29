@@ -8,8 +8,14 @@ from media import RATE, clock_time, read, silences
 
 # A caption longer than this wraps to three rows on a phone, a shorter one than the second flashes by, and past the third nobody reads along.
 LONGEST, SHORTEST, FASTEST = 74, 16, 20
+# A rest this long is there for something to be seen, and a caption across it would tell the answer before the voice does.
+REST = 0.75
 # The wait opens a little after the word, so its last breath still belongs to it.
 AFTER_WORD = 0.2
+# A stop consonant is a silence too, so only one this long is the voice resting.
+REAL_PAUSE = 0.15
+# Two spellings this alike are one word, and a name or a contraction is heard in up to this many pieces.
+ALIKE, PIECES = 0.6, 3
 
 
 def plain(word):
@@ -63,6 +69,66 @@ def heard_in(audio, store, language=None):
     return kept[name]
 
 
+def alike(a, b):
+    if 2 * min(len(a), len(b)) < ALIKE * (len(a) + len(b)): return 0
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+
+def rests(heard, k):
+    return heard[k + 1][1] - heard[k][2] >= REAL_PAUSE
+
+
+def ends_sentence(script, k):
+    return script[k][1][-1] in ".?!…" or script[k][0] != script[k + 1][0]
+
+
+def matched(script, heard):
+    """Pieces of the script and of what was heard that sound alike, in order, as [a, a2, b, b2]. No piece holds a rest or the end of a sentence."""
+    said, rows, cols = [plain(w) for _, w in script], len(script), len(heard)
+    joins = lambda i, i2: i2 - i <= PIECES and not any(ends_sentence(script, k) for k in range(i, i2 - 1))
+    best = [[(0, None)] * (cols + 1) for _ in range(rows + 1)]
+    for i in range(rows - 1, -1, -1):
+        for j in range(cols - 1, -1, -1):
+            best[i][j] = max(best[i + 1][j], best[i][j + 1], key=lambda x: x[0])
+            for i2 in range(i + 1, rows + 1):
+                if not joins(i, i2): break
+                for j2 in range(j + 1, min(cols, j + PIECES) + 1):
+                    if any(rests(heard, k) for k in range(j, j2 - 1)): break
+                    word = "".join(said[i:i2])
+                    same = alike(word, "".join(plain(w[0]) for w in heard[j:j2]))
+                    score = same * len(word) + best[i2][j2][0]
+                    if same >= ALIKE and score > best[i][j][0]: best[i][j] = (score, (i, i2, j, j2, best[i2][j2]))
+    out, at = [], best[0][0][1]
+    while at:
+        out.append(list(at[:4])); at = at[4][1]
+    # What has no counterpart, a syllable heard as one more word or a small word nobody heard, belongs to the piece it touches.
+    ends = [[0, 0, 0, 0], *out, [rows, rows, cols, cols]]
+    for one, after in zip(ends[1:-1], ends[2:]):
+        while one[1] == after[0] and one[3] < after[2] and not rests(heard, one[3] - 1): one[3] += 1
+        if one[3] == after[2] and joins(one[0], after[0]): one[1] = after[0]
+    for before, one in zip(ends, ends[1:-1]):
+        while before[1] == one[0] and before[3] < one[2] and not rests(heard, one[2] - 1): one[2] -= 1
+        if before[3] == one[2] and joins(before[1], one[1]): one[0] = before[1]
+    return out
+
+
+def shared(said, heard):
+    """[start, end] of words heard as other words: by their letters, each stretch between two rests holding whole words."""
+    stretches = [[heard[0][1], heard[0][2]]]
+    for k, w in enumerate(heard[1:]):
+        if rests(heard, k): stretches.append([w[1], w[2]])
+        else: stretches[-1][1] = w[2]
+    sizes = [max(1, len(w)) for w in said]
+    spoken, times, first = sum(b - a for a, b in stretches), [], 0
+    for n, (a, b) in enumerate(stretches):
+        until = sum(d - c for c, d in stretches[: n + 1]) / max(spoken, 0.001) * sum(sizes)
+        last = len(said) if n + 1 == len(stretches) else min(range(first, len(said) + 1), key=lambda k: abs(sum(sizes[:k]) - until))
+        part = sizes[first:last]
+        times += [[a + (b - a) * sum(part[:k]) / sum(part) for k in (i, i + 1)] for i in range(len(part))]
+        first = last
+    return times
+
+
 def place(script, heard):
     """[start, end] of every script word. A word heard another way still marks its place."""
     said, times = [plain(w) for _, w in script], {}
@@ -73,11 +139,11 @@ def place(script, heard):
             for i in range(a2 - a):
                 times[a + i] = list(heard[b + i][1:3])
             continue
-        # A name split in two, or a figure said in words, shares the stretch it was heard in by the letters of each word.
-        start, long = heard[b][1], heard[b2 - 1][2] - heard[b][1]
-        sizes = [max(1, len(w)) for w in said[a:a2]]
-        for i in range(a2 - a):
-            times[a + i] = [start + long * sum(sizes[:k]) / sum(sizes) for k in (i, i + 1)]
+        pieces = matched(script[a:a2], heard[b:b2])
+        # What sounds like nothing heard, such as a figure said in words, shares what was heard between the pieces that do.
+        unlike = zip([(0, 0), *((i2, j2) for _, i2, _, j2 in pieces)], [*((i, j) for i, _, j, _ in pieces), (a2 - a, b2 - b)])
+        for i, i2, j, j2 in [*pieces, *((i, i2, j, j2) for (i, j), (i2, j2) in unlike)]:
+            if i2 > i and j2 > j: times.update(zip(range(a + i, a + i2), shared(said[a + i: a + i2], heard[b + j: b + j2])))
     if not times:
         raise SystemExit("the script and the narration share no word")
     known, guessed = sorted(times), []
@@ -115,10 +181,9 @@ def find_word(lines, line, word, nth=1):
 
 def within_voice(heard, pauses):
     """Heard words with their edges on the voice: a transcriber runs a word over the pause beside it, and the measured silence is the truth."""
-    # A stop consonant is a silence too, so away from the very edge only a real pause counts.
-    near, real = 0.12, 0.15
-    opens = lambda a, b: next((q for p, q in pauses if q > a and p <= a + (near if q - p >= real else 0.02) and q < b - 0.03), a)
-    closes = lambda a, b: next((p for p, q in reversed(pauses) if p < b and q >= b - (near if q - p >= real else 0.02) and p > a + 0.03), b)
+    near = 0.12
+    opens = lambda a, b: next((q for p, q in pauses if q > a and p <= a + (near if q - p >= REAL_PAUSE else 0.02) and q < b - 0.03), a)
+    closes = lambda a, b: next((p for p, q in reversed(pauses) if p < b and q >= b - (near if q - p >= REAL_PAUSE else 0.02) and p > a + 0.03), b)
     voiced = []
     for w, a, b in heard:
         a = opens(a, b)
@@ -171,12 +236,21 @@ def middle(words):
     return min(options, key=lambda k: abs(sum(size[:k]) - sum(size) / 2))
 
 
+def unbroken(words):
+    """The stretches of a line said without a rest."""
+    out = [[words[0]]]
+    for before, w in zip(words, words[1:]):
+        if w[1] - before[2] > REST: out.append([])
+        out[-1].append(w)
+    return out
+
+
 def captions(clock, longest=LONGEST):
     text = lambda ws: " ".join(w[0] for w in ws)
     cues = []
-    for line in clock["lines"].values():
+    for words in [stretch for line in clock["lines"].values() for stretch in unbroken(line["words"])]:
         phrases, now = [], []
-        for w in line["words"]:
+        for w in words:
             now.append(w)
             if w[0][-1] in ".?!:,;…":
                 phrases.append(now); now = []
@@ -197,7 +271,7 @@ def captions(clock, longest=LONGEST):
     n = 0
     while n + 1 < len(cues):
         a, b = cues[n], cues[n + 1]
-        if a[-1][0][-1] not in ".?!…" and len(text(a)) / max(0.01, b[0][1] - a[0][1]) > FASTEST:
+        if a[-1][0][-1] not in ".?!…" and b[0][1] - a[-1][2] <= REST and len(text(a)) / max(0.01, b[0][1] - a[0][1]) > FASTEST:
             whole = a + b
             if len(text(whole)) <= longest: cues[n: n + 2] = [whole]; continue
             k = middle(whole); cues[n: n + 2] = [whole[:k], whole[k:]]

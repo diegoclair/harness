@@ -10,7 +10,7 @@ const OWN_VERB = new Set(["clock.py", "mixfix.py"]);
 const MODULES = {
   render: ["./page.mjs", "render", "RENDER_HELP"], patch: ["./splice.mjs", "patch", "PATCH_HELP"], pause: ["./splice.mjs", "pause", "PAUSE_HELP"],
   sheet: ["./look.mjs", "sheet", "SHEET_HELP"], cover: ["./look.mjs", "cover", "COVER_HELP"], picks: ["./look.mjs", "picks", "PICKS_HELP"], storyboard: ["./look.mjs", "storyboard", "STORYBOARD_HELP"],
-  legible: ["./legible.mjs", "legible", "LEGIBLE_HELP"], check: ["./check.mjs", "check", "CHECK_HELP"],
+  art: ["./art.mjs", "art", "ART_HELP"], legible: ["./legible.mjs", "legible", "LEGIBLE_HELP"], check: ["./check.mjs", "check", "CHECK_HELP"],
 };
 
 export const TOOLS_USAGE = `
@@ -20,6 +20,7 @@ build    film words <audio...> --out words.json                  when each word 
          film captions <clock> <out.srt>                         captions in the script's words
          film voice <narration> --clock clock.js --out voice.wav the reading on that time, its lines at one level
          film render <page.html> <out.mp4> --to 60               a page that answers window.render(seconds)
+         film art <cover.html...> --out folder [--stamp 3:07]    still pages as pictures, each cover from its own HTML file
          film storyboard <board.json> --out board.html           pictures and their words, before any scene is built
 repair   film retime <timing.js> --old words.json --new words2.json --out timing.js   hand-written times, on a new reading
          film patch <film.mp4> <page.html> --from 40 --to 46 --out new.mp4            draw one stretch again, copy the rest
