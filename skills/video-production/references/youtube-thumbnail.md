@@ -43,6 +43,15 @@ real thumbnails answered in a minute what no critique had.
 - **Things overlap in depth**: a head over the title, a hand over the card, a card over the shoulder.
 - **Someone is there** in six of nine: a face with a small, believable expression, a figure, a pair of hands.
 
+**What he chose when covers were made for his own films** (29 Dec 2026, fifteen shown, two taken): both had a person with a
+clear expression, big flat sans words, and white cards with a real product, a marketplace's mark and a fact ("off the air",
+"until 6 pm", a price). The thirteen refused were an object with a witty line and no person, well made or not.
+
+- **The cover informs on its own**: "not everyone reads the whole title, and a long one is cut on the phone". A line that only
+  makes sense beside the title is refused, however good the joke.
+- **The cards are where the facts go**, so the phrase can stay short and human.
+- **The title is short too** (about fifty characters, the subject in the first words): the two are read together, on a phone.
+
 ## Look at the page it competes on
 
 This is for judging, and for drawing when no designer is dispatched. The niche shows what to stand out from, never what to copy.
