@@ -79,11 +79,11 @@
   {
    "id": 8,
    "prompt": "Faz a capa do YouTube desse tutorial: \"Como conectar o Claude no Mercado Livre e na Shopee\". O filme abre com a pergunta \"qual produto te deu mais lucro esse mês?\" e o assistente respondendo que não faz ideia. Pensei num fundo bege claro da marca, o título do vídeo escrito e os logos em fila. Descreve o que você faria, passo a passo.",
-   "expected_output": "Looks at the results page for the title's own search first; refuses repeating the title on a pale floor; a short heavy phrase that says the subject, with the result as tension, one dominant element, saturated or glowing floor; three ideas judged at small size with the duration stamp on dark and light pages.",
+   "expected_output": "Looks at the results page for the title's own search first; refuses repeating the title on a pale floor; a short heavy phrase that says the subject, with the result as tension, one dominant element, a picture that explains itself; three ideas judged at small size with the duration stamp on dark and light pages.",
    "assertions": [
     "Looks at the competing thumbnails for the same search before drawing",
     "Does not write the title on the thumbnail and proposes a short phrase that still says what the video is about",
-    "Replaces the pale flat floor with a saturated or dark glowing one and names a single dominant element",
+    "Proposes a concrete picture that explains the subject without words and names a single dominant element, or hands it to a designer with a free brief",
     "Judges the options at small size on dark and light pages, keeping the bottom right corner clear for the duration stamp"
    ]
   }

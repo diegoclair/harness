@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.4.0
+version: 0.4.1
 description: >-
   Produces videos that look and sound made for their subject: Reels, Shorts, paid ads, feature and news films, and long
   landscape YouTube tutorials with their thumbnail. A written treatment is chosen per film before any scene, the script
