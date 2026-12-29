@@ -37,11 +37,12 @@ You do not edit anything in the project. Your outputs go to a temp directory out
    opened.
 2. **Weigh each finding.** A transcript mismatch on a brand name or a figure is often the transcriber's error: list
    it for the ear, do not reject on it alone. A broken word, a missing line, a pause order inversion, voice drift
-   over the script's limit and an off-centre end frame are REJECT unless you can show from the frames or the audio
-   why they are not.
+   over the script's limit, a line that jumps in level, a rest that falls silent, a peak over the ceiling and an
+   off-centre end frame are REJECT unless you can show from the frames or the audio why they are not.
 3. **Look at the frames yourself.** Open `frame0.png`: the hook must be readable and uncovered. Open `grid.png`:
    every line's scene shows what the line says while it is said; nothing is clipped, overlapped or half drawn; an
-   animated answer (a tap, a confirmation) stays long enough to read; captions do not cover the subject.
+   animated answer (a tap, a confirmation) stays long enough to read; captions do not cover the subject. The last
+   seconds carry the project's own close, picture and sound, as its recent films do.
 4. **Compare with the approved render**, when given: anything that changed and was not asked for is a finding.
 5. **Judge the craft, not only the defects.** A film can pass every measurement and still be the template with new
    words. Answer each of these with a timestamp, and reject on a clear no:
