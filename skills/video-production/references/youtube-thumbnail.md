@@ -10,10 +10,38 @@ average of the niche, copied on purpose. What was approved came from a designer 
 ## Who draws it
 
 - **Hand it to a strong model with a free brief**: the film, the title, who watches, what the picture must achieve, and the
-  few real limits (true to the film, no real face, no spending). No palette, no layout, no reference to follow, no list of
+  few real limits (true to the film, no real face, no spending), and the human's picks once they exist. No palette, no layout, no list of
   what others do and no list of tools it should prefer. A brief that says how to do it gets back the writer's own idea.
 - **Ask for three different ideas and its own pick**, then judge them yourself by the checks below before the human sees them.
 - **After two refusals, stop adjusting**: the direction is wrong, and a fresh designer costs less than a third patch.
+
+## Learn the human's eye before the second round
+
+Two rounds drawn from the designer's taste were refused ("they look amateur") until the human was asked for his. One page of
+real thumbnails answered in a minute what no critique had.
+
+- **Show about two dozen real thumbnails that differ in kind** (dark and still, photo on a desk, face with cards, flat drawing,
+  shouting capitals, bare product), on a page where one click means "I like it". Ask him to judge the look, never the subject.
+- **Read the chosen ones side by side, large and at 180 pixels**, and write what they share and what the others have that
+  these do not. The picks are the evidence; one of them alone is only a style.
+- **The designer gets the picks and that reading as the bar for finish**, and stays free in the idea: a pick is never redrawn.
+- **Ask again when his answer changes**, and keep the reading here, so the next film starts from it.
+
+**What Diego's nine picks share** (29 Dec 2026; none of the three covers refused that day had any of it):
+
+- **Text and picture are one thought.** A short sentence that says something, in lower case, and the picture finishes it
+  ("You're only using 10%" under ten keys with one lit; "boring, but it works"; "Visible / Invisible"). Cover either and the
+  other stops working. A label for the picture is not a sentence.
+- **One word carries the weight**: underlined by hand, marked with a swipe of colour, or in the accent. The rest stays quiet.
+- **The letters are typeset, not built**: an editorial serif or a clean sans, flat, with at most a soft shadow. No thick
+  extruded letters, no black outline.
+- **A quiet floor with depth and one accent**: near black, graphite, a photographed room or desk. Never a saturated wall
+  from edge to edge.
+- **The screen is a few big white cards**: two to four lines, real words, slightly tilted, soft shadow, readable small.
+- **It looks photographed**: real light, a reflection, some blur or grain, one object with real detail. A plain 3D shape
+  with even light reads as a toy.
+- **Things overlap in depth**: a head over the title, a hand over the card, a card over the shoulder.
+- **Someone is there** in six of nine: a face with a small, believable expression, a figure, a pair of hands.
 
 ## Look at the page it competes on
 
