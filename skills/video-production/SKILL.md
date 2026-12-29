@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.3.7
+version: 0.3.8
 description: >-
   Produces short vertical videos — Reels, paid ads, feature and news videos — that
   look and sound made for their subject: a written treatment (tone, one sound identity, picture language, voice
@@ -45,7 +45,8 @@ disguise: the film lasts what its speech needs.
    films; when the direction is open, show the human two or three short openings of the same story in different
    languages and build the one they pick. Read `references/treatment.md`.
 3. **Script per variant, as speech.** Write each cut as a person would say it, then read each variant whole, from
-   its own hook to its close. Read `references/script.md` while writing it.
+   its own hook to its close. The first sentence is the viewer's stake, not the tool. Read `references/script.md` while
+   writing it.
 4. **script-reviewer before any voice.** Dispatch the `script-reviewer` agent with every variant's full spoken text,
    the treatment and the project's brand rules. A line that did not change since its last approval is not sent again.
 5. **Voice by ear, then narration.** Pick the voice and its delivery with the human from samples heard side by

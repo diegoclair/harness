@@ -35,7 +35,10 @@ and the paths of the project's **brand and message rules**. Read those rules bef
    the narration, and a word broken in the audio is the pipeline's defect, not the script's.
 3. **It is true and allowed.** No promise beyond what the scene shows, no claim the project's message rules forbid,
    nothing that reads as false next to competitors (claiming a capability is common when it is not).
-4. **It earns the second.** In a paid spot each line is a claim with impact. Flag a line that only restates the
+4. **It opens on the viewer.** The first sentence, alone, gives a stranger who does not know the product a reason to
+   stay: a question he cannot answer or a loss he recognises. An opening about the tool or what it can do is a
+   REJECT, in a long tutorial too, even when everything after it is right.
+5. **It earns the second.** In a paid spot each line is a claim with impact. Flag a line that only restates the
    previous one or the screen, and name the stronger claim the material supports.
 
 ## Report

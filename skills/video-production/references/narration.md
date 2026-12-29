@@ -40,6 +40,11 @@ Read this before choosing a voice, writing a TTS style, generating a narration o
   makes the voice read both.
 - **Never cut, stretch or squeeze it.** Locate lines by word timestamps of a transcription; a line made only of
   figures transcribes as digits and is placed between its neighbours.
+- **Compare the transcription with the script, word by word, before any scene is timed.** A take can swallow words and
+  still sound fluent. A mismatch is transcribed again on its own clip, beside a good take when there is one: a name heard
+  wrong is the transcriber's, a missing verb is the voice's, and the voice's costs a new take.
+- **The one place a narration may be opened is a silence it already has**, when a signature or a held picture needs more
+  room than the pause tags gave: the playback waits inside that measured silence and the audio file stays whole.
 - **A take is for the whole cut.** When a take stumbles on a word, ask another and compare by measure (the
   reviewer's report), then by ear. The provider may add a vocalisation of its own; keep it only if the human likes it.
 - **Before a change that regenerates an approved narration, copy the approved render aside** and say so.

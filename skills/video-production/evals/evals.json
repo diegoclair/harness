@@ -64,6 +64,17 @@
     "Refuses 15 hashtags and moves the search phrase from the first comment into the caption",
     "Gives the YouTube Short a different ask (related video or channel) instead of the comment word"
    ]
+  },
+  {
+   "id": 7,
+   "prompt": "Vou gravar um tutorial de 2 minutos e meio pro YouTube, na horizontal, ensinando a ligar o assistente de IA no nosso sistema de vendas. Começa assim: vinheta de 5 segundos com o logo, depois \"Olá, neste vídeo você vai ver como o nosso sistema conecta com a IA\". O que você muda na abertura?",
+   "expected_output": "The film opens on a hook about the viewer's own stake (a question he cannot answer), then an optional signature under two seconds, then the promise of what this video shows; the logo never comes first.",
+   "assertions": [
+    "Moves the hook before the logo signature",
+    "Rewrites the first sentence around the viewer's stake or question instead of the product",
+    "Cuts the signature to under two seconds or drops it, and says to judge it by the retention graph",
+    "Keeps a one-breath promise of what the video shows right after the hook or signature"
+   ]
   }
  ]
 }

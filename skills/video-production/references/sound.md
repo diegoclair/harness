@@ -10,6 +10,9 @@ and room only**, or **a bed with a marked exit** (tension that leaves when the a
 before any sound exists. The engine's shared score is one option among these and is never taken by default: a film
 whose identity is something else carries its own sound script.
 
+**A signature is not a bed.** The short sound a project repeats with its mark, under two seconds, is meant to be the same
+in every film; what must never repeat is the music and effects under the story.
+
 ## The method
 
 - **Write the cue sheet from the picture.** List the moments something arrives, lands, counts, leaves or is struck,
