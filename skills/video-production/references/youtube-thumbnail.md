@@ -49,6 +49,8 @@ clear expression, big flat sans words, and white cards with a real product, a ma
 
 - **The cover informs on its own**: "not everyone reads the whole title, and a long one is cut on the phone". A line that only
   makes sense beside the title is refused, however good the joke.
+- **The person with cards is one path that works, not the model**: "maybe the others were just bad, let's not lock on one". A round
+  shows at most one option of that kind; the rest differ in kind, not only in idea.
 - **The cards are where the facts go**, so the phrase can stay short and human.
 - **The title is short too** (about fifty characters, the subject in the first words): the two are read together, on a phone.
 
