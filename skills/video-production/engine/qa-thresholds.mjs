@@ -20,4 +20,10 @@ export const THRESHOLDS = {
   frame0MinStd: 8,
   readingWps: 3,
   readingExtraSec: 1,
+  // A film's text is met while a voice says it, so it needs less than an end card does. Three words were
+  // read in 0.8 s, four were refused at 0.7 s, and a single chip at 0.3 s.
+  glanceMinSec: 0.8,
+  glanceWps: 3.75,
+  // Points on a phone held in the hand, the film as wide as the screen. Texts of 7 and 8 were refused as too small, 14 was read at ease.
+  phoneTextMinPt: 9,
 };

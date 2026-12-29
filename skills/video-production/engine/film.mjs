@@ -11,6 +11,7 @@ import { applyVariant, validateFilm, resolveLine, resolveVoice, spokenDigits } f
 import { sceneLibrary } from "./scenes/index.mjs";
 import { scaffold } from "./scaffold.mjs";
 import { PYTHON, setup } from "./setup.mjs";
+import { isTool, runTool, TOOLS_USAGE } from "./tools.mjs";
 
 const STEPS = ["voice", "measure", "render", "music", "mix", "mux", "transcribe", "sheet", "qa"];
 // numpy's thread pools fight each other when films run side by side, and a mix changes nothing with more of them.
@@ -23,7 +24,8 @@ film serve <folder> [--root dir]          open the film in a browser, with its a
 film scenes <folder>                      what the kit and the engine offer, their params and where their words live
 film sample <folder> <line> <out folder> <voice,voice>   the same line in other approved voices, to hear side by side
 film test <kit folder>                    run the kit's tests against this engine
-steps: ${STEPS.join(" ")}`;
+steps: ${STEPS.join(" ")}
+${TOOLS_USAGE}`;
 
 function run(cmd, args, { cwd, env = {}, quiet } = {}) {
   return new Promise((resolve, reject) => {
@@ -178,8 +180,8 @@ async function testKit(dir) {
   stream.compose(specReporter).pipe(process.stdout);
 }
 
-const { verb, dir, opts, args } = parseArgs(process.argv.slice(2));
-try {
+async function onFilm(argv) {
+  const { verb, dir, opts, args } = parseArgs(argv);
   if (args.length && verb !== "sample") throw new Error(`unknown argument ${args[0]}`);
   if (verb === "setup") setup();
   else if (verb === "new" && dir) console.log(scaffold(dir, opts.title, findKit(path.dirname(path.resolve(dir)))));
@@ -189,6 +191,11 @@ try {
   else if (verb === "test" && dir) await testKit(dir);
   else if (verb === "sample" && dir) await sampleVoices(dir, args, opts);
   else { console.log(USAGE); process.exitCode = 2; }
+}
+
+try {
+  const [verb, ...rest] = process.argv.slice(2);
+  await (isTool(verb) ? runTool(verb, rest) : onFilm(process.argv.slice(2)));
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

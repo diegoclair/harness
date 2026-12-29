@@ -13,7 +13,7 @@ function filmUrl(fmt) {
 export const frameSize = fmt => (fmt === "v" ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 });
 
 // A frame drawn without its font, image or script is a wrong frame, so any lost request fails the step on close.
-export async function openFilm({ fmt = "h", viewport, args } = {}) {
+export async function openUrl(url, { viewport, args } = {}) {
   const browser = await chromium.launch(args ? { args } : undefined);
   const page = await browser.newPage(viewport ? { viewport } : undefined);
   const lost = [];
@@ -25,11 +25,13 @@ export async function openFilm({ fmt = "h", viewport, args } = {}) {
     if (lost.length) throw new Error(`the film page lost what it needed:\n  ${lost.join("\n  ")}`);
   };
   try {
-    await page.goto(filmUrl(fmt));
+    await page.goto(url);
     await page.evaluate(() => window.ready);
   } catch (e) {
     await close();
     throw e;
   }
-  return { page, close };
+  return { page, close, lost };
 }
+
+export const openFilm = ({ fmt = "h", ...rest } = {}) => openUrl(filmUrl(fmt), rest);
