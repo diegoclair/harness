@@ -217,6 +217,7 @@ Skip step 0 ONLY on follow-up carousels in the same session where the user alrea
    - Slide 1 (cover) hook ≤ 12 words.
    - Slide 3 should be `big-number`, `list`, or `quote` — never `cover` or `text` (algorithmic inflexion point).
    - Last slide must be `cta` with ONE verb (`save`, `comment X`, or `share` — not all three).
+   - `comment X` only where the network can privately message whoever comments (Instagram, Facebook). For TikTok, LinkedIn or YouTube, render that last slide again with `save`, `share` or the link. TikTok takes up to 35 images, JPEG or WebP, never PNG: convert the PNGs before posting there.
    - Max 30 words per slide, anywhere.
    - 8–10 slides is the sweet spot. 4–7 has the worst drop-off curve.
 

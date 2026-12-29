@@ -5,7 +5,7 @@ word, and setting up the reply and the direct message that answer a comment. The
 page, and the caption's wording craft is the sales-copy skill's. `[n]` is a row of the evidence table at the end, which
 also lists what was searched and not found; `[interpretation]` marks a rule no source states.
 
-Contents: the ask · the comment word · the reply and the direct message · the caption · a Short on YouTube · music ·
+Contents: the ask · the comment word · the reply and the direct message · the caption · a Short on YouTube · TikTok · music ·
 pace and what to read after posting · evidence.
 
 ## The ask: one per film, chosen by the film's job
@@ -80,6 +80,20 @@ pace and what to read after posting · evidence.
   is the clickable route. `[interpretation]` for the choice of ask.
 - **The Short goes out at the same time as the other networks.** Its schedule depends on nothing the others do.
 
+## TikTok
+
+- **The cut is the one that never offers a comment word**, the same cut YouTube gets, whose ask is the link in the
+  description. TikTok sends a private message to a person who comments only for accounts registered in the United
+  States, Vietnam, Indonesia and Thailand [19], so a word asked for in Brazil promises a delivery nobody sends.
+- **A comment there is answered in public, as a person would**: a question gets its answer. Many replies with nearly
+  the same words are held back as spam [20], so a public reply is no way to hand over the link either.
+- **Treat the link in the caption as plain text**: keep the address short enough to be typed, and send whoever wants to
+  click to the profile once the account has a link there. `[interpretation]`, no official page found.
+- **A film saying "link na bio" or "link na descrição" is checked against what the profile and caption really carry**
+  before it is posted.
+- **A generated voice or person is declared, and a brand's own piece carries the own-brand promotional label.** The AI
+  declaration cannot be changed once the post is out [21].
+
 ## Music
 
 - **A commercial track is added in the platform's app at posting, from the library the account sees, low under the
@@ -97,7 +111,7 @@ pace and what to read after posting · evidence.
 ## Evidence
 
 Read 17/dec/2026. Revalidate on: Instagram or Meta restating what counts as engagement bait, a change to private
-replies or to the hashtag cap, YouTube changing links on Shorts, or the first film whose comments and deliveries
+replies or to the hashtag cap, TikTok opening Comment-to-Message to Brazil, YouTube changing links on Shorts, or the first film whose comments and deliveries
 were counted. `official` is the platform's own page; `press` quotes the platform; `vendor` sells the tool it praises.
 
 | # | What it says | Source | Kind |
@@ -120,6 +134,9 @@ were counted. `official` is the platform's own page; `press` quotes the platform
 | 16 | URLs in Shorts comments and descriptions are not clickable; the related-video link, mentions and hashtags are | [YouTube Help](https://support.google.com/youtube/answer/13748639), read 17/dec/2026 | official |
 | 17 | Instagram's music library "is intended for personal, non-commercial use"; Meta's Sound Collection is cleared for commercial use on Meta's apps only | Instagram help, seen as search snippet; licence scope from a vendor blog | official (not opened), vendor |
 | 18 | "The 'optimal' posting schedule is the one you can actually sustain… I'd rather you post twice a week for two years than every day for two months and then quit" | Mosseri's broadcast channel, in [TechIssuesToday](https://techissuestoday.com/adam-mosseri-instagram-posting-schedule-advice), 30/jan/2026 | press |
+| 19 | Comment-to-Message is limited to accounts registered in the US, Vietnam, Indonesia and Thailand; a business may not start a conversation with a user | TikTok API for Business, direct reply and Business Messaging pages, read 10/dec/2026 | official |
+| 20 | "avoid posting a high volume of comments with largely similar content within a short timeframe"; a comment flagged as spam is not shown | [reply create](https://business-api.tiktok.com/portal/docs?id=1762228448779266), read 10/dec/2026 | official |
+| 21 | `is_ai_generated` "can't be changed" once posted; own-brand and branded content are declared per post | [video publish](https://business-api.tiktok.com/portal/docs?id=1762228496095234), read 10/dec/2026 | official |
 
 **Searched and not found:** a statement by Instagram or its head that a comment word raises or lowers reach; a
 platform statement that replying to comments raises reach; an independent study of comment-to-message automation; a
