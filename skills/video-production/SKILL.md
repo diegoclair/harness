@@ -1,6 +1,6 @@
 ---
 name: video-production
-version: 0.4.1
+version: 0.5.0
 description: >-
   Produces videos that look and sound made for their subject: Reels, Shorts, paid ads, feature and news films, and long
   landscape YouTube tutorials with their thumbnail. A written treatment is chosen per film before any scene, the script
@@ -36,6 +36,9 @@ disguise: the film lasts what its speech needs.
 
 ## The order
 
+Before scripting any timing, caption, level, render, repair or contact sheet by hand, read `references/tools.md`: the engine
+has a command for it, and for fixing one part of a finished film without rendering the rest.
+
 A film over a minute, or a landscape tutorial, also follows `references/long-film.md`: read it before the script.
 
 1. **Words first, from sales-copy.** The hook, the claim and the offer come from the sales-copy skill and the
@@ -52,17 +55,20 @@ A film over a minute, or a landscape tutorial, also follows `references/long-fil
    the treatment and the project's brand rules. A line that did not change since its last approval is not sent again.
 5. **Voice by ear, then narration.** Pick the voice and its delivery with the human from samples heard side by
    side, then generate one narration per cut. A slow, flat read is a defect to fix before any scene is drawn. Read
-   `references/narration.md` before choosing a voice, writing a style or asking for another take.
+   `references/narration.md` before choosing a voice, writing a style or asking for another take. Before accepting a
+   take, run `scripts/review.py` on it, and `film said` for each name that must sound right.
 6. **Scenes follow the narration, and each line gets its own picture.** Cuts land where the voice changes line;
    captions follow its words; what a scene animates after a line happens inside the time the voice leaves and stays
-   long enough to read.
+   long enough to read. Before the first full render, run `film legible` on the page.
    A generated clip of a person (Veo or the like) is prompted only after reading `references/generated-clips.md`:
    a generation is scarce and the face, the gesture and the first frame are written, not hoped for.
 7. **Sound for this film.** Cue sheet from the picture, the identity the treatment named, an arc that follows the
-   argument. Read `references/sound.md` before writing any sound.
+   argument. Read `references/sound.md` before writing any sound, and run `film noise` on the
+   effects before mixing them.
 8. **Frame 0 and the cover.** Read `references/frame-and-cover.md` before the first render that will be shown, and
    `references/youtube-thumbnail.md` before drawing the thumbnail of a landscape YouTube video.
-9. **video-reviewer before the human; the builder is never the judge.** Dispatch the `video-reviewer` agent on each
+9. **video-reviewer before the human; the builder is never the judge.** Before calling it, run `film check` and clear or
+   answer each finding. Dispatch the `video-reviewer` agent on each
    render with its script, the treatment and the strips of the project's recent films. Fix what it rejects, render,
    and send it again with its context kept. Only an approved render goes to the human, whose ear is the last word.
 10. **Publish.** Read `references/publish.md` before the piece is scheduled: the AI label, the alt text, the cover

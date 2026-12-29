@@ -29,6 +29,10 @@ node $F serve <folder>               # watch and hear it in a browser
 node $F test <kit folder>            # the kit's tests against this engine
 ```
 
+The tools that work on any film's files (clock, captions, render, patch, retime, check, sheet and the rest) are in
+[`references/tools.md`](../references/tools.md), and `node $F` alone lists them. A tool is one verb in `tools.mjs`, served by a
+Python script or a module of this folder. Their tests run with `node --test` and `python -m unittest test_tools`.
+
 `film setup` is idempotent and writes only under `~/.cache/video-production/` (a reinstall wipes the skill folder) and
 the tools' own caches (Chromium, the speech model). It needs `node`, `npm`, `python3` and `ffmpeg` on the machine.
 

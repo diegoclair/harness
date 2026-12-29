@@ -34,6 +34,8 @@ in every film; what must never repeat is the music and effects under the story.
 
 ## Checks before the reviewer
 
+- **Noise**: run `film noise` on the effects alone. A crackle or a hiss made in code is heard as a broken headphone, whatever it
+  stands for; the ones refused were all broadband noise, and tuned sounds took their place.
 - **Sound only**: with the picture hidden, can the important moment be found by ear?
 - **Sound off**: muted, does the story still read from the picture and captions?
 - **The bed and the measure**: a pulsing or ticking bed fools pitch and silence detectors. When the review script

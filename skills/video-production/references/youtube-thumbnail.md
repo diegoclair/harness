@@ -77,7 +77,7 @@ This is for judging, and for drawing when no designer is dispatched. The niche s
 
 1. Have three that differ in idea, not in colour.
 2. Put them at 180 pixels wide on a dark and on a light page, with the duration stamp in the bottom right corner, beside
-   the previous attempt. Nothing that matters sits under the stamp.
+   the previous attempt (`film cover`; for a human's picks, `film picks`). Nothing that matters sits under the stamp.
 3. Look for text over an arm or a face, a cut-out with leftovers of its wall, a word cut by the edge, two elements fighting.
 4. Fix, then show the human the three with a recommendation. When the channel can compare thumbnails, the runner-up is
    uploaded as the test; otherwise the click-through rate of the first days decides whether it is swapped.
