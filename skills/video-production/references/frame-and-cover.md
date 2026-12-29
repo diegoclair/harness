@@ -13,6 +13,10 @@ Read this before the first render that will be shown, and whenever the first sec
 - **The cover is an image of its own, not necessarily a frame of the video.** It shows where the video is not
   playing: the profile grid, a share preview. It carries the whole hook, including the turn the video saves for
   second three. A landscape YouTube video follows `youtube-thumbnail.md` instead. Check the platform's current docs for whether a custom thumbnail can be uploaded for that placement.
+- **Where nothing sends a cover, the first frame is the cover**, so the cover image is laid over the first two frames of
+  every cut and the narration stays untouched. Words that wait dimmed to light up with the voice are unreadable as a cover.
+- **The cover shows everything the film covers, never one example of each**: one assistant and one marketplace read as
+  the only ones that work.
 
 ## Placement and centring
 
